@@ -60,6 +60,8 @@ def find_all(text, pattern):
 
 把实现接到 C 字符串上时，文本长度应停在终止空字符之前。匹配位置按字符数组的下标计，表示方法可对照[[程算 06 数组与字符串]]。
 
+[古老铭文](https://cdoj.site/d/training_2026/p/S01)要求找出既是前缀又是后缀的子串，并统计它们各自在原串中出现的次数。
+
 ## 出处
 
 《字符串入门》PDF 第 45–52 页讲 KMP 的失配回退，并在第 52 页给出总时间复杂度。文中的 `aba` 是另拟的重叠例。线性时间算法见 D. E. Knuth、J. H. Morris Jr. 与 V. R. Pratt 的论文。[Fast Pattern Matching in Strings](https://doi.org/10.1137/0206024)
