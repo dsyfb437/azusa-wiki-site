@@ -4,7 +4,7 @@ const config = YAML.parse(fs.readFileSync('quartz.config.default.yaml','utf8'));
 Object.assign(config.configuration, {
   pageTitle: "azusa's wiki", pageTitleSuffix: " · azusa's wiki",
   locale: 'zh-CN', baseUrl: 'wiki.azusaaa.com',
-  analytics: null, publishAssets: 'referenced',
+  analytics: null, publishAssets: 'all',
   ignorePatterns: ['private', '.obsidian', '.git', 'Inbox', 'Sources', 'Meta', 'CLAUDE.md', 'Archive', 'Templates', 'Home.md', 'README.md']
 });
 config.configuration.theme.fontOrigin='local';
@@ -21,10 +21,10 @@ Object.assign(config.configuration.theme.colors.darkMode, {
   highlight: 'rgba(232,157,127,0.11)', textHighlight: '#98614680',
 });
 for(const plugin of config.plugins){
-  if(plugin.source.endsWith('/explicit-publish'))plugin.enabled=true;
+  if(plugin.source.endsWith('/explicit-publish'))plugin.enabled=false;
   if(plugin.source.endsWith('/table-of-contents'))plugin.options={...plugin.options,maxDepth:6,minEntries:0};
   if(['/og-image','/encrypted-pages','/canvas-page','/bases-page','/backlinks','/explorer'].some(x=>plugin.source.endsWith(x)))plugin.enabled=false;
   if(plugin.source.endsWith('/footer'))plugin.options={links:{'博客':'https://azusaaa.com/','Quartz':'https://quartz.jzhao.xyz/'}};
 }
 fs.writeFileSync('quartz.config.yaml',YAML.stringify(config));
-console.log('Configured azusa\'s wiki, explicit publishing and referenced assets.');
+console.log('Configured azusa\'s wiki, folder-based publishing and public assets.');

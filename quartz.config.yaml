@@ -53,7 +53,7 @@ configuration:
   contentIndex:
     enableSiteMap: true
     enableRSS: true
-  publishAssets: referenced
+  publishAssets: all
 plugins:
   - source: "@quartz-community/created-modified-date"
     enabled: true
@@ -113,7 +113,7 @@ plugins:
       theme: tokyo-night
       mode: both
   - source: "@quartz-community/explicit-publish"
-    enabled: true
+    enabled: false
   - source: "@quartz-community/alias-redirects"
     enabled: true
   - source: "@quartz-community/favicon"

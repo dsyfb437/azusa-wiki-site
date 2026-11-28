@@ -2,7 +2,7 @@
 
 Quartz 5 site for selected notes from the local Obsidian vault.
 
-The private vault and historical attachments live outside this repository. Only explicitly public pages from `index.md`, `Maps/` and `Notes/` are staged for publication; local paths and links to private notes are rejected.
+The private vault and historical attachments live outside this repository. The exporter publishes the homepage, Markdown in Notes and shareable files in Assets. Inbox and Sources stay in the private vault. Local-only links are reduced to their labels.
 
 ## Local workflow
 
