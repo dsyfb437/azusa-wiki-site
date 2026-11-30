@@ -18,11 +18,3 @@ description: 广告位招租
 - [课程专题选读](Notes/课程选读/课程专题选读.md) · 物理实验、组织学、历史和口语等课堂专题。
 
 [全部目录](Notes/领域索引.md) · [关于这个 Wiki](Notes/关于这个Wiki.md)
-
-## 随便翻两页
-
-- [二次剩余](Notes/二次剩余.md) · Euler 判别法到底要求模数满足什么条件？
-- [公平组合游戏](Notes/公平组合游戏.md) · 几堆石子一起玩，怎么算谁能赢？
-- [WSL 文件互通](Notes/WSL%20文件互通.md) · 代码放在哪边，编辑器又从哪边开？
-
-比赛游记写在[博客](https://azusaaa.com/)，补过哪些题可以去 [XCPC 训练](https://xcpc.azusaaa.com/)翻。
