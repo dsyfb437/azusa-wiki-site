@@ -4,7 +4,7 @@ tags: [安全, 服务, 待核对]
 
 # ThinkPHP 与 Laravel 框架漏洞
 
-ThinkPHP 与 Laravel 是 PHP 侧使用量最大的两套 Web 框架，它们的公开 CVE 让攻击者不必读源码就能拿到命令执行或任意文件写入：ThinkPHP 的洞多从路由与多语言参数进入，Laravel 在公开复现资料里则基本只有 CVE-2021-3129 一条[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)链。
+ThinkPHP 与 Laravel 是 PHP 侧使用量最大的两套 Web 框架，它们的公开 CVE 让攻击者不必读源码就能拿到命令执行或任意文件写入：ThinkPHP 的洞多从路由与多语言参数进入，Laravel 在公开复现资料里则基本只有 CVE-2021-3129 一条[反序列化](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)链。
 
 ## 一个走文件包含，一个走反序列化
 
@@ -25,7 +25,7 @@ Laravel 的判据相似：响应包头偶尔带 `laravel` 关键字、报错页�
 
 ## ThinkPHP：工具大多停在 5.x，6.x 要手改包
 
-ThinkPHP 从 3.x 到 6.x 每个大代都有公开 RCE 或文件包含，三代的路由形式与目录结构不同，POC 不通用。综合检测工具一般只覆盖到 TP5：勾选对应版本的 RCE 先检测，再直接执行命令，或指定文件名 getshell；换到 TP6，工具往往一律报「不存在」，因为它们并没有集成 6.x 的利用。白盒场景可以直接看入口文件与路由配置定位到具体方法（[[ThinkPHP 框架审计]]）。
+ThinkPHP 从 3.x 到 6.x 每个大代都有公开 RCE 或[[文件包含]]，三代的路由形式与目录结构不同，POC 不通用。综合检测工具一般只覆盖到 TP5：勾选对应版本的 RCE 先检测，再直接执行命令，或指定文件名 getshell；换到 TP6，工具往往一律报「不存在」，因为它们并没有集成 6.x 的利用。白盒场景可以直接看入口文件与路由配置定位到具体方法（[[ThinkPHP 框架审计]]）。
 
 TP6 的洞得手工复现，入口是多语言参数 `lang`：它本来用于加载语言包，路径没做白名单，可以穿越到 `pearcmd.php`，借 PEAR 的 `config-create` 把内容写到 web 目录。结构大致是：
 
@@ -53,7 +53,7 @@ Laravel 自身的高危 CVE 不多，CVE-2021-3129 是公开复现资料里最�
 
 ## 复现顺序与判断
 
-1. 指纹确认框架，再判断能否拿到版本；
+1. [[Web指纹识别|指纹]]确认框架，再判断能否拿到版本；
 2. 有版本就比对影响区间，没版本就按 POC 标注的区间盲打，区间宽的优先；
 3. 黑盒先用综合工具把该框架的 CVE 过一遍，工具不支持的（如 TP6）再找 POC 手工改包；
 4. 打不出回显时先怀疑请求本身——方法、参数名、`Content-Type`、body 是否为空——再怀疑 payload。

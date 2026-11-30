@@ -22,7 +22,7 @@ tags: [安全, 红队, 待核对]
 
 验证只看出口 IP：用 `curl -x` 指向隧道入口去请求 `ipinfo.io` 一类回显服务，连发十次看是否得到十个不同地址。看不到变化先排查三处：程序是否真走了系统代理、DNS 是否仍在本地解析、是否配置了直连例外把目标排除了。
 
-秒切的代价是会话断裂。[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/[HTTP](https://www.rfc-editor.org/rfc/rfc9110)/Cookies)、登录态、验证码、需要同一 IP 连续交互的流程（时间盲注、分步上传、带状态的回调）都会被打断，这类目标要么固定单个出口，要么改用散列策略把同一目标钉在一个 IP 上。
+秒切的代价是会话断裂。[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies)、登录态、[[验证码安全|验证码]]、需要同一 IP 连续交互的流程（时间[[SQL 盲注|盲注]]、分步上传、带状态的回调）都会被打断，这类目标要么固定单个出口，要么改用散列策略把同一目标钉在一个 IP 上。
 
 ## Clash 把节点池变成轮询池
 

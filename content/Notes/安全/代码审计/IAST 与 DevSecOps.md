@@ -40,7 +40,7 @@ IDEA 插件最省事：插件市场搜「洞态」安装，然后在「工具 �
 
 jar 包方式用于只能附着进程的场景：先用 `netstat -ano | findstr <端口>` 找到监听业务端口的 PID，再执行 `java -jar <agent 包> -m install -p <PID>` 把 Agent 装进该进程。agent 包必须保持下载时的原文件名，改名后植入失败、平台毫无数据；平台一直没流量就先回头查这一步，别反复点页面。
 
-判读结果看两点：Agent 是否上线，漏洞数是否随操作增长。演示里天猫项目触发后台保存与上传后报出 2 个高危（Fastjson [反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)、[文件上传](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)，见 [[FastJson 反序列化]]）；若依项目在 80 端口植入后随便点几下就报出 8 个漏洞，以 [SQL 注入](https://portswigger.net/web-security/sql-injection)为主。
+判读结果看两点：Agent 是否上线，漏洞数是否随操作增长。演示里天猫项目触发后台保存与上传后报出 2 个高危（Fastjson [反序列化](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)、[文件上传](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)，见 [[FastJson 反序列化]]）；若依项目在 80 端口植入后随便点几下就报出 8 个漏洞，以 SQL 注入为主。
 
 ## 报出来的是实锤，但仍要人工复核
 

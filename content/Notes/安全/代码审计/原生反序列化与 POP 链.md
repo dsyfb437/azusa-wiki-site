@@ -26,7 +26,7 @@ tags: [安全, 代码审计, 待核对]
 
 案例的链很短，正好当模板用。起点是 `PMA_Config::__wakeup()`，方法体里接着调 `$this->load($this->getSource())`；`getSource()` 的实现只有一句，返回 `$this->source` 属性的值；`load()` 往下翻出现了 `eval` 和 `file_get_contents`。三段连起来的意义是：**读哪个文件，完全由对象里的 `source` 属性决定**。
 
-于是审计动作固定为两步：先确认外部数据能不能[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)成这个类的对象，再确认这个类的魔术方法里有没有一条不断调的路径通到危险函数。每经过一个方法，都要看参数是否直接取自属性——只有属性可控链才可控；参数写死的调用是死路，接不下去就换另一个魔术方法重来。
+于是审计动作固定为两步：先确认外部数据能不能[反序列化](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)成这个类的对象，再确认这个类的魔术方法里有没有一条不断调的路径通到危险函数。每经过一个方法，都要看参数是否直接取自属性——只有属性可控链才可控；参数写死的调用是死路，接不下去就换另一个魔术方法重来。
 
 终点决定危害性质：终点是 `file_get_contents`，这条链只能做任意文件读取；终点写成 `eval`、`system` 或回调函数，同一个起点就是 RCE。所以「反序列化造成 RCE」说的是链走到了哪，不是这个动作本身有几种危害。
 

@@ -4,7 +4,7 @@ tags: [安全, 代码审计, 待核对]
 
 # XXE 与 SSRF
 
-[XXE](https://owasp.org/www-community/vulnerabilities/[XML](https://developer.mozilla.org/zh-CN/docs/Web/XML/XML_introduction)_External_Entity_(XXE)_Processing) 与 [SSRF](https://owasp.org/www-community/attacks/Server_Side_Request_Forgery) 是同一种错误的两面：后端按用户给的内容替自己去加载外部资源，一个交给 XML 解析器，一个交给网络客户端；审计时找的都是「可控变量进了会主动取物的函数」，危害止于文件读取、内网探测与外带确认。
+[XXE](https://owasp.org/www-community/vulnerabilities/XML_External_Entity_(XXE)_Processing) 与 [SSRF](https://owasp.org/www-community/attacks/Server_Side_Request_Forgery) 是同一种错误的两面：后端按用户给的内容替自己去加载外部资源，一个交给 [XML](https://developer.mozilla.org/zh-CN/docs/Web/XML/XML_introduction) 解析器，一个交给网络客户端；审计时找的都是「可控变量进了会主动取物的函数」，危害止于文件读取、内网探测与外带确认。
 
 ## 缺的开关不同，审计动作一样
 
@@ -43,7 +43,7 @@ Java 侧搜两类目标。客户端类：`URL.openConnection`、`HttpURLConnecti
 
 功能点侧，XXE 落在单点登录、SOAP/WebService 接口、文档导入预览、订阅与回调报文；SSRF 落在图片与附件远程下载、在线主题克隆、Webhook、URL 预览。共同特征：用户只给外部引用，服务端去取。
 
-关键字侧就是这些类名与参数名。教材把两类并进 CheckList 一起过，因为单独立项不值当——实践中条件苛刻，报告里主要用来补齐漏洞体系，高危仍在组件链与[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)。按「教材认为」处理，不是绝对：老系统与国产软件里两类仍在。
+关键字侧就是这些类名与参数名。教材把两类并进 CheckList 一起过，因为单独立项不值当——实践中条件苛刻，报告里主要用来补齐漏洞体系，高危仍在组件链与反序列化。按「教材认为」处理，不是绝对：老系统与国产软件里两类仍在。
 
 两类在 Java 里越来越边缘：XML 被 JSON 取代、新框架默认禁外部实体、XStream 一类组件随技术栈迁移退场，XXE 存量集中在老版本国产软件；SSRF 没消失，只要架构还要服务端主动取外部资源，入口就在。影响的是优先级：先按 [[第三方组件依赖挖掘]] 对组件版本，再回头清这两类。
 

@@ -30,11 +30,11 @@ PHPGGC 补的就是这一段。它形如一个 payload 库加一个命令行生�
 
 ## 三个框架的入口形状不同
 
-三类题的共同结构是：代码里有一个[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)函数 → 设法控制进入它的变量 → 按框架版本生成 payload 提交，链本身不用自己构造。差别在入口。
+三类题的共同结构是：代码里有一个[反序列化](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)函数 → 设法控制进入它的变量 → 按框架版本生成 payload 提交，链本身不用自己构造。差别在入口。
 
 - **ThinkPHP**：`public/index.php` 后接控制器/方法路由，再带一个 GET 参数进入 `unserialize()`。6.0.x 取 `RCE3`/`RCE4` 一类链，函数用 `system` 读 flag。网上 POC 能打通，但站点可能对 URL 另有一层过滤，payload 里补两个斜杠即可穿过——这是站点的过滤，与链无关，要单独试。
 - **Yii2**：入口在 `code` 参数，代码先 base64 解码再交给反序列化函数，生成时必须带 base64 开关。取数前常要先过弱口令登录和源码泄露点，如 `index.php?r=site%2Fabout&view-source`。
-- **Laravel**：源码直接给，POST 的 data 里就是序列化串；代码对传入内容不做编码，生成时要带 urlencode 开关。版本多半没写明，Laravel 的链十几条，只能逐条试。
+- **Laravel**：源码直接给，POST 的 data 里就是[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)串；代码对传入内容不做编码，生成时要带 urlencode 开关。版本多半没写明，Laravel 的链十几条，只能逐条试。
 
 ## 不回显就落到文件再访问
 

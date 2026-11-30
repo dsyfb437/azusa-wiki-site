@@ -37,7 +37,7 @@ tags: [安全, 云原生, 待核对]
 
 ## CDK：信息收集、指定 CVE、自动逃逸三档用法
 
-CDK 是面向容器环境定制的渗透测试工具，在已攻陷容器内提供[信息收集](https://attack.mitre.org/tactics/TA0007/)与 EXP，覆盖 Docker 与 K8s 的逃逸、[横向移动](https://attack.mitre.org/tactics/TA0008/)和持久化：
+CDK 是面向容器环境定制的渗透测试工具，在已攻陷容器内提供[信息收集](https://attack.mitre.org/tactics/TA0007/)与 EXP，覆盖 Docker 与 K8s 的逃逸、横向移动和持久化：
 
 - `cdk ev`：信息收集，输出系统信息、逃逸点、命中的 CVE、Docker 目录结构；
 - `cdk run <CVE 编号> <回连地址> <端口>`：指定漏洞，配合监听一键取宿主 shell；

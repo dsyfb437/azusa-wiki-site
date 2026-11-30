@@ -12,7 +12,7 @@ JNDI 注入不是一种独立漏洞，而是 Java 命名与目录接口（JNDI�
 
 触发点的代码往往短到看不出危险：取 `InitialContext`，把地址拼成字符串，交给 `lookup(<地址>)` 查找。地址形如 `ldap://<靶机>:1099/<后缀>` 或 `rmi://<靶机>:1099/<后缀>`。判断只看一件事：`lookup()` 的入参是否来自请求参数、配置项或反序列化字段。
 
-难认的是间接调用方——它们把 JNDI 藏在[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)链的末端：
+难认的是间接调用方——它们把 JNDI 藏在反序列化链的末端：
 
 - RMI 方向：`com.sun.rowset.JdbcRowSetImpl.execute()`、`org.springframework.transaction.jta.JtaTransactionManager.readObject()`、`javax.management.remote.rmi.RMIConnector.connect()`、`org.hibernate.jmx.StatisticsService.setSessionFactoryJNDIName(String)`；
 - LDAP 方向：`InitialDirContext.lookup()`、Spring 的 `LdapTemplate.lookup()` 与 `lookupContext()`。

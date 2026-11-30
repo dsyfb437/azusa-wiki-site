@@ -10,7 +10,7 @@ tags: [安全, 内网, 待核对]
 
 NTLM 认证分 Type 1 协商、Type 2 挑战、Type 3 响应三步，真正能被转发的只有 Type 3 里那段 challenge-response（NetNTLMv1/v2），它不是密码本身。因此中继成立与否不看知不知道密码，而看两件事：
 
-- 下游服务认不认：[SMB](https://learn.microsoft.com/zh-cn/windows-server/storage/file-server/file-server-smb-overview) 签名、[LDAP](https://www.rfc-editor.org/rfc/rfc4511) 签名、[HTTP](https://www.rfc-editor.org/rfc/rfc9110) 的 EPA（含 CBT 绑定）任一被强制，中继就断。
+- 下游服务认不认：[SMB](https://learn.microsoft.com/zh-cn/windows-server/storage/file-server/file-server-smb-overview) 签名、LDAP 签名、HTTP 的 EPA（含 CBT 绑定）任一被强制，中继就断。
 - 被中继的账号在目标机上是否存在、凭据是否对得上：对上就直接以该身份执行，对不上退回爆破（`hashcat -m 5600`）或换目标。
 
 与 [[哈希传递 PTH]] 的分界：PTH 手里已有 hash 可直接认证；中继的 hash 由目标送来，只能实时转发。
@@ -44,7 +44,7 @@ Relay To LDAP 不直接执行命令，改目录数据，典型两条：
 
 ## 与 RBCD 组合：CVE-2019-1040 那条链
 
-SID 不一致、被控用户又不在 Account Operators 组时的兜底：能建机器账户，且目标开着 Printer 服务。用 printerbug.py 强制目标访问攻击机，攻击机用 ntlmrelayx 把认证中继到 LDAP、改写目标机器的 RBCD 属性，再 getST → 导入票据 → 连 C\$。这条链要 CVE-2019-1040 绕开 NTLM 的 MIC 校验，否则改动过的认证数据会被拒。
+SID 不一致、被控用户又不在 Account Operators 组时的兜底：能建机器账户，且目标开着 Printer 服务。用 printerbug.py 强制目标访问攻击机，攻击机用 ntlmrelayx 把认证中继到 LDAP、改写目标机器的 RBCD 属性，再 getST → 导入[[Kerberos 票据攻击|票据]] → 连 C\$。这条链要 CVE-2019-1040 绕开 NTLM 的 MIC 校验，否则改动过的认证数据会被拒。
 
 教材把 CVE-2019-1040 直接叫「打印机漏洞」；严格说该编号对应 NTLM MIC 校验绕过，打印机强制由 PrinterBug 完成，两者是拼接而非同一漏洞。照教材原话复现，容易把两条链混成一条。
 

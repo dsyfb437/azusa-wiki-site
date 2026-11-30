@@ -14,7 +14,7 @@ tags: [安全, Web, 待核对]
 - 接收端：一个接收脚本，如 `getcookie.php`，取 `$_GET['u']` 与 `$_GET['c']`，用 `fopen('cookie.txt',"a")` 追加一行，格式是「来源页面|Cookie 值」。
 - 回填：开发者工具的存储 / Cookie 面板里找到同名项改值，把地址换成 `http://<靶机>` 的登录后后台路径，刷新。后台认这套 Cookie 就进去了。
 
-反直觉的地方在于收到 [Cookie](https://developer.mozilla.org/zh-CN/docs/Web/[HTTP](https://www.rfc-editor.org/rfc/rfc9110)/Cookies) 不等于进得去。后台若在 Cookie 之外还校验 access token 一类的一次性参数，用代理工具手动替换 Cookie 再放行，照样被弹回登录页。判断方法是刷新后看请求里除 Cookie 是否还有别的会话参数；一旦确认校验不止一项，就不该在 Cookie 上继续加码，改走复刻数据包。
+反直觉的地方在于收到 [Cookie](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies) 不等于进得去。后台若在 Cookie 之外还校验 access token 一类的一次性参数，用代理工具手动替换 Cookie 再放行，照样被弹回登录页。判断方法是刷新后看请求里除 Cookie 是否还有别的会话参数；一旦确认校验不止一项，就不该在 Cookie 上继续加码，改走复刻数据包。
 
 ## 进不了后台就改写请求：复刻数据包与表单劫持
 

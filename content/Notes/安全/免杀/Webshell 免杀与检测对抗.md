@@ -18,7 +18,7 @@ Webshell [免杀](https://attack.mitre.org/tactics/TA0005/)与检测对抗指网
 
 ## 一机一杀软，多虚拟机隔离
 
-免杀必须自己装杀软实测，但一台机器只能装一个，装两个会互相冲突；做法是多台虚拟机、一系统一产品，装了第三方杀软就关掉 Defender。
+[[免杀对象与免杀目标|免杀]]必须自己装杀软实测，但一台机器只能装一个，装两个会互相冲突；做法是多台虚拟机、一系统一产品，装了第三方杀软就关掉 Defender。
 
 两个杀软共存还会误导结论：样本已被 Defender 删掉，360 再查显示「无毒」，很容易误判成绕过；关掉 Defender 后 360 立刻报毒，原生后门照样没过。
 
@@ -40,7 +40,7 @@ Webshell [免杀](https://attack.mitre.org/tactics/TA0005/)与检测对抗指网
 
 - 安装与启动：`apt install suricata`；`-c /etc/suricata/suricata.yaml` 引用配置，`-i eth0` 指定网卡，`-s /etc/suricata/rules/Behinder3.rules` 加载冰蝎规则；
 - 命中看 `/var/log/suricata/fast.log`；
-- 规则集有 Emerging Threats 的 Open/Pro、OISF 的 trafficid、Positive Technologies 的 AttackDetection、abuse.ch 的 SSL 黑名单与 JA3 指纹、Stamus 的[横向移动](https://attack.mitre.org/tactics/TA0008/)规则等。
+- 规则集有 Emerging Threats 的 Open/Pro、OISF 的 trafficid、Positive Technologies 的 AttackDetection、abuse.ch 的 SSL 黑名单与 JA3 [[Web指纹识别|指纹]]、Stamus 的[横向移动](https://attack.mitre.org/tactics/TA0008/)规则等。
 
 结论：冰蝎 3.0 与 4.1 都被抓，换版本不等于免杀；规则按原始工具特征写，改过源码、打乱指纹后日志就是空的。反过来，冷门与自写工具能过不是技术更强，是特征没进库——用的人少，厂商来不及集成。蓝队平台弹出「CS 攻击」「哥斯拉连接」「FRP 攻击」这类结论，就是这些规则在起作用，写法见 [[Suricata 规则开发]]。
 
@@ -52,7 +52,7 @@ Webshell [免杀](https://attack.mitre.org/tactics/TA0005/)与检测对抗指网
 
 ## 文件不落地，查杀对象就换了
 
-讲义把内存封装、隐写分离列在静态手法里，内存加载落到 Web 侧就是内存马与无文件形态：代码不驻留磁盘，以中间件组件或脚本运行时结构常驻，文件特征码失去对象，检测只能退到内存、组件注册与请求流量。这层改文件解决不了，对抗点变成注册方式与请求形态，防守侧动作见 [[Web 内存马查杀]] 与 [[内存马]]。
+讲义把内存封装、隐写分离列在静态手法里，内存加载落到 Web 侧就是[[内存马]]与无文件形态：代码不驻留磁盘，以中间件组件或脚本运行时结构常驻，文件特征码失去对象，检测只能退到内存、组件注册与请求流量。这层改文件解决不了，对抗点变成注册方式与请求形态，防守侧动作见 [[Web 内存马查杀]] 与 [[内存马]]。
 
 ## 三条路线的边界
 

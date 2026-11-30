@@ -46,7 +46,7 @@ tags: [安全, 内网, 待核对]
 
 流程：新建机器账户（addcomputer.py、bloodyAD、Powermad 均可，优先不要明文的）→ 取 SID → 用 PowerView 的 RawSecurityDescriptor 把 SID 写进目标机属性 → getST.py 申请 `cifs/<靶机>` 并 `-impersonate <域管>` → `kerberos::ptc` 导入 → 连 C\$ 建服务上线。
 
-两个坑：退域重加只改机器名不换加域账号，SID 不会变；新建账户而不用被控用户，是因为申请票据要明文，而 2012 以上默认抓不到明文。
+两个坑：退域重加只改机器名不换加域账号，SID 不会变；新建账户而不用被控用户，是因为申请[[Kerberos 票据攻击|票据]]要明文，而 2012 以上默认抓不到明文。
 
 ## 落到一台机器上的判断顺序
 

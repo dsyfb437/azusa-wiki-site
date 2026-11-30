@@ -4,7 +4,7 @@ tags: [安全, 提权, 待核对]
 
 # SUID 与 SUDO 提权
 
-SUID 与 SUDO [提权](https://attack.mitre.org/tactics/TA0004/)，是利用「文件带 SUID 位」或「sudoers 给命令开免密」这两类便利配置拿 root 的提权方式；两者成因同源，区别在入口点与配置载体，此外 sudo 自身还有版本漏洞。
+SUID 与 SUDO [提权](https://attack.mitre.org/tactics/TA0004/)，是利用「文件带 SUID 位」或「sudoers 给命令开免密」这两类便利配置拿 root 的[[权限提升与权限转移|提权]]方式；两者成因同源，区别在入口点与配置载体，此外 sudo 自身还有版本漏洞。
 
 ## 一个改文件权限位，一个改命令的执行身份
 

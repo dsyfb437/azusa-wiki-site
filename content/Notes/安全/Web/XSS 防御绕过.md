@@ -26,7 +26,7 @@ HttpOnly 比 CSP 早，目标很窄：禁止 JavaScript 读到带该属性的 co
 
 黑盒判断看 F12 → 应用程序 → Cookie 的 HttpOnly 列有没有勾，或控制台执行 `document.cookie` 与面板值比对，一致即未启用；CSP 同理，把对方站上的图片地址贴到自己页面，加载不出来就是有策略。
 
-绕过面很窄：教材提到的那类是 CVE-2012-0053 一类，借站点留存的 phpinfo 页面把 [Cookie](https://developer.mozilla.org/zh-CN/docs/Web/[HTTP](https://www.rfc-editor.org/rfc/rfc9110)/Cookies) 写进 HTML 再用 JS 读，前提是目标确实开着 phpinfo，十年前的洞条件太苛刻。
+绕过面很窄：教材提到的那类是 CVE-2012-0053 一类，借站点留存的 phpinfo 页面把 [Cookie](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies) 写进 HTML 再用 JS 读，前提是目标确实开着 phpinfo，十年前的洞条件太苛刻。
 
 更实际的是换目标：不偷 cookie，改成钓鱼、浏览器攻击框架（BeEF）驱动的交互，或让受害者在已登录状态下自己提交数据（[[CSRF 请求伪造]]）。差别正在覆盖面——HttpOnly 只锁 cookie 一个点，CSP 把外部加载与提交全禁，教材说「CSP 才是最狠的」。
 

@@ -73,7 +73,7 @@ def tamper(payload, **kwargs):
 ## 卡住时按这个顺序排
 
 1. 先看 `-v 4` 的请求包：payload 有没有发出去、有没有被改写、目标是否真的收到。
-2. 区分「访问不到」与「绕不过」：前者是头、[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/[HTTP](https://www.rfc-editor.org/rfc/rfc9110)/Cookies)、编码层的问题，后者是过滤规则的问题，两者解法相反。
+2. 区分「访问不到」与「绕不过」：前者是头、[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies)、编码层的问题，后者是过滤规则的问题，两者解法相反。
 3. 权限类操作（文件、命令）失败，回查 `--current-user` 与 `--privileges`，别急着换参数。
 4. 数据类操作失败，确认上一步是否跑完、库名表名是否与回显一致。
 5. 都排除后再调 `--level` 与 `--risk` 扩大尝试范围，或用 `--proxy` 逐包比对。

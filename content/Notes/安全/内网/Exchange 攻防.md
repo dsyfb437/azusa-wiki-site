@@ -34,12 +34,12 @@ ProxyShell 是链而不是单点：CVE-2021-34473 做 ACL 绕过，CVE-2021-3452
 ## 认证后路线：17144 写文件与 0688 反序列化
 
 - CVE-2020-17144：仅 2010 系列可用，工具按「邮箱地址 + 用户名 + 密码」传递（邮箱写域名结构，不写 IP），效果是往 Exchange 站点目录写入 `.aspx` 再访问上线；Exchange 与域控同机时，写入即等于拿到域控权限。同一目标短时间内不能重复写，第一次失败通常要重启目标再打。
-- CVE-2020-0688：ECP 的[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)，任一邮箱账号即可触发；根因是 ViewState 使用可预测的机器密钥，用 ysoserial 生成 payload 交给脚本执行，参数依次为地址、邮箱名、密码、命令。
+- CVE-2020-0688：ECP 的[反序列化](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)，任一邮箱账号即可触发；根因是 ViewState 使用可预测的机器密钥，用 ysoserial 生成 payload 交给脚本执行，参数依次为地址、邮箱名、密码、命令。
 - 验证是否打通：先 `tasklist /svc` 确认目标进程不在，执行后看 `cmd.exe`、`mstsc` 是否出现，确认后再换成下载并执行后门的动作上线。
 
 ## 有邮箱之后：钓鱼与邮件内容
 
-有凭据也就有了[权限维持](https://attack.mitre.org/tactics/TA0003/)的空间（讲义未展开）。更常见的后续是以真实员工身份从 OWA 发信：附件投递[免杀](https://attack.mitre.org/tactics/TA0005/)后门；或正文只放超链接，指向内网自建的站点，配合监听抓访问者的 [NTLM](https://learn.microsoft.com/en-us/windows/win32/secauthn/microsoft-ntlm) hash 并导回本地使用。批量导出邮件的价值不在数量，而在筛敏感信息（有人把账号密码直接写在邮件里）与用户画像——后者正是写钓鱼话术的素材。
+有凭据也就有了[权限维持](https://attack.mitre.org/tactics/TA0003/)的空间（讲义未展开）。更常见的后续是以真实员工身份从 OWA 发信：附件投递[[免杀对象与免杀目标|免杀]]后门；或正文只放超链接，指向内网自建的站点，配合监听抓访问者的 NTLM hash 并导回本地使用。批量导出邮件的价值不在数量，而在筛敏感信息（有人把账号密码直接写在邮件里）与用户画像——后者正是写钓鱼话术的素材。
 
 ## 实操最容易绊住的几处
 

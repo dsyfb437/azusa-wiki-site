@@ -4,7 +4,7 @@ tags: [安全, Web, 待核对]
 
 # Java 组件漏洞与不出网利用
 
-Java 的 [JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON) 解析、日志、认证、[XML](https://developer.mozilla.org/zh-CN/docs/Web/XML/XML_introduction) 转换都靠第三方组件，这些组件解析外部数据时会把执行流引到 [JNDI](https://docs.oracle.com/javase/tutorial/jndi/) 的 RMI/[LDAP](https://www.rfc-editor.org/rfc/rfc4511) 服务或本地 gadget；目标不回显、不出网时，还要换信道把结果带出来。
+Java 的 [JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON) 解析、日志、认证、[XML](https://developer.mozilla.org/zh-CN/docs/Web/XML/XML_introduction) 转换都靠第三方组件，这些组件解析外部数据时会把执行流引到 [JNDI](https://docs.oracle.com/javase/tutorial/jndi/) 的 RMI/LDAP 服务或本地 gadget；目标不回显、不出网时，还要换信道把结果带出来。
 
 ## 成立条件是库被引用、变量可控、版本在影响范围
 
@@ -37,7 +37,7 @@ Java 的 [JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Referenc
 
 1. **带外**：让目标解析 DNSLog 域名，最通用，DNS 是解析基础、防火墙不敢全关；坑是记录被污染、有延迟，有的位置只认 LDAP，见 [[不回显带外通信]]。
 2. **写静态文件**：把结果重定向进 Web 可访问目录的 `.txt`、`.js`、`.html` 再访问，要求目录可写、可访问。
-3. **回显到响应**：结果拼进当前请求响应，或落内存马（Filter、Servlet 等）另请求读，见 [[内存马]]；报错也能带出一部分。
+3. **回显到响应**：结果拼进当前请求响应，或落[[内存马]]（Filter、Servlet 等）另请求读，见 [[内存马]]；报错也能带出一部分。
 
 前两条要能出网或有写权限；否则只剩延迟、布尔差异。JNDI 反连本身要出网，否则只能打本地 gadget。
 

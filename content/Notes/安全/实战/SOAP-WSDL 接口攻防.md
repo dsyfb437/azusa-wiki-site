@@ -32,7 +32,7 @@ SOAP 服务常在 `?wsdl`、`.asmx?WSDL`、`/services/` 等路径暴露描述文
 
 ## 工具之外还要看契约本身
 
-WSDL 是契约先行的 RPC，Swagger 描述 REST 路由与 [JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON) 参数，两者同属接口文档泄漏；REST 侧有现成的参数枚举与越权测试路径（[[Swagger 接口文档泄露]]），SOAP 侧更依赖人工读 WSDL，共性都是「文档即攻击面」（[[API 接口安全与分类特征]]）。SOAP 走 XML 解析，顺手测外部实体与 XPath 注入是合理延伸（[[XXE 外部实体注入]]）。
+WSDL 是契约先行的 RPC，Swagger 描述 REST 路由与 [JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON) 参数，两者同属接口文档泄漏；REST 侧有现成的参数枚举与[[越权与未授权访问|越权]]测试路径（[[Swagger 接口文档泄露]]），SOAP 侧更依赖人工读 WSDL，共性都是「文档即攻击面」（[[API 接口安全与分类特征]]）。SOAP 走 XML 解析，顺手测外部实体与 XPath 注入是合理延伸（[[XXE 外部实体注入]]）。
 
 来源：第 91-1 天讲义；本日无视频笔记。相关：[[Swagger 接口文档泄露]]、[[API 接口安全与分类特征]]、[[SQL 盲注]]、[[越权与未授权访问]]
 

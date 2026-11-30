@@ -16,7 +16,7 @@ Java 反序列化漏洞是 `readObject` 一类原生接口把外部字节流还�
 - **XML**：`XMLDecoder.readObject()`，payload 是 XML 文本，前面写对象结构、后面跟要执行的动作，换目标时只改动作那一段。
 - **YAML**：`SnakeYaml` 的 `load()`，支持完整的 YAML 1.1 规范，能把文档直接映射成 Java 对象。
 
-对 [JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON) 做[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)不算原生，走 fastjson、jackson 这类组件，用公开 POC 对版本去打（见 [[FastJson 反序列化]]）。两条线的区别很实际：原生要自己用工具生成 payload，组件是照版本挑 EXP。
+对 [JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON) 做[反序列化](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)不算原生，走 fastjson、jackson 这类组件，用公开 POC 对版本去打（见 [[FastJson 反序列化]]）。两条线的区别很实际：原生要自己用工具生成 payload，组件是照版本挑 EXP。
 
 ## 选链只取决于项目里有没有这个库
 

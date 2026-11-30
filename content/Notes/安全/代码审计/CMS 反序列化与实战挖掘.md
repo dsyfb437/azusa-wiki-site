@@ -4,7 +4,7 @@ tags: [安全, 代码审计, 待核对]
 
 # CMS 反序列化与实战挖掘
 
-面向 PHP 框架类 CMS 的[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)挖掘，核心是把框架自带的利用链与业务代码里那个真正的反序列化入口接起来，并用版本与源码特征确定影响面。
+面向 PHP 框架类 CMS 的[反序列化](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)挖掘，核心是把框架自带的利用链与业务代码里那个真正的反序列化入口接起来，并用版本与源码特征确定影响面。
 
 ## 链不是漏洞，入口才是
 

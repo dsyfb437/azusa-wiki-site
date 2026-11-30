@@ -19,7 +19,7 @@ SOCKS 是会话层的通用代理协议，只按目标地址把 TCP 连接交给
 
 - **Cobalt Strike**：右键已上线主机 → 代理转发 → 选 Socks4a/Socks5 → 填端口，节点开在 CS 服务端那一侧。
 - **MSF**：`auxiliary/server/socks_proxy` 模块，设版本、端口（默认 1080，实操常换 8989）、可选账号密码，必须 `start` 之后节点才可用；只 `set` 不 run 是另一类典型报错。
-- **图形代理工具**（Proxifier 一类）：代理服务器 → 编辑 → 地址填 [C2](https://attack.mitre.org/tactics/TA0011/) 服务器或跳板机 IP，端口填节点端口，勾上对应的 4a/5。
+- **图形代理工具**（Proxifier 一类）：代理服务器 → 编辑 → 地址填 C2 服务器或跳板机 IP，端口填节点端口，勾上对应的 4a/5。
 - **Linux**：`/etc/proxychains4.conf` 末尾写 `socks5 <本机> 8989`，用 `proxychains4 <命令> <目标>` 前缀调用，如 `proxychains4 curl http://<靶机>`。
 
 最容易错的一步是把地址栏填成被控主机的 IP。那台机器本来就通讯不到，能连的只有 C2 或跳板机——节点是 C2 在替它监听。

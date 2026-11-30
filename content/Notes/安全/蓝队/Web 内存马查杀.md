@@ -4,7 +4,7 @@ tags: [安全, 蓝队, 待核对]
 
 # Web 内存马查杀
 
-Web 内存马查杀是在磁盘上找不到后门文件的前提下，从运行中的 JVM 已加载类与容器注册项里定位后门、反编译定性，再摘除注册或重部署清掉的应急处置动作，是 [[Webshell 查杀]] 在内存侧的另一半，也是 [[无文件内存马]] 的对位防守手段。
+Web [[内存马]]查杀是在磁盘上找不到后门文件的前提下，从运行中的 JVM 已加载类与容器注册项里定位后门、反编译定性，再摘除注册或重部署清掉的应急处置动作，是 [[Webshell 查杀]] 在内存侧的另一半，也是 [[无文件内存马]] 的对位防守手段。
 
 ## 先定中间件与框架，才知道该翻哪张注册表
 
@@ -61,9 +61,9 @@ jsp 脚本工具要往站点里放一个 jsp 才能跑，属于「温和但有�
 1. 导出可疑类的字节码、反编译源码、路由清单、日志片段与 `classloader` 输出留存。
 2. 按类型清除：容器组件型摘注册项或重启进程；类来自 Jar 内的删 class 后重打包；有 agent 痕迹的查 `-javaagent` 启动参数与 attach 记录，处理随行 jar。
 3. 重启或重部署后复扫，确认注册项与可疑类都消失。
-4. 回溯入口：内存马是结果不是原因，上游多是[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)、表达式注入、[文件上传](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)或组件漏洞，入口不补会被再次植入；同时确认没有文件型后门做二次注入。
+4. 回溯入口：内存马是结果不是原因，上游多是[反序列化](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)、表达式注入、[文件上传](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)或组件漏洞，入口不补会被再次植入；同时确认没有文件型后门做[[二次注入与堆叠注入|二次注入]]。
 
-日志多数不存 POST 正文，参数与工具指纹要靠流量侧补，见 [[流量包捕获与解密]]。内存马本身的形态与植入方式见 [[内存马]]。
+日志多数不存 POST 正文，参数与工具[[Web指纹识别|指纹]]要靠流量侧补，见 [[流量包捕获与解密]]。内存马本身的形态与植入方式见 [[内存马]]。
 
 来源：第 220、221 天讲义；无视频笔记。相关：[[内存马]]、[[无文件内存马]]、[[Webshell 查杀]]、[[Web 入侵应急分析入口]]
 

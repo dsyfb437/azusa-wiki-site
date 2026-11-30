@@ -22,7 +22,7 @@ Filter 通过 `web.xml` 的 `<filter-mapping>` 或注解 `@WebFilter` 注册，�
 
 入口的第二处来源是路由声明：Spring 看 `@RequestMapping` / `@GetMapping`，Servlet 看 `web.xml` 的 `<servlet-mapping>` 与 `@WebServlet`，Struts 看 `struts.xml` 的 action。
 
-先抓包拿 URL，再回源码搜路由字符串；搜不到通常是代码被打进 jar：按配置里的包名定位 jar，右键「添加为库」反编译。案例中搜路由只命中 JSP 与 JS，而 JS 只做接收与预览，落盘仍要回到 Java。
+先[[抓包技术与协议分析|抓包]]拿 URL，再回源码搜路由字符串；搜不到通常是代码被打进 jar：按配置里的包名定位 jar，右键「添加为库」反编译。案例中搜路由只命中 JSP 与 JS，而 JS 只做接收与预览，落盘仍要回到 Java。
 
 ## 危险函数向上找调用者，是定位无路由封装方法的唯一办法
 

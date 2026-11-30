@@ -8,7 +8,7 @@ Afrog PoC 开发是把一次漏洞验证要发的请求、判定回显的条件�
 
 ## 三段结构：id/info、set/rules、expression
 
-Afrog 用 Go 编写，PoC 覆盖 CVE、CNVD、默认口令、信息泄露、指纹识别、未授权访问、任意文件读取、命令执行等类型。教材认为它的语法是「前半截 [[Nuclei PoC 开发]]、后半截 [[Xray PoC 开发]]」的拼合，前两个工具的模板写过一遍之后基本可以直接上手。
+Afrog 用 Go 编写，PoC 覆盖 CVE、CNVD、默认口令、信息泄露、[[Web指纹识别|指纹]]识别、[[越权与未授权访问|未授权访问]]、[[文件下载与目录穿越|任意文件读取]]、命令执行等类型。教材认为它的语法是「前半截 [[Nuclei PoC 开发]]、后半截 [[Xray PoC 开发]]」的拼合，前两个工具的模板写过一遍之后基本可以直接上手。
 
 - `id` 与 `info`：漏洞编号与元信息，`info.name`、`info.severity`、`info.author`、`info.links`、`info.verified`、`info.created` 对应扫描结果里显示的那几行；
 - `set`：变量区，反连对象、随机数和 URL 片段在这里生成，用不到就整段删掉；

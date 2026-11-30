@@ -4,7 +4,7 @@ tags: [安全, 提权, 待核对]
 
 # PATH、NFS 与 Cron 提权
 
-PATH、NFS 与 Cron [提权](https://attack.mitre.org/tactics/TA0004/)，指利用 Linux 自带服务与功能的配置疏漏提权：Cron 改写 root 定时执行的脚本即可，PATH 与 NFS 本身不直接给 root，要靠 SUID 把可控文件或命令变成 root 进程。
+PATH、NFS 与 Cron [提权](https://attack.mitre.org/tactics/TA0004/)，指利用 Linux 自带服务与功能的配置疏漏[[权限提升与权限转移|提权]]：Cron 改写 root 定时执行的脚本即可，PATH 与 NFS 本身不直接给 root，要靠 SUID 把可控文件或命令变成 root 进程。
 
 ## 三者都是配置疏漏，不是漏洞本身
 

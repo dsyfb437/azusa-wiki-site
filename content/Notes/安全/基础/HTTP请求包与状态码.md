@@ -8,7 +8,7 @@ tags: [安全, 基础, 待核对]
 
 ## 请求包按四块拆：方法、路径、头部、正文
 
-请求包拆成方法、URL（路径）、头部、正文四块，抓包里看到的就是这个顺序：请求行（方法 + 路径 + 版本）在最前，接着是 Host、User-Agent、[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies) 一类头部，空行之后才是正文。
+请求包拆成方法、URL（路径）、头部、正文四块，[[抓包技术与协议分析|抓包]]里看到的就是这个顺序：请求行（方法 + 路径 + 版本）在最前，接着是 Host、User-Agent、[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies) 一类头部，空行之后才是正文。
 
 GET 没有正文，参数跟 URL 走；POST 有正文，表单、账号密码、上传文件都放这里，与头部以空行分隔。判断一个包是不是 POST 只看有没有正文，不看业务形态——登录也能用 GET 传参，数据量大时才倾向 POST。
 

@@ -29,7 +29,7 @@ MSF 自带 `run post/multi/recon/local_exploit_suggester`，设好 `session` 即
 
 ## 同一个 CVE 下的多个 EXP，失败不等于不存在
 
-找 EXP 的入口是 GitHub 上的 POC 汇总项目，按编号检索，一个编号下常有多人写的多份实现，用途也不同：有的直接提权改密码，有的反弹 shell，有的只读文件验证。同一台机器上一份跑不起来，多半是作者、版本或利用条件不匹配，换一份再试，不能据此判定没有这个洞。
+找 EXP 的入口是 GitHub 上的 POC 汇总项目，按编号检索，一个编号下常有多人写的多份实现，用途也不同：有的直接[[权限提升与权限转移|提权]]改密码，有的反弹 shell，有的只读文件验证。同一台机器上一份跑不起来，多半是作者、版本或利用条件不匹配，换一份再试，不能据此判定没有这个洞。
 
 顺序是「脚本命中 → 看 MSF 有没有集成模块 → 没有再找 EXP」。有模块最省事：`search cve:2021-4034` 直接给出模块路径（`exploit/linux/local/cve_2021_4034_pwnkit_lpe_pkexec`、`exploit/linux/local/cve_2022_0847_dirtypipe`），设 `LHOST` 与 `SESSION` 后 `run` 即换出 root 会话。没有模块才走下载、编译、上传，取舍与 [[补丁对比与 EXP 筛选]] 一致。
 

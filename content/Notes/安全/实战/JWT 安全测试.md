@@ -4,7 +4,7 @@ tags: [安全, 实战, 待核对]
 
 # JWT 安全测试
 
-JWT 安全测试是从抓包结果里认出三段式 token、解出 payload 判断哪些声明被服务端当真，再改声明重放以确认能否读到他人数据的实战验证方法；在小程序这类不带 [Cookie](https://developer.mozilla.org/zh-CN/docs/Web/[HTTP](https://www.rfc-editor.org/rfc/rfc9110)/Cookies) 的前端里，它常是唯一的身份入口。
+JWT 安全测试是从[[抓包技术与协议分析|抓包]]结果里认出三段式 token、解出 payload 判断哪些声明被服务端当真，再改声明重放以确认能否读到他人数据的实战验证方法；在小程序这类不带 [Cookie](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies) 的前端里，它常是唯一的身份入口。
 
 ## 抓包时按三段结构把 token 认出来
 

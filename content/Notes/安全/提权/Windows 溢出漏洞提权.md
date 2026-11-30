@@ -4,7 +4,7 @@ tags: [安全, 提权, 待核对]
 
 # Windows 溢出漏洞提权
 
-Windows 溢出漏洞[提权](https://attack.mitre.org/tactics/TA0004/)指拿到 Web 权限后，借目标系统已公开的内核或系统组件溢出漏洞（提权 EXP）把低权限服务账号换成 Administrator 或 SYSTEM 的做法，只讲 MSF、CS 这类工具的现成利用。
+Windows 溢出漏洞[提权](https://attack.mitre.org/tactics/TA0004/)指拿到 Web 权限后，借目标系统已公开的内核或系统组件溢出漏洞（[[权限提升与权限转移|提权]] EXP）把低权限服务账号换成 Administrator 或 SYSTEM 的做法，只讲 MSF、CS 这类工具的现成利用。
 
 ## 三个变量叠加出「Web 权限为什么低」
 
@@ -39,7 +39,7 @@ Windows 溢出漏洞[提权](https://attack.mitre.org/tactics/TA0004/)指拿到 
 能打通的洞有共同点：公开时间够久，有人写了利用并调到稳定。
 
 - 公开版 MSF 漏洞库旧、bug 也多，新版 payload 与老版本检测模块各有问题，讲义最后停在 6.2 这一中间版本才跑通。
-- 后门常被直接查杀，改名重传只是临时办法，提权与[横向移动](https://attack.mitre.org/tactics/TA0008/)阶段都要先做[免杀](https://attack.mitre.org/tactics/TA0005/)。
+- 后门常被直接查杀，改名重传只是临时办法，提权与[横向移动](https://attack.mitre.org/tactics/TA0008/)阶段都要先做[[免杀对象与免杀目标|免杀]]。
 - CS 插件整理的手段比公开版 MSF 新一些，但依赖第三方作者更新，断更就失效。
 - 云服务器上第一个洞常复现不出来，新手优先用本地虚拟机搭靶场。
 

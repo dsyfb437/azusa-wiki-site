@@ -4,7 +4,7 @@ tags: [安全, 开发, 待核对]
 
 # Cookie、Session 与 Token 身份验证
 
-[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/[HTTP](https://www.rfc-editor.org/rfc/rfc9110)/Cookies)、Session 与 Token 是后台判定「这次请求是谁发的」的三套凭据：Cookie 把身份值存在浏览器、Session 把会话数据存在服务端并以一个会话 ID 索引、Token 则为每次请求另发一个不可预知的一次性编号。
+[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies)、Session 与 Token 是后台判定「这次请求是谁发的」的三套凭据：Cookie 把身份值存在浏览器、Session 把会话数据存在服务端并以一个会话 ID 索引、Token 则为每次请求另发一个不可预知的一次性编号。
 
 ## 三种凭据的分工：身份、会话、一次性编号
 

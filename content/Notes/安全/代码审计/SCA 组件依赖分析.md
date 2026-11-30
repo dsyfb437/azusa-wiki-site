@@ -43,7 +43,7 @@ SCA 的结论全压在版本号上，常见的失真点：
 
 - OpenSCA：开源，有 IDE 插件和命令行，个人审计首选。
 - MurphySec Code Scan、CodeArts Check：免费插件配云端组件库，认证后直接扫。
-- OWASP Dependency-Check：开源命令行，按组件指纹匹配 NVD 漏洞库，适合接进 CI 批量跑。
+- OWASP Dependency-Check：开源命令行，按组件[[Web指纹识别|指纹]]匹配 NVD 漏洞库，适合接进 CI 批量跑。
 - TCA、华为云、阿里云代码分析：企业 SDL 平台，报告与修复流程一体，需企业主体。
 
 Java 工程先装一个插件把清单拉出来，再逐条判断哪些值得跟。SCA 到清单为止，往下是用 [[第三方组件依赖挖掘]] 确认调用与利用条件，整条流水线的角色分工见 [[IAST 与 DevSecOps]]，具体链的落点见 [[Java 组件漏洞与不出网利用]]。
