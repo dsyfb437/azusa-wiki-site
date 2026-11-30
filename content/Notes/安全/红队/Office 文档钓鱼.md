@@ -39,7 +39,7 @@ Office 默认不执行宏，文档加载宏之后必须由用户点「启用内�
 把模板那条线用到底，本地文档可以一条宏语句都没有：
 
 1. 做一个带宏的恶意模板，存成 .dotm；
-2. 把模板传到能出网的托管位置（自建 HTTP、对象存储、Github 等）；
+2. 把模板传到能出网的托管位置（自建 [HTTP](https://www.rfc-editor.org/rfc/rfc9110)、对象存储、Github 等）；
 3. 新建一个 docx，套一个现成模板并保存；
 4. 把 docx 当 zip 解开，改 `word/_rels/settings.xml.rels` 里对应关系的 `Target` 属性，指向远程 dotm 的地址；
 5. 重新压成 zip，后缀写回 .docx；

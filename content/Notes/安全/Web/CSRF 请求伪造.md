@@ -4,7 +4,7 @@ tags: [安全, Web, 待核对]
 
 # CSRF 请求伪造
 
-CSRF（跨站请求伪造）是借助受害者浏览器里仍然有效的登录态，从第三方页面自动发出本该由本人点击的请求，让目标站按会话把它当成用户操作执行；它不窃取 Cookie，利用的是浏览器对目标站自动携带 Cookie 的机制。
+[CSRF](https://owasp.org/www-community/attacks/csrf)（跨站请求伪造）是借助受害者浏览器里仍然有效的登录态，从第三方页面自动发出本该由本人点击的请求，让目标站按会话把它当成用户操作执行；它不窃取 [Cookie](https://developer.mozilla.org/zh-CN/docs/Web/[HTTP](https://www.rfc-editor.org/rfc/rfc9110)/Cookies)，利用的是浏览器对目标站自动携带 Cookie 的机制。
 
 ## 成立要三个条件，卡点在第二个
 

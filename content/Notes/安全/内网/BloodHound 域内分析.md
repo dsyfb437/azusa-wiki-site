@@ -23,7 +23,7 @@ AdFind 按对象逐行输出，关系靠人脑拼。BloodHound 把用户、组�
 - 采集器要读 LDAP、远程注册表、本地管理员组与会话，须持域内凭据且能解析 DC，实践中直接放被控的域成员机；目标机缺 .NET 时 `SharpHound.exe` 起不来，可换 PowerShell 版。
 - 客户端与 Neo4j 只处理本地图数据，放攻击机，采集包拉回再导入。
 - 若在攻击机跑采集器，其 DNS 不是域内 DNS，解析 `<目标域>` 会落空，须改 `hosts` 钉到 DC 的 IP，与 [[SPN 扫描与域控定位]] 同理：先有 DC 地址，域工具才谈得上跑。
-- FScan 这类只走网络的扫描器可留在攻击机经 [[Socks 代理]] 打目标网段；采集器必须落地，先过免杀与体积关。
+- FScan 这类只走网络的扫描器可留在攻击机经 [[Socks 代理]] 打目标网段；采集器必须落地，先过[免杀](https://attack.mitre.org/tactics/TA0005/)与体积关。
 
 ## 图标、Owned 标记与预置查询
 
@@ -48,7 +48,7 @@ Abuse Info 面板给出每条边的思路与命令模板。
 ## 与 AdFind、Pillager 的分工
 
 - **AdFind**：`-sc dclist` 定位域控，`-users`、`-f "objectClass=group"`、`-f "objectcategory=computer"` 按类拉对象，`-dn` 只出精简字段；适合脚本核验或查原始属性。
-- **Pillager**：后渗透本机信息收集，覆盖浏览器密码、SecureCRT 与 Xshell 连接配置、WiFi、截屏，产出本机凭据而非域关系图。
+- **Pillager**：后渗透本机[信息收集](https://attack.mitre.org/tactics/TA0007/)，覆盖浏览器密码、SecureCRT 与 Xshell 连接配置、WiFi、截屏，产出本机凭据而非域关系图。
 - **FScan**：先摸清网段存活主机、端口与服务，为域内定位提供清单。
 
 常见顺序：扫描定目标 → 拿下一台域成员机 → 采集器取数 → 图查询定路径 → 按边类型选手法。

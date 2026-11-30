@@ -4,7 +4,7 @@ tags: [安全, 红队, 待核对]
 
 # BadUSB 近源投递
 
-BadUSB 近源投递是把 Arduino 类开发板的固件刷成 HID 键盘，插进目标机后由固件按顺序「敲」出命令、拉取载荷并上线 C2，不依赖自动运行，也不需要用户点任何东西。
+BadUSB 近源投递是把 Arduino 类开发板的固件刷成 HID 键盘，插进目标机后由固件按顺序「敲」出命令、拉取载荷并上线 [C2](https://attack.mitre.org/tactics/TA0011/)，不依赖自动运行，也不需要用户点任何东西。
 
 ## 近源场景里它替代的是「人坐到机器前」
 
@@ -48,7 +48,7 @@ USB 设备是「自报家门」的：主机读设备描述符和接口描述符�
 
 ## 绕得过什么、绕不过什么
 
-「命令绕过 + 分离免杀」是教材给 BadUSB 的定位，作用点很窄：
+「命令绕过 + 分离[免杀](https://attack.mitre.org/tactics/TA0005/)」是教材给 BadUSB 的定位，作用点很窄：
 
 - 绕得过的是命令行字符串匹配：`IEX` 下载执行的特征、`certutil` 的明文 URL、PowerShell 白名单，可以靠编码、换下载器、混淆脚本躲开（[[AMSI 与 ETW 绕过]]、[[PowerShell 无文件落地与 C Sharp 参数调用]]）。
 - 绕不过行为面：`MODE CON` 缩窗口、运行框拉起 `cmd.exe`、控制台里再出 `certutil.exe` / `powershell.exe`，这串父子进程在进程审计与 EDR 的键盘注入类规则里是典型序列。

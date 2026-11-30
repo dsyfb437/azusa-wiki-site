@@ -4,7 +4,7 @@ tags: [安全, 免杀, 待核对]
 
 # Webshell 免杀与检测对抗
 
-Webshell 免杀与检测对抗指网站后门写进站点目录之后，怎么绕开杀毒软件的文件查杀、命令行为拦截和流量设备识别，以及蓝队怎么布这三层检查；它不管漏洞怎么拿、权限怎么提，只管落地之后这一段。
+Webshell [免杀](https://attack.mitre.org/tactics/TA0005/)与检测对抗指网站后门写进站点目录之后，怎么绕开杀毒软件的文件查杀、命令行为拦截和流量设备识别，以及蓝队怎么布这三层检查；它不管漏洞怎么拿、权限怎么提，只管落地之后这一段。
 
 ## 三层检测各看什么
 
@@ -40,7 +40,7 @@ Webshell 免杀与检测对抗指网站后门写进站点目录之后，怎么�
 
 - 安装与启动：`apt install suricata`；`-c /etc/suricata/suricata.yaml` 引用配置，`-i eth0` 指定网卡，`-s /etc/suricata/rules/Behinder3.rules` 加载冰蝎规则；
 - 命中看 `/var/log/suricata/fast.log`；
-- 规则集有 Emerging Threats 的 Open/Pro、OISF 的 trafficid、Positive Technologies 的 AttackDetection、abuse.ch 的 SSL 黑名单与 JA3 指纹、Stamus 的横向移动规则等。
+- 规则集有 Emerging Threats 的 Open/Pro、OISF 的 trafficid、Positive Technologies 的 AttackDetection、abuse.ch 的 SSL 黑名单与 JA3 指纹、Stamus 的[横向移动](https://attack.mitre.org/tactics/TA0008/)规则等。
 
 结论：冰蝎 3.0 与 4.1 都被抓，换版本不等于免杀；规则按原始工具特征写，改过源码、打乱指纹后日志就是空的。反过来，冷门与自写工具能过不是技术更强，是特征没进库——用的人少，厂商来不及集成。蓝队平台弹出「CS 攻击」「哥斯拉连接」「FRP 攻击」这类结论，就是这些规则在起作用，写法见 [[Suricata 规则开发]]。
 

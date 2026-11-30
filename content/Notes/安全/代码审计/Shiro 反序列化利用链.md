@@ -62,7 +62,7 @@ PriorityQueue#readObject -> heapify -> siftDown -> siftDownUsingComparator
 
 同一目标打三条现成链，可能只有一条有反应。教材实测是 CB 成功、两条 CC 无反应，原因不是缺 `commons-collections`（目标装了 3.2.1），而是生成器按 3.1 写、版本有差异，加上 Shiro 对该包做过修改，两者叠加打不动。CB 稳是因为 `commons-beanutils` 是 Shiro 默认自带的 jar，用到的类都在依赖里，故称无依赖 CB 链。
 
-于是形成审计判断：拿到疑似 Shiro 的站点，先确认版本与 Key，再看目标依赖里有什么——版本对得上才走 CC/CB 这类能执行命令的链，对不上只能用 JDK 自带的那几条（URLDNS、JDBC），危害从 RCE 降为信息外带。
+于是形成审计判断：拿到疑似 Shiro 的站点，先确认版本与 Key，再看目标依赖里有什么——版本对得上才走 CC/CB 这类能执行命令的链，对不上只能用 JDK 自带的那几条（URLDNS、[JDBC](https://docs.oracle.com/javase/tutorial/jdbc/)），危害从 RCE 降为信息外带。
 
 来源：第 123 天讲义；第 124 天视频笔记。相关：[[Shiro 反序列化]]、[[原生反序列化与 CC 链]]、[[FastJson 反序列化]]、[[Java 原生反序列化]]
 

@@ -10,7 +10,7 @@ WebShell 工具流量分析是在抓到的 pcap 里按各管理端自带的请�
 
 工具虽多，还原难度只有两类。菜刀与蚁剑属于编码派：正文接近明文或只做 base64、rot13 一层编码，不需要密钥，认出编码器就能按相反顺序还原。冰蝎、天蝎、哥斯拉属于密钥派：载荷是 AES 或异或叠加 base64 的密文，密钥默认内置在工具与其生成的后门文件里，改过才失效。前者读流量像读日志，后者必须先拿到密钥。
 
-访问日志通常只留请求行与状态码，POST 体不落盘，确认 WebShell 交互细节只能回到报文层，抓包与 TLS 解密的前置步骤见[[流量包捕获与解密]]，文件侧对号见[[Webshell 查杀]]。
+访问日志通常只留请求行与状态码，POST 体不落盘，确认 WebShell 交互细节只能回到报文层，抓包与 [TLS](https://www.rfc-editor.org/rfc/rfc8446) 解密的前置步骤见[[流量包捕获与解密]]，文件侧对号见[[Webshell 查杀]]。
 
 ## 过滤表达式：先框主机，再框到一条会话
 
@@ -49,7 +49,7 @@ Wireshark 的过滤是逐层收窄，先主机后协议再单条请求：
 哥斯拉的特征最结构化，教材给了几条强判据：
 
 - 包数：连接失败（密码或密钥不对）只有 2 个包，成功则为 3 个；
-- 首包：请求体很大，携带的是配置信息，请求里没有 Cookie，服务器响应体为空，只生成一个 session；后续每个请求都把该 session 放进 Cookie；
+- 首包：请求体很大，携带的是配置信息，请求里没有 [Cookie](https://developer.mozilla.org/zh-CN/docs/Web/[HTTP](https://www.rfc-editor.org/rfc/rfc9110)/Cookies)，服务器响应体为空，只生成一个 session；后续每个请求都把该 session 放进 Cookie；
 - Cookie：服务端下发的会话值末尾多一个分号，正常框架与浏览器不会这样写；
 - 请求头：Accept 为 `text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8`，Accept-Language 停在 `zh-CN,zh;q=0.8,zh-TW;q=0.7,zh-HK;q=0.5,en-US;q=0.3,en;q=0.2` 这组旧默认值上。
 

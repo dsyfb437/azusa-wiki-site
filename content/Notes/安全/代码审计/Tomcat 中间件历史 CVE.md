@@ -4,7 +4,7 @@ tags: [安全, 代码审计, 待核对]
 
 # Tomcat 中间件历史 CVE
 
-Tomcat 历史 CVE 指围绕 Tomcat 自身 Servlet 容器实现披露的漏洞，成因都能归到「请求落进哪条路由、由哪个方法处理、该处缺了哪项判断」，判定止于版本区间与配置前提。
+Tomcat 历史 CVE 指围绕 Tomcat 自身 [Servlet](https://jakarta.ee/specifications/servlet/) 容器实现披露的漏洞，成因都能归到「请求落进哪条路由、由哪个方法处理、该处缺了哪项判断」，判定止于版本区间与配置前提。
 
 ## `conf/web.xml` 的两条路由定下了谁处理请求
 

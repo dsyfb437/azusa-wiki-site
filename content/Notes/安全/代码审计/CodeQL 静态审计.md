@@ -52,7 +52,7 @@ CSV 一行一条告警，给的是规则名、severity、message、文件与起�
 
 ## 官方规则不够用，就重写规则包
 
-同一个项目上，原生 CodeQL 只报出 5 个反序列化点和几个 XSS，SQL 注入一条没有。换成 CodeQLpy 这类重写升级官方 Java 规则的规则包，Fastjson 反序列化、文件上传、路径穿越、MyBatis SQL 注入（见 [[Java 持久层注入]]）、Log4j 全被翻出来。
+同一个项目上，原生 CodeQL 只报出 5 个[反序列化](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)点和几个 [XSS](https://owasp.org/www-community/attacks/xss/)，[SQL 注入](https://portswigger.net/web-security/sql-injection)一条没有。换成 CodeQLpy 这类重写升级官方 Java 规则的规则包，Fastjson 反序列化、[文件上传](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)、路径穿越、MyBatis SQL 注入（见 [[Java 持久层注入]]）、Log4j 全被翻出来。
 
 用法还是建库加查询，脚本包了一层：`-t <源码目录> -c` 初始化、生成数据库、`-d <库路径>` 检测，一次十几分钟起步。这印证了一点：CodeQL 的价值不在开箱即用，而在 SDK 与规则库开放，谁都能按需改写规则。
 

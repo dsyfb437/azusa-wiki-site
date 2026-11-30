@@ -8,7 +8,7 @@ Kubelet 与 API Server 未授权指 kube-apiserver 的 8080 / 6443 与 kubelet �
 
 ## kube-apiserver 的 8080 与 6443：同一服务的两种认证形态
 
-两个口分工明确：**8080** 是 HTTP 的 insecure 端口，不校验身份，定位是测试用；**6443** 走 HTTPS 与 TLS，默认要认证。
+两个口分工明确：**8080** 是 [HTTP](https://www.rfc-editor.org/rfc/rfc9110) 的 insecure 端口，不校验身份，定位是测试用；**6443** 走 HTTPS 与 [TLS](https://www.rfc-editor.org/rfc/rfc8446)，默认要认证。
 
 分界是 **1.16.0**：低于它默认开 8080，大于等于则默认关闭，须在 `/etc/kubernetes/manifests/` 下 kube-apiserver 的静态 Pod 清单里加 `--insecure-port=8080`、`--insecure-bind-address=0.0.0.0` 才开。成因因此有二：老版本默认开着；新版本有人图方便把绑定地址放到 `0.0.0.0`，与安全组放行全网等价。
 

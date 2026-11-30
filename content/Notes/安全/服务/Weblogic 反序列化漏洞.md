@@ -4,7 +4,7 @@ tags: [安全, 服务, 待核对]
 
 # Weblogic 反序列化漏洞
 
-Weblogic 反序列化漏洞，指 Oracle WebLogic Server 在 T3、IIOP 协议上把对端数据还原成 Java 对象时不做类型校验，攻击者送入现成的 gadget 链即可在服务端执行命令；默认 7001，编号以 CVE 成串出现，实战多靠工具批量打。
+Weblogic [反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)漏洞，指 Oracle WebLogic Server 在 T3、IIOP 协议上把对端数据还原成 Java 对象时不做类型校验，攻击者送入现成的 gadget 链即可在服务端执行命令；默认 7001，编号以 CVE 成串出现，实战多靠工具批量打。
 
 ## 7001 一个端口同时挂 HTTP、T3 与 IIOP
 

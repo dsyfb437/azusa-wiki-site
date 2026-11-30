@@ -4,7 +4,7 @@ tags: [安全, 内网, 待核对]
 
 # Kerberos 委派
 
-Kerberos 委派是域内把「以某个用户身份访问后端服务」这件事交给服务账户代办的机制；三类委派在 TGT 交接方式与配置权归属上的差别，决定了三条独立利用链。
+[Kerberos](https://www.rfc-editor.org/rfc/rfc4120) 委派是域内把「以某个用户身份访问后端服务」这件事交给服务账户代办的机制；三类委派在 TGT 交接方式与配置权归属上的差别，决定了三条独立利用链。
 
 ## 三类委派的分界：TGT 落在谁手里、谁有权配置
 
@@ -42,7 +42,7 @@ Kerberos 委派是域内把「以某个用户身份访问后端服务」这件�
 
 - **一个域用户加入多台机器**：机器账户 SID 与加域用户同后缀，SID 相同即同一账号加入；用 AdFind 按 `mS-DS-CreatorSID` 与 `objectsid` 反查，确认凭据在手。收益是该用户加入过的每台机器，不是 DC。
 - **被控用户属于 Account Operators 组**：成员可改域内任意主机（DC 除外）这条属性，SID 不一致也能打。
-- **都不满足**：打印机强制认证把 DC 的认证引到攻击机，再用 CVE-2019-1040 绕 NTLM MIC 校验做中继。
+- **都不满足**：打印机强制认证把 DC 的认证引到攻击机，再用 CVE-2019-1040 绕 [NTLM](https://learn.microsoft.com/en-us/windows/win32/secauthn/microsoft-ntlm) MIC 校验做中继。
 
 流程：新建机器账户（addcomputer.py、bloodyAD、Powermad 均可，优先不要明文的）→ 取 SID → 用 PowerView 的 RawSecurityDescriptor 把 SID 写进目标机属性 → getST.py 申请 `cifs/<靶机>` 并 `-impersonate <域管>` → `kerberos::ptc` 导入 → 连 C\$ 建服务上线。
 

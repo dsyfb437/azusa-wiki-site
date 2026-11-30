@@ -8,7 +8,7 @@ Go 工具二开与 HASH 打乱是针对 Fscan、FRP 这类用 Go 编写的内网
 
 ## 官方 release 一放上去就被杀，问题在 HASH
 
-Fscan 与 FRP 官方发布的 Windows 版本是打包好的成品，HASH / MD5 固定不变；杀软把「这个哈希等于渗透工具」记进特征库，所有人下载的是同一个包，也就相当于共用一个特征。所以第一刀不是改代码，而是拿源码自己编一遍。Fscan 把端口探测、协议识别与漏洞检测做成一键化，属于 [[端口扫描与协议识别]] 的成品形态；教材把这两款的免杀地位等同于 mimikatz——不处理就上不去，也谈不上后续的内网动作。
+Fscan 与 FRP 官方发布的 Windows 版本是打包好的成品，HASH / MD5 固定不变；杀软把「这个哈希等于渗透工具」记进特征库，所有人下载的是同一个包，也就相当于共用一个特征。所以第一刀不是改代码，而是拿源码自己编一遍。Fscan 把端口探测、协议识别与漏洞检测做成一键化，属于 [[端口扫描与协议识别]] 的成品形态；教材把这两款的[免杀](https://attack.mitre.org/tactics/TA0005/)地位等同于 mimikatz——不处理就上不去，也谈不上后续的内网动作。
 
 ## 第一条路：重编译只换 HASH，吃特征的引擎照杀
 
@@ -28,7 +28,7 @@ import 里的库地址本身就写着 `fscan`，换成别的库地址即可去�
 
 ## 功能二开二：插件模块加非 Web 漏洞
 
-插件目录放 MS17-010、CVE-2020-0796、SMB、Redis、Oracle 这类系统与数据库级检测，端口扫描的主逻辑也在这一层。以 Zookeeper 未授权（2181 端口能连上即有问题）为例，要改三处：
+插件目录放 MS17-010、CVE-2020-0796、[SMB](https://learn.microsoft.com/zh-cn/windows-server/storage/file-server/file-server-smb-overview)、[Redis](https://redis.io/docs/latest/)、Oracle 这类系统与数据库级检测，端口扫描的主逻辑也在这一层。以 Zookeeper 未授权（2181 端口能连上即有问题）为例，要改三处：
 
 - 新建 `Plugins/zookeeper.go`，写连接函数 `ZookeeperConn`，连上就打印未授权提示；
 - 在 `Plugins/base.go` 的「端口 → 函数」映射里加一行 `"2181": ZookeeperConn`，不加这行即使扫到端口也不会调用；

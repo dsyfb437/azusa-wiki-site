@@ -55,7 +55,7 @@ DCOM 是组件对象模型的跨机调用。可用结论三条：目标须 Windo
 
 ## 留痕与防守侧的三条对称动作
 
-教材认为 WMI 与 DCOM 的痕迹少于 SMB，但哪些手法留日志属蓝队与应急范畴，未展开。防守侧与三条路径一一对称：关闭 WMI 服务、防火墙阻止 SMB、防火墙阻止 DCOM，各自掐掉一条的成立条件。
+教材认为 WMI 与 DCOM 的痕迹少于 [SMB](https://learn.microsoft.com/zh-cn/windows-server/storage/file-server/file-server-smb-overview)，但哪些手法留日志属蓝队与应急范畴，未展开。防守侧与三条路径一一对称：关闭 WMI 服务、防火墙阻止 SMB、防火墙阻止 DCOM，各自掐掉一条的成立条件。
 
 来源：第 178、179 天讲义；第 178、179 天视频笔记。相关：[[IPC 与 SMB 共享横向]]、[[Impacket 套件]]、[[哈希传递 PTH]]、[[正反向连接]]
 

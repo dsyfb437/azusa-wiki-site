@@ -4,7 +4,7 @@ tags: [安全, 内网, 待核对]
 
 # Kerberos 票据攻击
 
-Kerberos 票据攻击（Pass-the-Ticket，PTT）是拿不到明文密码时，把导出或伪造的 Kerberos 票据导入本机 lsass、以票面身份访问域内资源的横向移动手法。
+[Kerberos](https://www.rfc-editor.org/rfc/rfc4120) 票据攻击（Pass-the-Ticket，PTT）是拿不到明文密码时，把导出或伪造的 Kerberos 票据导入本机 lsass、以票面身份访问域内资源的[横向移动](https://attack.mitre.org/tactics/TA0008/)手法。
 
 ## 一张 TGT 加一张 TGS，就是能搬走的门票
 
@@ -25,7 +25,7 @@ Kerberos 票据攻击（Pass-the-Ticket，PTT）是拿不到明文密码时，�
 
 ## Kerberoast：SPN 扫描到 TGS 离线爆破
 
-原理是任何域用户都能为自己申请任意已注册 SPN 的服务票据，发起前需要一张任意域用户的 TGT，所以它通常接在 [[域内凭据获取]] 之后。DC 用服务账号的 NTLM 哈希（RC4_HMAC_MD5）加密 TGS 的一段，票据到手就能离线跑字典，破出的是服务账号明文，而这类账号往往是数据库、Web 等高价值主机的运行账号。
+原理是任何域用户都能为自己申请任意已注册 SPN 的服务票据，发起前需要一张任意域用户的 TGT，所以它通常接在 [[域内凭据获取]] 之后。DC 用服务账号的 [NTLM](https://learn.microsoft.com/en-us/windows/win32/secauthn/microsoft-ntlm) 哈希（RC4_HMAC_MD5）加密 TGS 的一段，票据到手就能离线跑字典，破出的是服务账号明文，而这类账号往往是数据库、Web 等高价值主机的运行账号。
 
 四步：SPN 发现（`setspn -T <目标域> -q */*`，细节见 [[SPN 扫描与域控定位]]）→ 请求票据（`Rubeus kerberoast`、`GetUserSPNs.py -request`；手工用 `New-Object System.IdentityModel.Tokens.KerberosRequestorSecurityToken` 指定 `MSSQLSvc/<主机>:1433`，或 `kerberos::ask /target:`）→ 导出（`kerberos::list /export`）→ 破解（`tgsrepcrack.py` 配字典，或 hashcat `-m 13100`）。
 

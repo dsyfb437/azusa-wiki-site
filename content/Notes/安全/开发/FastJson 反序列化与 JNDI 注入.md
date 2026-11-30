@@ -20,7 +20,7 @@ JNDI 是 Java 自带的命名与目录接口，把 RMI、LDAP、CORBA、DNS 统�
 
 `Reference` 三个参数决定链路：`className` 是远程加载用的类名，`classFactory` 是加载后要实例化的类名，`classFactoryLocation` 提供 class 地址（http/file/ftp）。服务端先在 1099 起注册表（`createRegistry`），把名称 `bind` 到包装后的 `Reference`，客户端 `lookup` 该名称即可取回。手工路线固定为：写类 → `javac` 编译 → class 放进网站目录 → 生成指向该地址的 RMI/LDAP 服务 → 客户端触发，地址末尾写类名、不带 `.class`。工具只做自动化：`-C` 指定命令、`-A` 绑定回连地址；`marshalsec` 的 `LDAPRefServer`、`RMIRefServer` 用 `#类名` 指加载哪个类。
 
-这条出口要求目标能主动访问攻击者的 HTTP 服务与 RMI/LDAP 端口，class 才拉得回来；不出网的环境里 JNDI 走不通，只能换成本地已有的 gadget（[[Java 组件漏洞与不出网利用]]）。
+这条出口要求目标能主动访问攻击者的 [HTTP](https://www.rfc-editor.org/rfc/rfc9110) 服务与 RMI/[LDAP](https://www.rfc-editor.org/rfc/rfc4511) 端口，class 才拉得回来；不出网的环境里 [JNDI](https://docs.oracle.com/javase/tutorial/jndi/) 走不通，只能换成本地已有的 gadget（[[Java 组件漏洞与不出网利用]]）。
 
 ## payload 为什么认准 `JdbcRowSetImpl`
 

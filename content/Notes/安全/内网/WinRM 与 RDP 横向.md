@@ -4,11 +4,11 @@ tags: [安全, 内网, 待核对]
 
 # WinRM 与 RDP 横向
 
-WinRM（Windows 远程管理）及其命令行客户端 WinRS、远程桌面 RDP，是 Windows 自带的两条远程登录通道：拿到明文口令或 hash 后连上目标执行命令、拉起后门，与 IPC、SMB、WMI 同属「已有凭据 + 系统自带服务」的口令型横向，差别在端口、凭据形态与是否要图形会话。
+WinRM（Windows 远程管理）及其命令行客户端 WinRS、远程桌面 [RDP](https://learn.microsoft.com/zh-cn/windows-server/remote/remote-desktop-services/welcome-to-rds)，是 Windows 自带的两条远程登录通道：拿到明文口令或 hash 后连上目标执行命令、拉起后门，与 IPC、[SMB](https://learn.microsoft.com/zh-cn/windows-server/storage/file-server/file-server-smb-overview)、WMI 同属「已有凭据 + 系统自带服务」的口令型横向，差别在端口、凭据形态与是否要图形会话。
 
 ## WinRM 是被连的服务，WinRS 是连过去的客户端
 
-WinRM 对外监听 5985（HTTP）与 5986（HTTPS）；WinRS 是系统自带的命令行工具，负责连上跑着 WinRM 的机器执行 cmd 命令。两者常被混着叫，实际一个是服务、一个是客户端，横移时缺一不可，口令来自前期收集（[[域内凭据获取]]）。
+WinRM 对外监听 5985（[HTTP](https://www.rfc-editor.org/rfc/rfc9110)）与 5986（HTTPS）；WinRS 是系统自带的命令行工具，负责连上跑着 WinRM 的机器执行 cmd 命令。两者常被混着叫，实际一个是服务、一个是客户端，横移时缺一不可，口令来自前期收集（[[域内凭据获取]]）。
 
 服务侧前提按版本分叉：2012 及以后默认开启，2012 以前默认关闭，需 `winrm quickconfig -q` 手动配置，客户端还要 `winrm set winrm/config/Client @{TrustedHosts="*"}` 放行信任主机。横移本身是夺权限，没权限就开不了这个服务，教材因此认为该手法只对 2012 及以后的目标吃香，老系统成功率很低。
 

@@ -4,7 +4,7 @@ tags: [安全, 开发, 待核对]
 
 # Servlet、JDBC 与 MyBatis
 
-Servlet 是 JavaEE 中承担 HTTP 路由分发与请求回显的组件，JDBC 与 MyBatis 是它背后访问数据库的两种方式，三者串起来就是「浏览器参数经路由进入 doGet/doPost，再被拼成 SQL 送进数据库」的完整链路。
+[Servlet](https://jakarta.ee/specifications/servlet/) 是 JavaEE 中承担 [HTTP](https://www.rfc-editor.org/rfc/rfc9110) 路由分发与请求回显的组件，[JDBC](https://docs.oracle.com/javase/tutorial/jdbc/) 与 MyBatis 是它背后访问数据库的两种方式，三者串起来就是「浏览器参数经路由进入 doGet/doPost，再被拼成 SQL 送进数据库」的完整链路。
 
 ## 路由分发：web.xml 声明与 @WebServlet 注解等价
 

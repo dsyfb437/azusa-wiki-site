@@ -4,13 +4,13 @@ tags: [安全, 提权, 待核对]
 
 # Windows 溢出漏洞提权
 
-Windows 溢出漏洞提权指拿到 Web 权限后，借目标系统已公开的内核或系统组件溢出漏洞（提权 EXP）把低权限服务账号换成 Administrator 或 SYSTEM 的做法，只讲 MSF、CS 这类工具的现成利用。
+Windows 溢出漏洞[提权](https://attack.mitre.org/tactics/TA0004/)指拿到 Web 权限后，借目标系统已公开的内核或系统组件溢出漏洞（提权 EXP）把低权限服务账号换成 Administrator 或 SYSTEM 的做法，只讲 MSF、CS 这类工具的现成利用。
 
 ## 三个变量叠加出「Web 权限为什么低」
 
 教材把 Web 权限与 Windows 系统权限的落差拆成三个叠加的变量：
 
-- **搭建方式**：集成软件（宝塔、PHPStudy、XAMPP）以安装者身份启动，Web 权限≈安装用户权限，通常不用提权；自行搭建由服务自身身份启动，落在应用池账号，必须提权；Docker 一类虚拟化环境还要先逃逸容器。
+- **搭建方式**：集成软件（宝塔、PHPStudy、XAMPP）以安装者身份启动，Web 权限≈安装用户权限，通常不用提权；自行搭建由服务自身身份启动，落在应用池账号，必须提权；[Docker](https://docs.docker.com/get-started/) 一类虚拟化环境还要先逃逸容器。
 - **脚本语言**：教材给的排序是 JSP > ASP.NET > ASP = PHP。JSP 跑在 JVM 上，后门连上去就是系统权限，所以靶场里不放 JSP；ASP、ASP.NET、PHP 权限接近，都低。
 - **Windows 账号层级**：System 最高（`C:\Windows` 管理员删不掉，它能删），往下是 Administrators、Users，最下面是 IIS APPPOOL、.NET、PHP 这类特殊组应用账号，比 Users 还低。
 
@@ -39,7 +39,7 @@ Windows 溢出漏洞提权指拿到 Web 权限后，借目标系统已公开的�
 能打通的洞有共同点：公开时间够久，有人写了利用并调到稳定。
 
 - 公开版 MSF 漏洞库旧、bug 也多，新版 payload 与老版本检测模块各有问题，讲义最后停在 6.2 这一中间版本才跑通。
-- 后门常被直接查杀，改名重传只是临时办法，提权与横向移动阶段都要先做免杀。
+- 后门常被直接查杀，改名重传只是临时办法，提权与[横向移动](https://attack.mitre.org/tactics/TA0008/)阶段都要先做[免杀](https://attack.mitre.org/tactics/TA0005/)。
 - CS 插件整理的手段比公开版 MSF 新一些，但依赖第三方作者更新，断更就失效。
 - 云服务器上第一个洞常复现不出来，新手优先用本地虚拟机搭靶场。
 

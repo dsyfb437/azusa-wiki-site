@@ -4,13 +4,13 @@ tags: [安全, 内网, 待核对]
 
 # NTLM 中继
 
-NTLM 中继（Net-NTLM Relay）是截下 NTLM 认证第三步里的 Net-NTLM Hash 并原样转给另一台主机、借被强制认证方的身份完成认证的攻击，解决「拿不到明文、手里也没有目标机凭据」时的横向移动。
+[NTLM](https://learn.microsoft.com/en-us/windows/win32/secauthn/microsoft-ntlm) 中继（Net-NTLM Relay）是截下 NTLM 认证第三步里的 Net-NTLM Hash 并原样转给另一台主机、借被强制认证方的身份完成认证的攻击，解决「拿不到明文、手里也没有目标机凭据」时的[横向移动](https://attack.mitre.org/tactics/TA0008/)。
 
 ## 中继的是第三步的认证数据，不是密码
 
 NTLM 认证分 Type 1 协商、Type 2 挑战、Type 3 响应三步，真正能被转发的只有 Type 3 里那段 challenge-response（NetNTLMv1/v2），它不是密码本身。因此中继成立与否不看知不知道密码，而看两件事：
 
-- 下游服务认不认：SMB 签名、LDAP 签名、HTTP 的 EPA（含 CBT 绑定）任一被强制，中继就断。
+- 下游服务认不认：[SMB](https://learn.microsoft.com/zh-cn/windows-server/storage/file-server/file-server-smb-overview) 签名、[LDAP](https://www.rfc-editor.org/rfc/rfc4511) 签名、[HTTP](https://www.rfc-editor.org/rfc/rfc9110) 的 EPA（含 CBT 绑定）任一被强制，中继就断。
 - 被中继的账号在目标机上是否存在、凭据是否对得上：对上就直接以该身份执行，对不上退回爆破（`hashcat -m 5600`）或换目标。
 
 与 [[哈希传递 PTH]] 的分界：PTH 手里已有 hash 可直接认证；中继的 hash 由目标送来，只能实时转发。

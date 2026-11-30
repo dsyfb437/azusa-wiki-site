@@ -10,7 +10,7 @@ ThinkPHP 反序列化利用链，是 5.1 系列里由一串魔术方法串成的
 
 测试版本是 5.1.29，公开链的适用范围约在 5.1.16 至 5.1.40。5.0、5.2、6.0 也有同类链，但 5.1 这条分支最多、最难跟通，跟通之后再回看低版本会明显轻松。
 
-判断顺序不能倒：先确认版本是否已有公开的反序列化链，有链才去找入口；版本干净就只剩自己挖这一条路，方法见 [[ThinkPHP 框架审计]]。找入口只认两类条件：
+判断顺序不能倒：先确认版本是否已有公开的[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)链，有链才去找入口；版本干净就只剩自己挖这一条路，方法见 [[ThinkPHP 框架审计]]。找入口只认两类条件：
 
 - 自己开发的业务文件里调用了 `unserialize`，且传进去的变量可控；
 - 能上传文件，同时存在对该文件做判断的文件操作函数（`file_exists` 一类），走 phar 元数据解序列化那条路。

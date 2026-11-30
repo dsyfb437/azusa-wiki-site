@@ -4,7 +4,7 @@ tags: [安全, Web, 待核对]
 
 # JWT 攻防
 
-JWT（JSON Web Token）是把用户身份写进 token、由服务端用密钥验签的无状态凭证；JWT 攻防就是改掉 payload 里的身份声明，再想办法让服务端仍认可这份签名。
+JWT（[JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON) Web Token）是把用户身份写进 token、由服务端用密钥验签的无状态凭证；JWT 攻防就是改掉 payload 里的身份声明，再想办法让服务端仍认可这份签名。
 
 ## 三段结构与真正可打的字段
 

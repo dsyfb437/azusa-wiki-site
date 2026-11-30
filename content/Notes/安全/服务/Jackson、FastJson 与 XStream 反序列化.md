@@ -4,7 +4,7 @@ tags: [安全, 服务, 待核对]
 
 # Jackson、FastJson 与 XStream 反序列化
 
-Jackson 与 FastJson 负责 JSON、XStream 负责 XML，三者只做数据格式与对象互转；反序列化时允许报文指定类名，再借 JNDI 或自带 POP 链落到代码执行。
+Jackson 与 FastJson 负责 [JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON)、XStream 负责 XML，三者只做数据格式与对象互转；[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)时允许报文指定类名，再借 [JNDI](https://docs.oracle.com/javase/tutorial/jndi/) 或自带 POP 链落到代码执行。
 
 ## 只做格式转换，所以没有功能特征
 

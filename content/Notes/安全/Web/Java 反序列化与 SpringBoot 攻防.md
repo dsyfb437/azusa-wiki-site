@@ -16,7 +16,7 @@ Java 反序列化漏洞是 `readObject` 一类原生接口把外部字节流还�
 - **XML**：`XMLDecoder.readObject()`，payload 是 XML 文本，前面写对象结构、后面跟要执行的动作，换目标时只改动作那一段。
 - **YAML**：`SnakeYaml` 的 `load()`，支持完整的 YAML 1.1 规范，能把文档直接映射成 Java 对象。
 
-对 JSON 做反序列化不算原生，走 fastjson、jackson 这类组件，用公开 POC 对版本去打（见 [[FastJson 反序列化]]）。两条线的区别很实际：原生要自己用工具生成 payload，组件是照版本挑 EXP。
+对 [JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON) 做[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)不算原生，走 fastjson、jackson 这类组件，用公开 POC 对版本去打（见 [[FastJson 反序列化]]）。两条线的区别很实际：原生要自己用工具生成 payload，组件是照版本挑 EXP。
 
 ## 选链只取决于项目里有没有这个库
 
@@ -24,7 +24,7 @@ Java 反序列化漏洞是 `readObject` 一类原生接口把外部字节流还�
 
 - 项目里是 `commons-collections 3.2.1`，同族的链能打通；换一个不匹配的编号，提交后毫无反应，也没有报错；
 - 选到项目里不存在的库，目标直接报 `ClassNotFoundException`，提示类名或 `serialVersionUID` 找不到；
-- 依赖栏空白的 URLDNS 对任何项目都能用，但它只发起一次 DNS 请求，用来证明入口确实触发了反序列化，执行不了命令——这类只能带外取证的场景见 [[不回显带外通信]]。
+- 依赖栏空白的 URLDNS 对任何项目都能用，但它只发起一次 [DNS](https://developer.mozilla.org/zh-CN/docs/Glossary/DNS) 请求，用来证明入口确实触发了反序列化，执行不了命令——这类只能带外取证的场景见 [[不回显带外通信]]。
 
 Windows 下让 ysoserial 顺带自动 base64 会报错，只能先生成再自己编码；图形化工具本质是同一套代码换了个界面。
 

@@ -37,7 +37,7 @@ DOM 是浏览器把 HTML 解析成的一棵节点树，JavaScript 用选择器�
 
 这里有个常被忽略的边界：赋值写进的是属性值本身（引号内部），突破不了属性上下文。往 `src` 里塞 `javascript:` 伪协议或拼接事件代码，高版本 Chromium 不执行，Firefox 等实现可能有差异；拼在后面的内容也只是属性值的一部分，不会被当成新标签解析。能否绕过属于 XSS 专题，这里只记录现象。
 
-改写通常挂在事件上：单击、鼠标移过、获得焦点等，事件一到就执行改值逻辑。所以 DOM 型 XSS 常靠悬停、点击触发，而不是打开链接就弹。
+改写通常挂在事件上：单击、鼠标移过、获得焦点等，事件一到就执行改值逻辑。所以 DOM 型 [XSS](https://owasp.org/www-community/attacks/xss/) 常靠悬停、点击触发，而不是打开链接就弹。
 
 ## DOM 型 XSS：可控数据流进改写点
 
@@ -49,7 +49,7 @@ DOM 是浏览器把 HTML 解析成的一棵节点树，JavaScript 用选择器�
 
 1. 确认是否存在 DOM 改写：输入即翻译、左右双向联动，Elements 里未输入时目标 div 是空的，一输入就出现内容，说明是事件触发后由脚本写入的。
 2. 用 DNSLog 域名构造 `<img src=...>` 形式的内容投入输入框，看能否带出请求。
-3. Network 确认请求真的发出；Sources 看加载的 JS，按文件名挑与功能对应的那个（文本翻译、VR、文件上传三类）。
+3. Network 确认请求真的发出；Sources 看加载的 JS，按文件名挑与功能对应的那个（文本翻译、VR、[文件上传](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)三类）。
 4. 用 Ctrl+Shift+F 全局搜表单字段名，命中 19 处；代码里能看到 id、href、class 的操作，作用是监听事件后改写这块数据。
 5. Elements 看尖括号是否被转成实体（`&lt;`），判断过滤落在哪一侧。
 

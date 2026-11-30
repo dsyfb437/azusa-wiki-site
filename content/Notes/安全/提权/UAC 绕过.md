@@ -4,7 +4,7 @@ tags: [安全, 提权, 待核对]
 
 # UAC 绕过
 
-UAC 绕过，是在用户账户控制（UAC）开启的 Windows 机器上，让需要管理员权限的程序不弹「是否允许此应用对你的设备进行更改」这个确认框就直接以高完整性级别执行的技术；它不负责把普通用户变成管理员，只负责打通提权链路上「文件传上去、一执行就弹框」这一环。
+[UAC](https://learn.microsoft.com/zh-cn/windows/security/application-security/application-control/user-account-control/) 绕过，是在用户账户控制（UAC）开启的 Windows 机器上，让需要管理员权限的程序不弹「是否允许此应用对你的设备进行更改」这个确认框就直接以高完整性级别执行的技术；它不负责把普通用户变成管理员，只负责打通[提权](https://attack.mitre.org/tactics/TA0004/)链路上「文件传上去、一执行就弹框」这一环。
 
 ## UAC 挡的是「执行动作」而不是提权手法
 

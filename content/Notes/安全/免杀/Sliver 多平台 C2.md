@@ -4,7 +4,7 @@ tags: [安全, 免杀, 待核对]
 
 # Sliver 多平台 C2
 
-Sliver 是用 Go 写的开源跨平台红队 C2，把 MSF 式的实时会话与 CS 式的异步 Beacon 合成一套工具，原生支持 Windows/Linux/macOS，卖点是多平台与可改的流量模板，而不是更强的免杀。
+Sliver 是用 Go 写的开源跨平台红队 [C2](https://attack.mitre.org/tactics/TA0011/)，把 MSF 式的实时会话与 CS 式的异步 Beacon 合成一套工具，原生支持 Windows/Linux/macOS，卖点是多平台与可改的流量模板，而不是更强的[免杀](https://attack.mitre.org/tactics/TA0005/)。
 
 ## 换平台解决的是特征，不是功能
 

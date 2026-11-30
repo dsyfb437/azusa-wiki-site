@@ -4,11 +4,11 @@ tags: [安全, 内网, 待核对]
 
 # Docker 逃逸
 
-Docker 逃逸指在容器内拿到执行权限后，借容器的不安全配置或自身漏洞把权限落到宿主机，使一个只能影响容器内部的 shell 变成 Linux 主机权限，并常作为进入内网的跳板。
+[Docker](https://docs.docker.com/get-started/) 逃逸指在容器内拿到执行权限后，借容器的不安全配置或自身漏洞把权限落到宿主机，使一个只能影响容器内部的 shell 变成 Linux 主机权限，并常作为进入内网的跳板。
 
 ## 逃逸的目标是宿主机，不是容器
 
-容器是宿主机上被 namespace 隔离出的一块空间，改文件、起进程都在隔离层内部，宿主目录与网卡在外。所以它是「拿到 shell 之后」的动作，前置仍是 Web 打点——常见形态是由 docker-compose 起一套含组件漏洞的环境（如 Shiro 的 CVE-2016-4437 反序列化），先经 Web 入口进入容器，再谈出容器。
+容器是宿主机上被 namespace 隔离出的一块空间，改文件、起进程都在隔离层内部，宿主目录与网卡在外。所以它是「拿到 shell 之后」的动作，前置仍是 Web 打点——常见形态是由 docker-compose 起一套含组件漏洞的环境（如 Shiro 的 CVE-2016-4437 [反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)），先经 Web 入口进入容器，再谈出容器。
 
 值得逃的另一原因是网络位置：宿主常同时挂业务网段与另一张网卡，容器里只见容器网络，逃出来才拿到通往内网的第二个出口，之后才谈得上 [[Linux 横向]]。
 

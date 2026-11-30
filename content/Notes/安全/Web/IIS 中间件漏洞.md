@@ -4,7 +4,7 @@ tags: [安全, Web, 待核对]
 
 # IIS 中间件漏洞
 
-IIS 中间件漏洞是 IIS 与内核态 HTTP.sys 在请求解析、8.3 短文件名生成和脚本后缀判定上的缺陷，表现为 HTTP.SYS 远程执行、短文件名泄漏、文件解析绕过三类，成因是 Windows 的向下兼容设计。
+IIS 中间件漏洞是 IIS 与内核态 [HTTP](https://www.rfc-editor.org/rfc/rfc9110).sys 在请求解析、8.3 短文件名生成和脚本后缀判定上的缺陷，表现为 HTTP.SYS 远程执行、短文件名泄漏、文件解析绕过三类，成因是 Windows 的向下兼容设计。
 
 ## HTTP.sys 把 Range 偏移当无符号整型累加
 

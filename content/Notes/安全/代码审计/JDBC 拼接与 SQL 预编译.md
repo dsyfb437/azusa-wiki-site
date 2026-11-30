@@ -4,7 +4,7 @@ tags: [安全, 代码审计, 待核对]
 
 # JDBC 拼接与 SQL 预编译
 
-JDBC 拼接与 SQL 预编译是 Java 持久层判定注入的分界：参数被字符串加法或 append() 拼进 SQL 就有注入，被 PreparedStatement 的占位符绑参才是预编译防御。
+[JDBC](https://docs.oracle.com/javase/tutorial/jdbc/) 拼接与 SQL 预编译是 Java 持久层判定注入的分界：参数被字符串加法或 append() 拼进 SQL 就有注入，被 PreparedStatement 的占位符绑参才是预编译防御。
 
 ## 先看用的是 `createStatement` 还是 `prepareStatement`
 

@@ -21,7 +21,7 @@ Actuator 与 Swagger 泄漏指 Spring Boot 应用把两组「给运维和开发�
 - JDK 自带的分析工具，按堆文件类型打开，自己写 OQL（语法近似 SQL）按需查询；
 - 自动化提取工具（如 JDumpSpider），把文件放到工具目录后执行 `java -jar <提取工具>.jar heapdump`，直接输出数据源、Redis、Shiro key、配置文件等敏感项。
 
-效果取决于配置写了什么：实验项目只写了一行 JDBC 连接串和账号密码，提取结果就是这行明文。判断口径要记清：**能下载 heapdump 不算漏洞**，是配置把凭据交了出去，由此衍生的问题才算漏洞；若项目本就不放敏感配置，堆文件给了别人也无用——隐患不等于一定有洞。
+效果取决于配置写了什么：实验项目只写了一行 [JDBC](https://docs.oracle.com/javase/tutorial/jdbc/) 连接串和账号密码，提取结果就是这行明文。判断口径要记清：**能下载 heapdump 不算漏洞**，是配置把凭据交了出去，由此衍生的问题才算漏洞；若项目本就不放敏感配置，堆文件给了别人也无用——隐患不等于一定有洞。
 
 修复就是在配置里把端点关掉：`management.endpoint.heapdump.enabled=false`、`management.endpoint.env.enabled=false`，重启后这两个地址直接不可访问。
 

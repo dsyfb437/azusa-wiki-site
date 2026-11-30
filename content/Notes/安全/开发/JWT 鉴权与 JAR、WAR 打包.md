@@ -10,7 +10,7 @@ JWT 是服务端用密钥对 header、payload 签名、把身份交给客户端�
 
 JWT 是 `AAA.BBB.CCC` 的两点三段：header 声明算法与类型（不设默认 HS256），payload 放 `uid`、`username`、`password` 这类字段，signature 由算法与密钥生成、保证前两段没被改。前两段只是 Base64URL 编码，不是加密，谁都能解开看内容，所以 payload 里写密码本身就不该出现——实验这样写只是为了演示取值的方便。
 
-与 [[Cookie、Session 与 Token 身份验证]] 的差别全在存储位置：Cookie 的值在浏览器，拿到值即可冒充；Session 在服务端落文件，登录一次产生一个会话文件，用户一多就吃存储与效率；JWT 不在服务端落任何文件，服务端只做「创建」与「验证」两件事。
+与 [[Cookie、Session 与 Token 身份验证]] 的差别全在存储位置：[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/[HTTP](https://www.rfc-editor.org/rfc/rfc9110)/Cookies) 的值在浏览器，拿到值即可冒充；Session 在服务端落文件，登录一次产生一个会话文件，用户一多就吃存储与效率；JWT 不在服务端落任何文件，服务端只做「创建」与「验证」两件事。
 
 实验里的校验接口只判 `username` 是否等于 `admin`，密码不参与比对——判定口径于是变成「能解开就认」：签名验过，payload 里写谁就是谁。
 

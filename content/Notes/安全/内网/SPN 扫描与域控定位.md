@@ -4,7 +4,7 @@ tags: [安全, 内网, 待核对]
 
 # SPN 扫描与域控定位
 
-SPN 扫描是向域控查询服务主体名称（Service Principal Name）记录，借域内正常的 LDAP 请求列出成员主机与已注册的服务，用于端口扫描被防火墙挡住时定位域控、判断主机角色与区域。
+SPN 扫描是向域控查询服务主体名称（Service Principal Name）记录，借域内正常的 [LDAP](https://www.rfc-editor.org/rfc/rfc4511) 请求列出成员主机与已注册的服务，用于端口扫描被防火墙挡住时定位域控、判断主机角色与区域。
 
 ## SPN 是 Kerberos 给每个服务起的名字
 

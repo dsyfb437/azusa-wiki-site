@@ -4,7 +4,7 @@ tags: [安全, 内网, 待核对]
 
 # SMB 隧道
 
-SMB 隧道是把 C2 或代理流量塞进 445 上的 SMB 会话、由命名管道承载的一类隧道，用来对付「入站只放行 Web、445 却按默认规则开着」的目标——先借 445 拿到入口，再把会话送上 C2，必要时用它当跳板继续往里。
+[SMB](https://learn.microsoft.com/zh-cn/windows-server/storage/file-server/file-server-smb-overview) 隧道是把 [C2](https://attack.mitre.org/tactics/TA0011/) 或代理流量塞进 445 上的 SMB 会话、由命名管道承载的一类隧道，用来对付「入站只放行 Web、445 却按默认规则开着」的目标——先借 445 拿到入口，再把会话送上 C2，必要时用它当跳板继续往里。
 
 ## 445 常开：先扫端口确认放行
 
@@ -16,7 +16,7 @@ Windows 防火墙默认放行「文件和打印机共享」这一组规则，底
 
 ## 封装在命名管道，不换协议头
 
-ICMP、DNS 隧道的路子是「换头」：把 TCP/UDP 数据套进 ICMP 回显或编进域名查询，抓包时看到的是纯 ICMP、纯 DNS。SMB 隧道不换头，它让数据直接跑在 445 的 SMB 会话里，落到**命名管道（named pipe）**上：C2 起一个管道监听器，beacon 的指令下发与结果回传都读写这条管道，链路上的包始终是正常的 SMB 会话。
+ICMP、[DNS](https://developer.mozilla.org/zh-CN/docs/Glossary/DNS) 隧道的路子是「换头」：把 TCP/UDP 数据套进 ICMP 回显或编进域名查询，抓包时看到的是纯 ICMP、纯 DNS。SMB 隧道不换头，它让数据直接跑在 445 的 SMB 会话里，落到**命名管道（named pipe）**上：C2 起一个管道监听器，beacon 的指令下发与结果回传都读写这条管道，链路上的包始终是正常的 SMB 会话。
 
 这个差异决定了两边的操作手感不同：
 

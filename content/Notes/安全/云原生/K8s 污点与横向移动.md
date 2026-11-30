@@ -4,7 +4,7 @@ tags: [安全, 云原生, 待核对]
 
 # K8s 污点与横向移动
 
-K8s 污点与横向移动指拿下容器 shell 后，借节点污点（Taint）判断 master 是否挡普通 Pod，再用容忍（tolerations）把后门 Pod 调度过去并挂载逃逸，从 worker 节点跳到控制面。
+K8s 污点与[横向移动](https://attack.mitre.org/tactics/TA0008/)指拿下容器 shell 后，借节点污点（Taint）判断 master 是否挡普通 Pod，再用容忍（tolerations）把后门 Pod 调度过去并挂载逃逸，从 worker 节点跳到控制面。
 
 ## 污点是节点侧的调度闸门，容忍是 Pod 侧的通行证
 

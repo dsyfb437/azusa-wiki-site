@@ -4,7 +4,7 @@ tags: [安全, 基础, 待核对]
 
 # WAF防护
 
-WAF（Web Application Firewall，网站应用防火墙）装在 Web 应用前面，按策略检查 HTTP/HTTPS 请求并拦掉其中像攻击的那部分，它不修补代码漏洞，只是让攻击流量到不了应用层。
+WAF（Web Application Firewall，网站应用防火墙）装在 Web 应用前面，按策略检查 [HTTP](https://www.rfc-editor.org/rfc/rfc9110)/HTTPS 请求并拦掉其中像攻击的那部分，它不修补代码漏洞，只是让攻击流量到不了应用层。
 
 ## 四种形态与流量经过的位置
 
@@ -12,7 +12,7 @@ WAF（Web Application Firewall，网站应用防火墙）装在 Web 应用前面
 
 - 硬件型：串接在机房链路或旁路部署，企业采购为主，处理能力最强、价格也最高。
 - 软件型：作为 IIS、Nginx 的模块或独立进程装在服务器上，只保护本机。演示环境就是 Windows Server 2012 + IIS + 一款免费 WAF，装了之后界面里一个开关就能启停防护。
-- 云 WAF：厂商在云端提供，把域名 CNAME 解析到 WAF 节点，流量先清洗再回源，配置过程和 [[CDN与负载均衡架构]] 里的 CDN 几乎一样。
+- 云 WAF：厂商在云端提供，把域名 CNAME 解析到 WAF 节点，流量先清洗再回源，配置过程和 [[CDN与负载均衡架构]] 里的 [CDN](https://developer.mozilla.org/zh-CN/docs/Glossary/CDN) 几乎一样。
 - 网站内置：CMS 或框架自带的过滤模块，只挡已知关键字，能力最弱。
 
 实践中常按「公司用硬件型、个人和小站用软件型或云 WAF」来估，具体拦什么仍取决于产品策略。
@@ -30,7 +30,7 @@ WAF（Web Application Firewall，网站应用防火墙）装在 Web 应用前面
 ## 确认拦截者是 WAF 的几步判断
 
 1. **换内容看响应是否整体切换**。同一个参数依次填 `1`、`1'`、`1 union select 1,2,3`，若从某一发起响应固定成同一张拦截页，换成 `../`、`<script>alert(1)</script>`、`;id` 也被拦，基本可判定是 WAF 而非应用报错。
-2. **换位置看规则覆盖**。把相同内容分别放进 URL 参数、POST body、Cookie、自定义 Header。只拦 URL 不拦 body，或某个 Header 一改就放行，既暴露规则边界，也是识别 WAF 的证据。
+2. **换位置看规则覆盖**。把相同内容分别放进 URL 参数、POST body、[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies)、自定义 Header。只拦 URL 不拦 body，或某个 Header 一改就放行，既暴露规则边界，也是识别 WAF 的证据。
 3. **看响应头与 Cookie 指纹**。`Set-Cookie` 里出现 `acw_tc`（阿里云）、`__jsluid_s`（加速乐）、`yd_cookie`（云锁）这类固定名字，或响应头带 `BIG-IP` 之类标识，可反推产品类型；这类指纹能被伪造，只作参考。
 4. **直连源站对比**。已知真实 IP 时用 Host 头直接请求 `<靶机>`，直连能通、走域名被拦，说明域名前面挂了 WAF 或 CDN+WAF；两边都拦，才是源站本机装了软件型 WAF。
 5. **看扫描器是否被针对**。sqlmap、xray、nuclei 的默认 UA 和请求节奏常被直接封，换 UA、降速后恢复，说明拦的是工具特征而不是业务逻辑。

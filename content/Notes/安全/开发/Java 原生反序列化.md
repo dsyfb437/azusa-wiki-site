@@ -8,7 +8,7 @@ Java 原生反序列化指用 JDK 自带的 `ObjectOutputStream` / `ObjectInputS
 
 ## `writeObject` 出字节流，`readObject` 还原对象
 
-序列化把内存中的对象压成字节流，反序列化把字节流还原成对象，一正一反，与加密解密同构。设计目的是传输与持久化：进程间通信（套接字、RMI）没法直接搬对象，对象里带空格和各种符号，必须封装成一个整体再交给对方解析；也可以落成文件、存进数据库。
+[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)把内存中的对象压成字节流，[反序列化](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)把字节流还原成对象，一正一反，与加密解密同构。设计目的是传输与持久化：进程间通信（套接字、RMI）没法直接搬对象，对象里带空格和各种符号，必须封装成一个整体再交给对方解析；也可以落成文件、存进数据库。
 
 - 前提是类 `implements Serializable`，否则 `writeObject` 直接抛 `NotSerializableException`。
 - 序列化端三步：`FileOutputStream` 指向 `ser.txt`，套一层 `ObjectOutputStream`，调 `writeObject(obj)`；产物是二进制，文本编辑器打开是乱码，中间能认出类名字符串。

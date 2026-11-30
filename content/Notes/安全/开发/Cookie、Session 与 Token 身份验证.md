@@ -4,7 +4,7 @@ tags: [安全, 开发, 待核对]
 
 # Cookie、Session 与 Token 身份验证
 
-Cookie、Session 与 Token 是后台判定「这次请求是谁发的」的三套凭据：Cookie 把身份值存在浏览器、Session 把会话数据存在服务端并以一个会话 ID 索引、Token 则为每次请求另发一个不可预知的一次性编号。
+[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/[HTTP](https://www.rfc-editor.org/rfc/rfc9110)/Cookies)、Session 与 Token 是后台判定「这次请求是谁发的」的三套凭据：Cookie 把身份值存在浏览器、Session 把会话数据存在服务端并以一个会话 ID 索引、Token 则为每次请求另发一个不可预知的一次性编号。
 
 ## 三种凭据的分工：身份、会话、一次性编号
 
@@ -75,7 +75,7 @@ if ($_POST['username'] === $admin_user && $_POST['password'] === $admin_pass) {
 
 三种常见写错法都会让唯一性失效：三个条件用 `&&` 写在同一层，编号错了仍会走到密码比对；只比 Cookie 里的 Token 而没比表单提交上来的 Token，重放同一个包照样成功；Token 的取值来源写错（该从 `$_SESSION` 取，却从 `$_COOKIE` 或表单里取）。改对之后同一个包重发即失效，刷新页面能看到 Token 每次都变。
 
-影响直接落在爆破上：脚本能改的只有账号和密码，下一次 Token 是什么无法预知，整批请求都被当作垃圾包丢弃；依赖「复用别人已通过的请求」的 [[CSRF 请求伪造]]、[[业务并发与重放]] 也同时被掐断。教材把这条机制与 CSRF 防御串起来讲——诱导出来的请求里 Token 必然是错的。
+影响直接落在爆破上：脚本能改的只有账号和密码，下一次 Token 是什么无法预知，整批请求都被当作垃圾包丢弃；依赖「复用别人已通过的请求」的 [[CSRF 请求伪造]]、[[业务并发与重放]] 也同时被掐断。教材把这条机制与 [CSRF](https://owasp.org/www-community/attacks/csrf) 防御串起来讲——诱导出来的请求里 Token 必然是错的。
 
 ## 三者选型的取舍
 

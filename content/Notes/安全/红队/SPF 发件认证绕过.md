@@ -4,7 +4,7 @@ tags: [安全, 红队, 待核对]
 
 # SPF 发件认证绕过
 
-SPF（Sender Policy Framework，发件人策略框架）是用 DNS TXT 记录声明「哪些 IP 有权以本域名义发信」的邮件认证机制；绕过它指在保留伪造发件人显示的前提下让邮件通过或避开校验，手段分「软」「硬」两类。
+SPF（Sender Policy Framework，发件人策略框架）是用 [DNS](https://developer.mozilla.org/zh-CN/docs/Glossary/DNS) TXT 记录声明「哪些 IP 有权以本域名义发信」的邮件认证机制；绕过它指在保留伪造发件人显示的前提下让邮件通过或避开校验，手段分「软」「硬」两类。
 
 ## 先查 TXT 记录，再谈绕过
 

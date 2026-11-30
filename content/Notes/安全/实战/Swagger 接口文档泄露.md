@@ -4,7 +4,7 @@ tags: [安全, 实战, 待核对]
 
 # Swagger 接口文档泄露
 
-Swagger/OpenAPI 文档在生产环境未做鉴权就能打开，等于把系统全部接口路径、HTTP 方法、参数名与数据模型一次性交付给外部；它的价值不在文档本身，而在于给了测试者一份可逐条发包的接口清单，用来验证越权与信息泄漏。
+Swagger/OpenAPI 文档在生产环境未做鉴权就能打开，等于把系统全部接口路径、[HTTP](https://www.rfc-editor.org/rfc/rfc9110) 方法、参数名与数据模型一次性交付给外部；它的价值不在文档本身，而在于给了测试者一份可逐条发包的接口清单，用来验证越权与信息泄漏。
 
 ## 文档入口：从 `/swagger-ui.html` 到 `/v3/api-docs`
 
@@ -18,7 +18,7 @@ Swagger/OpenAPI 文档在生产环境未做鉴权就能打开，等于把系统�
 
 ## 文档结构决定了开局能拿到多少东西
 
-把 JSON 当成情报来读，字段各有用途：
+把 [JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON) 当成情报来读，字段各有用途：
 
 - `paths`：全部路由与支持的 HTTP 方法，包括前端页面没入口的隐藏功能。
 - `parameters` 与 `requestBody`：参数名、类型、是否必填、取值枚举，直接省掉手工猜参。

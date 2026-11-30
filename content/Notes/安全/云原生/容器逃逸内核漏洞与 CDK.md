@@ -4,7 +4,7 @@ tags: [安全, 云原生, 待核对]
 
 # 容器逃逸内核漏洞与 CDK
 
-容器逃逸内核漏洞指容器内进程借宿主 Linux 内核的提权漏洞（脏牛一类）跳到宿主机；与之并列的是 Docker 自身组件（runc、containerd）的版本漏洞，而 CDK 把这两类逃逸的检测与利用做成容器内工具。
+容器逃逸内核漏洞指容器内进程借宿主 Linux 内核的[提权](https://attack.mitre.org/tactics/TA0004/)漏洞（脏牛一类）跳到宿主机；与之并列的是 [Docker](https://docs.docker.com/get-started/) 自身组件（runc、containerd）的版本漏洞，而 CDK 把这两类逃逸的检测与利用做成容器内工具。
 
 ## 与特权模式、危险挂载的区别：不看人为配置，看版本与内核
 
@@ -37,7 +37,7 @@ tags: [安全, 云原生, 待核对]
 
 ## CDK：信息收集、指定 CVE、自动逃逸三档用法
 
-CDK 是面向容器环境定制的渗透测试工具，在已攻陷容器内提供信息收集与 EXP，覆盖 Docker 与 K8s 的逃逸、横向移动和持久化：
+CDK 是面向容器环境定制的渗透测试工具，在已攻陷容器内提供[信息收集](https://attack.mitre.org/tactics/TA0007/)与 EXP，覆盖 Docker 与 K8s 的逃逸、[横向移动](https://attack.mitre.org/tactics/TA0008/)和持久化：
 
 - `cdk ev`：信息收集，输出系统信息、逃逸点、命中的 CVE、Docker 目录结构；
 - `cdk run <CVE 编号> <回连地址> <端口>`：指定漏洞，配合监听一键取宿主 shell；

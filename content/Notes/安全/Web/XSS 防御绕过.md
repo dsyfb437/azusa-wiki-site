@@ -4,7 +4,7 @@ tags: [安全, Web, 待核对]
 
 # XSS 防御绕过
 
-XSS 防御绕过是判断站点输出侧的 CSP、HttpOnly、XSS Filter 三类防护各自漏在哪里，再按防护类型决定换路还是放弃。
+[XSS](https://owasp.org/www-community/attacks/xss/) 防御绕过是判断站点输出侧的 CSP、HttpOnly、XSS Filter 三类防护各自漏在哪里，再按防护类型决定换路还是放弃。
 
 跨站的产生见 [[XSS 跨站脚本]]，利用链路见 [[XSS 利用与钓鱼]]，这里只谈防护与绕法。
 
@@ -14,7 +14,7 @@ CSP（Content Security Policy）是浏览器执行的白名单：开发者只声
 
 对照实验：注释掉策略远程图片正常，打开后图片加载不出来，网络面板里那条请求标红、提示无法加载响应数据——请求在浏览器侧就被拦了。把取 cookie 的代码塞进页面再测，关 CSP 时外发请求出现、接收端有记录，开 CSP 后不再新增。
 
-原因在同源策略：payload 要把数据送出去就得请求外部地址，外部地址一律不放行；改走内网也不行，内网应用改不动。
+原因在[同源策略](https://developer.mozilla.org/zh-CN/docs/Web/Security/Same-origin_policy)：payload 要把数据送出去就得请求外部地址，外部地址一律不放行；改走内网也不行，内网应用改不动。
 
 CSP 的初衷是防资源盗链（文章被复制、图片仍指向原站），顺带封死了跨站。教材的判断是：真开了 CSP 的站，跨站基本不用再想。公开文章里的「CSP 绕过」多半是配置没铺全——某页面没带同一条策略、参数少写、指令漏配；一处输出没覆盖，等于没开。
 
@@ -26,7 +26,7 @@ HttpOnly 比 CSP 早，目标很窄：禁止 JavaScript 读到带该属性的 co
 
 黑盒判断看 F12 → 应用程序 → Cookie 的 HttpOnly 列有没有勾，或控制台执行 `document.cookie` 与面板值比对，一致即未启用；CSP 同理，把对方站上的图片地址贴到自己页面，加载不出来就是有策略。
 
-绕过面很窄：教材提到的那类是 CVE-2012-0053 一类，借站点留存的 phpinfo 页面把 Cookie 写进 HTML 再用 JS 读，前提是目标确实开着 phpinfo，十年前的洞条件太苛刻。
+绕过面很窄：教材提到的那类是 CVE-2012-0053 一类，借站点留存的 phpinfo 页面把 [Cookie](https://developer.mozilla.org/zh-CN/docs/Web/[HTTP](https://www.rfc-editor.org/rfc/rfc9110)/Cookies) 写进 HTML 再用 JS 读，前提是目标确实开着 phpinfo，十年前的洞条件太苛刻。
 
 更实际的是换目标：不偷 cookie，改成钓鱼、浏览器攻击框架（BeEF）驱动的交互，或让受害者在已登录状态下自己提交数据（[[CSRF 请求伪造]]）。差别正在覆盖面——HttpOnly 只锁 cookie 一个点，CSP 把外部加载与提交全禁，教材说「CSP 才是最狠的」。
 

@@ -31,8 +31,8 @@ wifiphisher、fluxion、WiFi-Pumpkin 与 WiFiPumpkin3 属于同一类工具，�
 监控的价值按层递增：
 
 1. **关联层**：MAC、信号强度、在线时长。终端普遍开了 MAC 随机化，身份价值下降，但「附近有几台设备、什么时候连进来」仍然数得清。
-2. **DHCP/DNS 层**：目标请求解析的域名最值钱，能反推它在用什么业务系统、有没有内网域名、装了什么客户端软件，也直接决定后面仿哪个页面。
-3. **应用层**：明文 HTTP 的 URL、表单、Cookie 可原样读出；HTTPS 只能拿到 SNI 与流量大小、时序，内容碰不到。所以看到大量 HTTPS 时，思路要转向门户页骗输入，而不是等明文。
+2. **DHCP/[DNS](https://developer.mozilla.org/zh-CN/docs/Glossary/DNS) 层**：目标请求解析的域名最值钱，能反推它在用什么业务系统、有没有内网域名、装了什么客户端软件，也直接决定后面仿哪个页面。
+3. **应用层**：明文 [HTTP](https://www.rfc-editor.org/rfc/rfc9110) 的 URL、表单、[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies) 可原样读出；HTTPS 只能拿到 SNI 与流量大小、时序，内容碰不到。所以看到大量 HTTPS 时，思路要转向门户页骗输入，而不是等明文。
 
 教材对此的判断是：伪造 AP 本身只是把目标引到一个自己可控的网关上，凭据得靠连上之后推的门户页或克隆登录页拿，做法与 [[网页克隆钓鱼]] 一致。
 

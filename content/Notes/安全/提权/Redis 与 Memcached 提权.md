@@ -4,7 +4,7 @@ tags: [安全, 提权, 待核对]
 
 # Redis 与 Memcached 提权
 
-Redis 与 Memcached 提权，指缓存服务因未设认证对外可达，被连上后滥用其自身的落盘与键值读写功能，把数据通道变成 Linux 上的文件写入点或凭据中转站的一类配置缺陷型提权。它属于 [[数据库提权]] 中「数据库 → 系统」这条入口，不经过 Web 用户；Redis 能直接落到系统权限，Memcached 只能读，多数时候只算中转。
+[Redis](https://redis.io/docs/latest/) 与 Memcached [提权](https://attack.mitre.org/tactics/TA0004/)，指缓存服务因未设认证对外可达，被连上后滥用其自身的落盘与键值读写功能，把数据通道变成 Linux 上的文件写入点或凭据中转站的一类配置缺陷型提权。它属于 [[数据库提权]] 中「数据库 → 系统」这条入口，不经过 Web 用户；Redis 能直接落到系统权限，Memcached 只能读，多数时候只算中转。
 
 ## Redis 的入口只有「未授权」和「知道密码」
 

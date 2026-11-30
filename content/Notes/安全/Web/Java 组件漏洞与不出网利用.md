@@ -4,7 +4,7 @@ tags: [安全, Web, 待核对]
 
 # Java 组件漏洞与不出网利用
 
-Java 的 JSON 解析、日志、认证、XML 转换都靠第三方组件，这些组件解析外部数据时会把执行流引到 JNDI 的 RMI/LDAP 服务或本地 gadget；目标不回显、不出网时，还要换信道把结果带出来。
+Java 的 [JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON) 解析、日志、认证、[XML](https://developer.mozilla.org/zh-CN/docs/Web/XML/XML_introduction) 转换都靠第三方组件，这些组件解析外部数据时会把执行流引到 [JNDI](https://docs.oracle.com/javase/tutorial/jndi/) 的 RMI/[LDAP](https://www.rfc-editor.org/rfc/rfc4511) 服务或本地 gadget；目标不回显、不出网时，还要换信道把结果带出来。
 
 ## 成立条件是库被引用、变量可控、版本在影响范围
 

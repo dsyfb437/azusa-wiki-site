@@ -26,7 +26,7 @@ XML 是传输和存储数据的格式语言，与 JSON 同类，区别只是用�
 
 看到 JSON 接口就强改类型（请求体换成 XML、`Content-Type` 同步改、再补一个引用实体的标签）属于碰运气：教材认为这条路成功率很低，能成往往是因为页面 JS 里本来就有接收 XML 的代码和接口地址。实体只定义不引用，是这一步最容易翻的车。
 
-入口不止数据提交：文件上传后由插件解析或预览时（Office 文档、SVG 这类容器内嵌 XML），文件里的实体同样会被执行。
+入口不止数据提交：[文件上传](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)后由插件解析或预览时（Office 文档、SVG 这类容器内嵌 [XML](https://developer.mozilla.org/zh-CN/docs/Web/XML/XML_introduction)），文件里的实体同样会被执行。
 
 ## 白盒靠解析函数反查调用链
 

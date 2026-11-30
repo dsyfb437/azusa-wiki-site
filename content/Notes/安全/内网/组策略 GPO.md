@@ -4,7 +4,7 @@ tags: [安全, 内网, 待核对]
 
 # 组策略 GPO
 
-组策略（Group Policy）是 Active Directory 把安全设置、软件安装、脚本与用户权限打包成 GPO（Group Policy Object）后，由域控统一下发给站点、域或 OU 内主机与账号的机制，也是「本机的开关点不动」这类现象的域级成因。
+[组策略](https://learn.microsoft.com/zh-cn/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831791(v=ws.11))（Group Policy）是 [Active Directory](https://learn.microsoft.com/zh-cn/windows-server/identity/ad-ds/active-directory-domain-services) 把安全设置、软件安装、脚本与用户权限打包成 GPO（Group Policy Object）后，由域控统一下发给站点、域或 OU 内主机与账号的机制，也是「本机的开关点不动」这类现象的域级成因。
 
 ## 作用范围由链接决定：站点、域、OU 三层
 
@@ -45,7 +45,7 @@ GPO 是域内对象，存放在各自域的目录分区与 SYSVOL 里，作用�
 
 ## 谁能改 GPO，谁就能在全域批量下发
 
-GPO 是域内少见的「一次改动、批量生效」通道，既是运维抓手也是攻击面。能编辑某个 GPO 的人，等于能向该 GPO 覆盖的所有主机与账号下发启动脚本、计划任务、软件安装与登录脚本，不必逐台落地（[[自启动与 Logon 脚本后门]]）。默认只有 Domain Admins、Enterprise Admins 与 Group Policy Creator Owners 能建改 GPO；这些组的成员或 GPO 对象本身的 ACL 一旦被拿下，权限维持就有了稳定载体。
+GPO 是域内少见的「一次改动、批量生效」通道，既是运维抓手也是攻击面。能编辑某个 GPO 的人，等于能向该 GPO 覆盖的所有主机与账号下发启动脚本、计划任务、软件安装与登录脚本，不必逐台落地（[[自启动与 Logon 脚本后门]]）。默认只有 Domain Admins、Enterprise Admins 与 Group Policy Creator Owners 能建改 GPO；这些组的成员或 GPO 对象本身的 ACL 一旦被拿下，[权限维持](https://attack.mitre.org/tactics/TA0003/)就有了稳定载体。
 
 GPO 的实体落在域控的 `SYSVOL` 共享里：`\\<目标域>\SYSVOL\<目标域>\Policies\{GUID}\` 下的 `Machine`、`User` 目录就是策略文件，脚本与配置文件可读。偏好设置（Group Policy Preferences）留下的 `cpassword` 可解密，是常见凭据来源之一，实践中常按「先看 SYSVOL 里有没有可读脚本与偏好设置文件」处理，具体利用不在本词条展开。
 

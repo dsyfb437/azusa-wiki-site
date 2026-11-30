@@ -12,7 +12,7 @@ Java 开发习惯为每件小事引专业库，业务代码没写错，依赖带
 
 ## Solr 的洞多数卡在 Admin 未鉴权
 
-Solr 是基于 HTTP 与 Apache Lucene 的全文搜索服务器，默认监听 8983，管理调试在 Admin 界面。识别靠图标（大版本样式不同，可反推版本）、端口 8983、页面标题与 Java 特征；端口可能被别的服务占用，只算「半强」特征，见 [[Web指纹识别]]。
+Solr 是基于 [HTTP](https://www.rfc-editor.org/rfc/rfc9110) 与 Apache Lucene 的全文搜索服务器，默认监听 8983，管理调试在 Admin 界面。识别靠图标（大版本样式不同，可反推版本）、端口 8983、页面标题与 Java 特征；端口可能被别的服务占用，只算「半强」特征，见 [[Web指纹识别]]。
 
 - CVE-2019-17558，影响 5.0.0–8.3.1：落点是 Admin 配置项编辑，前提是未开鉴权（默认安装即免登录）；公开 EXP 传目标地址与命令，回显出 `id` 即成功。
 - CVE-2019-0193，影响 8.2.0 以下：要 `DataImportHandler` 启用（默认不启用）且 Admin 未鉴权；满足后在 Dataimport 的 debug 模式提交 `<dataConfig>`，`dataSource` 写 `type="URLDataSource"`，`entity` 的 `transformer` 指向 script，脚本内调 `java.lang.Runtime.getRuntime().exec` 即执行。

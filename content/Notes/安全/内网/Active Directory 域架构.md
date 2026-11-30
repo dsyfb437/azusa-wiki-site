@@ -4,7 +4,7 @@ tags: [安全, 内网, 待核对]
 
 # Active Directory 域架构
 
-Active Directory 是 Windows 的目录服务，把用户、计算机、组等对象集中存放在域控制器上统一认证与授权；单域架构是它落地的最小形态，也是内网渗透判定边界、划定信息收集范围的起点。
+[Active Directory](https://learn.microsoft.com/zh-cn/windows-server/identity/ad-ds/active-directory-domain-services) 是 Windows 的目录服务，把用户、计算机、组等对象集中存放在域控制器上统一认证与授权；单域架构是它落地的最小形态，也是内网渗透判定边界、划定[信息收集](https://attack.mitre.org/tactics/TA0007/)范围的起点。
 
 ## 域与工作组：从各自授权到集中验证
 
@@ -14,8 +14,8 @@ Active Directory 是 Windows 的目录服务，把用户、计算机、组等对
 
 ## 单域的最小组成：域控、DNS 与四类角色
 
-- **域控制器**：装 AD 域服务，持有目录数据库 ntds.dit，负责登录验证、组策略下发、加域退域。单域至少两台 DC，一台日常使用，一台备份容灾。
-- **DNS**：域内主机靠 DNS 里的 SRV 记录定位 DC，所以域名同时就是 DNS 域名；实践中 DNS 与 DC 常装在同一台机器，因此找 DNS 服务器是定位域控的捷径。
+- **域控制器**：装 AD 域服务，持有目录数据库 ntds.dit，负责登录验证、[组策略](https://learn.microsoft.com/zh-cn/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831791(v=ws.11))下发、加域退域。单域至少两台 DC，一台日常使用，一台备份容灾。
+- **[DNS](https://developer.mozilla.org/zh-CN/docs/Glossary/DNS)**：域内主机靠 DNS 里的 SRV 记录定位 DC，所以域名同时就是 DNS 域名；实践中 DNS 与 DC 常装在同一台机器，因此找 DNS 服务器是定位域控的捷径。
 - **全局编录（GC）**：存放通用组成员等林内检索信息，跨域查询与登录要靠它。
 - **成员组成**：域控制器、成员服务器（承载邮件、OA、网站等具体服务）、客户机（办公电脑）、独立服务器（未加域，不受域策略约束）。
 

@@ -4,7 +4,7 @@ tags: [安全, 提权, 待核对]
 
 # Linux Capabilities 与 LD_Preload
 
-Linux Capabilities 与 LD_Preload 提权，是不打内核漏洞、转而滥用系统预发给程序的高危能力（capability）或运行时动态库加载顺序（LD_PRELOAD），把 Web 权限或普通用户换成 root 的两条配置型路径。
+Linux Capabilities 与 LD_Preload [提权](https://attack.mitre.org/tactics/TA0004/)，是不打内核漏洞、转而滥用系统预发给程序的高危能力（capability）或运行时动态库加载顺序（LD_PRELOAD），把 Web 权限或普通用户换成 root 的两条配置型路径。
 
 ## Capability 把 SUID 的「全有」拆成逐项授权
 

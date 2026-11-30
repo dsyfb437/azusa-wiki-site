@@ -8,7 +8,7 @@ Python 反序列化漏洞是 `pickle.loads()` 一类函数把外部可控的字�
 
 ## 四个入口：带 s 的进内存，不带的落文件
 
-序列化是把对象转成字节流或文件，反序列化是把字节流或文件转回对象。原生实现就是两对四函数：
+[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)是把对象转成字节流或文件，[反序列化](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)是把字节流或文件转回对象。原生实现就是两对四函数：
 
 - `pickle.dumps(obj)` / `pickle.loads(bytes_obj)`：在内存里转成字节流、再从字节流还原，带 `s` 的这对用得最多；
 - `pickle.dump(obj, file)` / `pickle.load(file)`：先落到文件上，再从文件还原。

@@ -34,7 +34,7 @@ JS 逆向是在只有前端代码时，用断点、全局搜索与调用堆栈�
 
 ## 把算法接进 Burp 才能批量发包
 
-Base64 这类固定编码，Burp 的编码处理直接选 Base64；不是 Base64 才要把算法接进发包工具（[[BurpSuite 与浏览器插件]]）。
+[Base64](https://developer.mozilla.org/zh-CN/docs/Glossary/Base64) 这类固定编码，Burp 的编码处理直接选 Base64；不是 Base64 才要把算法接进发包工具（[[BurpSuite 与浏览器插件]]）。
 
 教材做法是插件 jsEncrypter 配 phantomjs：phantomjs 先配环境变量并在 cmd 里验证，Burp 用 2022 之后的版本装插件；模板 JS 用 `phantom.injectJs()` 引入另存出的算法文件，把断点处那段加密调用搬进 `encrypt()` 并返回密文；运行模板起监听，插件连上后 Test 出密文即通。发包时把登录包送进 Intruder，选中要替换的字段为变量、加载字典，Payloads 选插件的自定义模块。
 

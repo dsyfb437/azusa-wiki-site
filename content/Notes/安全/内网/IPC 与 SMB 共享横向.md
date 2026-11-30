@@ -4,7 +4,7 @@ tags: [安全, 内网, 待核对]
 
 # IPC 与 SMB 共享横向
 
-IPC\$ 是共享命名管道的资源，与 SMB 文件共享共用 139/445 端口；横向移动里用它建连认证、用 C\$ 落文件，再借计划任务或服务在远端执行命令，前提是拿到管理员凭据且共享与入站端口未被拦。
+IPC\$ 是共享命名管道的资源，与 [SMB](https://learn.microsoft.com/zh-cn/windows-server/storage/file-server/file-server-smb-overview) 文件共享共用 139/445 端口；[横向移动](https://attack.mitre.org/tactics/TA0008/)里用它建连认证、用 C\$ 落文件，再借计划任务或服务在远端执行命令，前提是拿到管理员凭据且共享与入站端口未被拦。
 
 ## 一条通道的两个用途：建连走 IPC\$，落文件走 C\$
 

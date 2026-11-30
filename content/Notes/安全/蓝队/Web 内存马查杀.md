@@ -61,7 +61,7 @@ jsp 脚本工具要往站点里放一个 jsp 才能跑，属于「温和但有�
 1. 导出可疑类的字节码、反编译源码、路由清单、日志片段与 `classloader` 输出留存。
 2. 按类型清除：容器组件型摘注册项或重启进程；类来自 Jar 内的删 class 后重打包；有 agent 痕迹的查 `-javaagent` 启动参数与 attach 记录，处理随行 jar。
 3. 重启或重部署后复扫，确认注册项与可疑类都消失。
-4. 回溯入口：内存马是结果不是原因，上游多是反序列化、表达式注入、文件上传或组件漏洞，入口不补会被再次植入；同时确认没有文件型后门做二次注入。
+4. 回溯入口：内存马是结果不是原因，上游多是[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)、表达式注入、[文件上传](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)或组件漏洞，入口不补会被再次植入；同时确认没有文件型后门做二次注入。
 
 日志多数不存 POST 正文，参数与工具指纹要靠流量侧补，见 [[流量包捕获与解密]]。内存马本身的形态与植入方式见 [[内存马]]。
 

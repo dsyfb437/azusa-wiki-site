@@ -46,7 +46,7 @@ sc create <服务名> binPath= "<载荷路径>" start= auto
 - `binPath=`、`start=` 等号后面必须留一个空格，这是 `sc` 的语法，漏掉会直接报错。
 - `start= auto` 开机自启，`demand` 为手动；建完不会立刻启动，要 `sc start <服务名>` 或等重启；卸载用 `sc delete <服务名>`。
 - 留痕相对明显：服务管理器可见、`sc query` 可查、系统日志会记 7045（服务安装）事件，路径落在临时目录或用户目录的服务尤其扎眼。
-- 这条链和 [[Windows 服务启动与远程管理提权]] 里利用服务配置是同一套机制，区别只在目的：那边为了提权，这边为了常驻。
+- 这条链和 [[Windows 服务启动与远程管理提权]] 里利用服务配置是同一套机制，区别只在目的：那边为了[提权](https://attack.mitre.org/tactics/TA0004/)，这边为了常驻。
 
 ## 计划任务：把“什么时候跑”交给触发器
 
@@ -59,7 +59,7 @@ schtasks /create /tn <任务名> /tr "<载荷路径>" /sc daily /st 12:50
 - `/sc` 选触发方式（`onlogon`、`onstart`、`daily`、`minute` 等），`/st` 是开始时间；`/sc onstart` 就得到一条与登录无关的启动项，比服务更容易随时调整时间。
 - `/ru SYSTEM` 让任务以 SYSTEM 运行，`/rl highest` 提升运行级别，都不需要用户已登录。
 - 留痕比服务更多：任务本身是 `C:\Windows\System32\Tasks\<任务名>` 下的 XML 文件，任务计划程序界面、TaskScheduler 日志和 4698 事件都能看到。
-- 横向移动里用的是同一批命令，见 [[计划任务与 WMI 横向]]。
+- [横向移动](https://attack.mitre.org/tactics/TA0008/)里用的是同一批命令，见 [[计划任务与 WMI 横向]]。
 
 ## 组策略脚本：同一条链在域里的批量放大
 

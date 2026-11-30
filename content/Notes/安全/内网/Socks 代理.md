@@ -4,11 +4,11 @@ tags: [安全, 内网, 待核对]
 
 # Socks 代理
 
-SOCKS 是会话层的通用代理协议，只按目标地址把 TCP 连接交给代理端建立，不解析应用层内容，因而 HTTP、FTP、RDP、数据库流量共用一个口子；内网对抗里它让攻击机的工具借被控主机路由逐跳进入本机不可达的网段，被控机不必落地扫描工具。
+SOCKS 是会话层的通用代理协议，只按目标地址把 TCP 连接交给代理端建立，不解析应用层内容，因而 [HTTP](https://www.rfc-editor.org/rfc/rfc9110)、FTP、[RDP](https://learn.microsoft.com/zh-cn/windows-server/remote/remote-desktop-services/welcome-to-rds)、数据库流量共用一个口子；内网对抗里它让攻击机的工具借被控主机路由逐跳进入本机不可达的网段，被控机不必落地扫描工具。
 
 ## 4a 与 5 的取舍，以及版本必须对齐
 
-- **SOCKS4a**：只转发 TCP，支持把域名交给代理端解析（本机不做 DNS），无认证，配置最省事。
+- **SOCKS4a**：只转发 TCP，支持把域名交给代理端解析（本机不做 [DNS](https://developer.mozilla.org/zh-CN/docs/Glossary/DNS)），无认证，配置最省事。
 - **SOCKS5**：支持 TCP 与 UDP、IPv6，可带用户名/密码认证，可协商多种认证方式。
 
 教材的观察是实践中 4a 用得多，5 多出来的一步就是要配账号密码；两者在「能不能穿过去」上没有本质差别。但两端版本必须一致：节点按 socks5 建、客户端按 4a 去连，握手阶段就报错——这类「检查失败」多半不是网络问题，而是参数没对齐。
@@ -19,7 +19,7 @@ SOCKS 是会话层的通用代理协议，只按目标地址把 TCP 连接交给
 
 - **Cobalt Strike**：右键已上线主机 → 代理转发 → 选 Socks4a/Socks5 → 填端口，节点开在 CS 服务端那一侧。
 - **MSF**：`auxiliary/server/socks_proxy` 模块，设版本、端口（默认 1080，实操常换 8989）、可选账号密码，必须 `start` 之后节点才可用；只 `set` 不 run 是另一类典型报错。
-- **图形代理工具**（Proxifier 一类）：代理服务器 → 编辑 → 地址填 C2 服务器或跳板机 IP，端口填节点端口，勾上对应的 4a/5。
+- **图形代理工具**（Proxifier 一类）：代理服务器 → 编辑 → 地址填 [C2](https://attack.mitre.org/tactics/TA0011/) 服务器或跳板机 IP，端口填节点端口，勾上对应的 4a/5。
 - **Linux**：`/etc/proxychains4.conf` 末尾写 `socks5 <本机> 8989`，用 `proxychains4 <命令> <目标>` 前缀调用，如 `proxychains4 curl http://<靶机>`。
 
 最容易错的一步是把地址栏填成被控主机的 IP。那台机器本来就通讯不到，能连的只有 C2 或跳板机——节点是 C2 在替它监听。

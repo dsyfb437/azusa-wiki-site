@@ -4,7 +4,7 @@ tags: [安全, 开发, 待核对]
 
 # NodeJS 与 Express 开发
 
-Node.js 是把 JavaScript 搬到服务端执行的运行时，Express 是它上面最常用的轻量 Web 框架；两者组合几十行即可实现登录、查库、列目录、执行命令，也因此把 SQL 注入、目录遍历、RCE 原样带到 JS 技术栈。
+Node.js 是把 JavaScript 搬到服务端执行的运行时，Express 是它上面最常用的轻量 Web 框架；两者组合几十行即可实现登录、查库、列目录、执行命令，也因此把 [SQL 注入](https://portswigger.net/web-security/sql-injection)、[目录遍历](https://owasp.org/www-community/attacks/Path_Traversal)、RCE 原样带到 JS 技术栈。
 
 ## 运行位置决定源码是否可见
 

@@ -27,13 +27,13 @@ tags: [安全, 蓝队, 待核对]
 控制台新增站点只填三样：域名（可多个，支持泛域名）、上游服务器（协议 + IP + 端口，多个可轮询）、监听端口。卡人的是细节：
 
 - **端口冲突**：宿主机已有 Nginx/Apache 占着 80/443 时，要么停掉，要么把雷池监听改到其他端口，再由前置负载把流量转过来。
-- **部署形态**：串联时改 DNS 解析，或把负载均衡的 upstream 指向雷池，才能真阻断；旁路时用交换机镜像喂流量，只告警不断流，适合上线前观察误报。
+- **部署形态**：串联时改 [DNS](https://developer.mozilla.org/zh-CN/docs/Glossary/DNS) 解析，或把负载均衡的 upstream 指向雷池，才能真阻断；旁路时用交换机镜像喂流量，只告警不断流，适合上线前观察误报。
 - **真实 IP 透传**：雷池在 `X-Forwarded-For` 里补客户端地址，后端取 IP 的逻辑要跟着改，否则业务日志和风控看到的全是 WAF 的地址。
 - **证书**：HTTPS 站点把证书传到平台、由 tengine 终止 TLS；后端仍是 HTTPS 时上游协议要选 `https`，否则回源报错。
 
 ## 防护策略分三层：检测模块、频率控制、自定义规则
 
-- **检测模块**逐项开关：SQL 注入、XSS、代码注入、命令注入、CRLF 注入、LDAP 注入、XPath 注入、RCE、XXE、SSRF、路径遍历、后门与 webshell 上传、敏感信息泄漏。引擎靠语义分析而非纯正则特征库，对拼装、编码变形的 payload 仍有一定识别力，这是它与规则型 WAF 的主要差别。
+- **检测模块**逐项开关：[SQL 注入](https://portswigger.net/web-security/sql-injection)、XSS、代码注入、[命令注入](https://owasp.org/www-community/attacks/Command_Injection)、CRLF 注入、[LDAP](https://www.rfc-editor.org/rfc/rfc4511) 注入、XPath 注入、RCE、XXE、[SSRF](https://owasp.org/www-community/attacks/Server_Side_Request_Forgery)、路径遍历、后门与 webshell 上传、敏感信息泄漏。引擎靠语义分析而非纯正则特征库，对拼装、编码变形的 payload 仍有一定识别力，这是它与规则型 WAF 的主要差别。
 - **频率与人机验证**：CC 防护按 IP/URL/时间窗限制访问频次，暴力破解盯登录接口的失败次数，爬虫识别按 UA 与行为特征区分 Bot；命中后可以返回人机验证（滑块或 JS 挑战），而不是一律拒绝，以免误伤正常用户。
 - **访问控制与自定义规则**：IP 黑白名单、地域封禁、URL 白名单用来放行已知安全路径；自定义规则按 URI、Header、Cookie、请求参数匹配，支持正则与逻辑组合，动作可选拒绝、告警、人机验证。
 

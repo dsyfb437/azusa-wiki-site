@@ -40,7 +40,7 @@ HTA 另行生成：Cobalt Strike（下称 CS）的 `Attacks → Packages → HTM
 
 ## mshta 与 PowerShell 被拦时的处理
 
-免杀被拆成「代码混淆」与「绕过文件监控」两块，落到 LNK 上是三个拦截点：
+[免杀](https://attack.mitre.org/tactics/TA0005/)被拆成「代码混淆」与「绕过文件监控」两块，落到 LNK 上是三个拦截点：
 
 1. **mshta 被拦**：把 `mshta.exe` 复制成 `ms.exe` 再执行，命令行里不再出现 mshta 字样；单发 `copy` 加执行，命令审计仍能串起两条，所以合成一条：`cmd /c copy ... & ms.exe <URL>`。
 2. **脚本代码被拦**：CS 生成的 HTA 有 VBA 代码模式与 PowerShell 代码模式，对应做法是脚本混淆；混淆过的 HTA 前后必须补上 HTML 调用代码，否则 mshta 打开是白页，看起来像「文件坏了」而不是被拦。
@@ -52,7 +52,7 @@ HTA 另行生成：Cobalt Strike（下称 CS）的 `Attacks → Packages → HTM
 
 - 双击没反应：mshta 起不来（AppLocker 等限制）、URL 不可达、目标不出网。
 - 双击弹安全警告：文件带 Mark-of-the-Web，实践中常装进压缩包或 ISO 再投递。
-- 能执行但不上线：与载体无关，卡在 C2 流量或回连方向（[[C2 流量隐匿]]）。
+- 能执行但不上线：与载体无关，卡在 [C2](https://attack.mitre.org/tactics/TA0011/) 流量或回连方向（[[C2 流量隐匿]]）。
 
 ## 防守侧从快捷方式本身入手
 

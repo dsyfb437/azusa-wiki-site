@@ -4,7 +4,7 @@ tags: [安全, 服务, 待核对]
 
 # ThinkPHP 与 Laravel 框架漏洞
 
-ThinkPHP 与 Laravel 是 PHP 侧使用量最大的两套 Web 框架，它们的公开 CVE 让攻击者不必读源码就能拿到命令执行或任意文件写入：ThinkPHP 的洞多从路由与多语言参数进入，Laravel 在公开复现资料里则基本只有 CVE-2021-3129 一条反序列化链。
+ThinkPHP 与 Laravel 是 PHP 侧使用量最大的两套 Web 框架，它们的公开 CVE 让攻击者不必读源码就能拿到命令执行或任意文件写入：ThinkPHP 的洞多从路由与多语言参数进入，Laravel 在公开复现资料里则基本只有 CVE-2021-3129 一条[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)链。
 
 ## 一个走文件包含，一个走反序列化
 

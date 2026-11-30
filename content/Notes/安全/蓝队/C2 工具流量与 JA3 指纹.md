@@ -4,7 +4,7 @@ tags: [安全, 蓝队, 待核对]
 
 # C2 工具流量与 JA3 指纹
 
-C2 工具流量与 JA3 指纹是从被控主机的回连报文中辨认远控框架的一套判据：HTTP 明文看路径、UA 与包体模板，到了 HTTPS 只剩 TLS 握手参数，需要把 Client Hello 与 Server Hello 压成 JA3、JA3S 两个 MD5 值来比对。
+[C2](https://attack.mitre.org/tactics/TA0011/) 工具流量与 JA3 指纹是从被控主机的回连报文中辨认远控框架的一套判据：[HTTP](https://www.rfc-editor.org/rfc/rfc9110) 明文看路径、UA 与包体模板，到了 HTTPS 只剩 [TLS](https://www.rfc-editor.org/rfc/rfc8446) 握手参数，需要把 Client Hello 与 Server Hello 压成 JA3、JA3S 两个 MD5 值来比对。
 
 ## HTTP 回连先比请求行、UA 与包体模板
 
@@ -58,7 +58,7 @@ JA3 取 Client Hello 的五个字段——TLS 版本、Cipher Suites、Extension
 
 JA3 是工具默认编译与默认配置的产物，不是人的行为特征：
 
-- 命中已知值只说明「像」，需主机侧证据互证：进程树、落地文件哈希、服务与计划任务、DNS 缓存、外连端口与心跳周期；
+- 命中已知值只说明「像」，需主机侧证据互证：进程树、落地文件哈希、服务与计划任务、[DNS](https://developer.mozilla.org/zh-CN/docs/Glossary/DNS) 缓存、外连端口与心跳周期；
 - 未命中不能排除，二开、改库、用 uTLS 伪装都能改指纹；
 - 经过 CDN、反向代理或 TLS 终结设备时，看到的是中间设备的 JA3S，不是 C2 的；
 - TLS 1.3 的扩展集合与 GREASE 值会让同一工具产出多个 JA3，比对要按候选集合而非单值。

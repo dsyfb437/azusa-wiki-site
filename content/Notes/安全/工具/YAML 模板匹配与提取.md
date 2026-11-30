@@ -44,7 +44,7 @@ YAML 三条规则：大小写敏感、用缩进表示层级、缩进只许空格
 
 响应里没有固定字符串、但能从形态上区分的，交给 `extractors`：`type` 可为 `regex`、`json`、`kval`、`dsl`、`xpath`。`name` 给提取结果命名，`group` 指定正则捕获组，`internal: true` 表示只供后续请求使用、不输出到结果里。`dsl` 能直接取长度做判断，形如 `dsl: "len(body) < 100"`。
 
-分工是清楚的：返回包里有固定关键字用匹配器，只有长度、状态码、JSON 结构这类特征就用提取器。选择依据不是个人习惯，而是漏洞利用后的返回特征——先看清「利用成功后长什么样」，再决定写哪一种。
+分工是清楚的：返回包里有固定关键字用匹配器，只有长度、状态码、[JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON) 结构这类特征就用提取器。选择依据不是个人习惯，而是漏洞利用后的返回特征——先看清「利用成功后长什么样」，再决定写哪一种。
 
 ## Interactsh：不回显时改用回连判定
 

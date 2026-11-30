@@ -42,7 +42,7 @@ MVC 地址常是 `?m=content&a=index&cid=8&id=5`：`m` 选控制器文件，`a` 
 
 ## 跳到第三层就记不住来源，该上动态调试
 
-控制器跳 model、model 跳框架、参数再跳回调用方，每层都要记住「变量是第几个参数、谁传的」，中小型源码还能撑住，大中型项目静态跟不完。下一步是动态调试：程序跑起来直接看走到哪一步、变量等于多少，对 [[未授权访问]] 与反序列化这类长链尤其有效。RCE 两类洞的分野见 [[RCE 代码与命令执行]]。
+控制器跳 model、model 跳框架、参数再跳回调用方，每层都要记住「变量是第几个参数、谁传的」，中小型源码还能撑住，大中型项目静态跟不完。下一步是动态调试：程序跑起来直接看走到哪一步、变量等于多少，对 [[未授权访问]] 与[反[序列化](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html)](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)这类长链尤其有效。RCE 两类洞的分野见 [[RCE 代码与命令执行]]。
 
 来源：第 107 天讲义；第 107 天视频笔记。相关：[[RCE 代码与命令执行]]、[[1day 漏洞挖掘与关键搜索]]、[[文件对比法]]、[[Smarty 模板引用与 MVC]]
 
