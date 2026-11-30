@@ -215,6 +215,7 @@ plugins:
     layout:
       position: right
       priority: 20
+      condition: is-index
   - source: "@quartz-community/spacer"
     enabled: true
     options: {}
@@ -285,4 +286,5 @@ layout:
         right: []
     canvas: {}
     bases: {}
+
 
