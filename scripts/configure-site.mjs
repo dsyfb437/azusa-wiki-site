@@ -23,8 +23,9 @@ Object.assign(config.configuration.theme.colors.darkMode, {
 for(const plugin of config.plugins){
   if(plugin.source.endsWith('/explicit-publish'))plugin.enabled=false;
   if(plugin.source.endsWith('/table-of-contents'))plugin.options={...plugin.options,maxDepth:6,minEntries:0};
-  if(['/og-image','/encrypted-pages','/canvas-page','/bases-page','/backlinks','/explorer'].some(x=>plugin.source.endsWith(x)))plugin.enabled=false;
+  if(['/og-image','/encrypted-pages','/canvas-page','/bases-page','/explorer'].some(x=>plugin.source.endsWith(x)))plugin.enabled=false;
   if(plugin.source.endsWith('/footer'))plugin.options={links:{'博客':'https://azusaaa.com/','Quartz':'https://quartz.jzhao.xyz/'}};
 }
 fs.writeFileSync('quartz.config.yaml',YAML.stringify(config));
 console.log('Configured azusa\'s wiki, folder-based publishing and public assets.');
+

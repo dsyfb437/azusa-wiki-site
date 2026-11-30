@@ -149,7 +149,12 @@ plugins:
       groupOptions:
         grow: true
   - source: "@quartz-community/backlinks"
-    enabled: false
+    enabled: true
+    options:
+      hideWhenEmpty: true
+    layout:
+      position: afterBody
+      priority: 30
   - source: "@quartz-community/article-title"
     enabled: true
     layout:
@@ -286,5 +291,6 @@ layout:
         right: []
     canvas: {}
     bases: {}
+
 
 
