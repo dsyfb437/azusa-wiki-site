@@ -4,7 +4,10 @@ configuration:
   enableSPA: true
   enablePopovers: true
   prefetch: viewport
-  analytics: null
+  analytics:
+    provider: umami
+    host: https://stats.azusaaa.com
+    websiteId: 8d06f974-e7e2-4723-b841-f1b0ab37d78d
   locale: zh-CN
   baseUrl: wiki.azusaaa.com
   ignorePatterns:
