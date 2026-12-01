@@ -59,6 +59,13 @@ aspnet_compiler.exe -v \ -p <后门所在目录> -d <输出目录>
 
 预编译是否生效由源码里的 `PrecompiledApp.config` 控制，里面是 true/false 开关，改完要重启服务；实践中方向容易记反，验证时看 aspx 里是标记文字还是真实页面代码更可靠。审计止于验证：说清成立条件（表单名、类型判断、鉴权短路）、对应路由、利用需要哪几个文件即可。
 
-来源：第 115 天讲义；第 115 天视频笔记。相关：[[ASP.NET 继承架构审计]]、[[DLL 反编译与 EXE 逆向]]、[[文件上传校验绕过]]、[[鉴权逻辑与脆弱验证]]
+来源：第 115 天讲义；第 115 天视频笔记。
+
+## 关联
+
+- **前置** [[ASP.NET 继承架构审计]]：先把 `Inherits`、`CodeFile`、`CodeBehind` 三个指令的落点认清，才看得懂预编译把「aspx → bin 里的 dll」拉长成「aspx → .compiled → dll」这一层。
+- **后续** [[DLL 反编译与 EXE 逆向]]：从 `.compiled` 读出 `App_Web_upload.aspx.9475d17f.dll` 后，要用 dnSpy / ILSpy 反编译，再按 `SaveAs`、`fi1` 这类关键字定位写盘逻辑。
+- **上位** [[文件上传校验绕过]]：本条只比对请求里的 `Content-Type`（放行 jpeg、bmp、gif、pjpeg，不含 png），不看扩展名与真实内容，是通用 MIME 伪造绕过在预编译站点上的实例。
+- **并用** [[鉴权逻辑与脆弱验证]]：`Application_PreRequestHandlerExecute` 判到 `?preload=1` 就短路放行，配合 `images` 目录能写任意后缀，两条缺陷叠加才凑成后门植入链。
 
 [[安全|返回安全]]

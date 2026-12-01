@@ -54,6 +54,13 @@ api-server 未授权的价值是能自建 Pod 并挂宿主机目录：把 node �
 - kubelet 保持 `authentication.anonymous.enabled: false`、`authorization.mode: Webhook`，10250 只对 API Server 网段放行。
 - 用 PodSecurity Admission 或准入控制器禁掉 `hostPath` 挂 `/` 与 `privileged`，让「能建 Pod」不再等于「能控宿主机」。
 
-来源：第 97 天讲义；第 101 天视频笔记。相关：[[etcd 与 K8s 配置泄露]]、[[Dashboard 与 Kubectl Proxy 暴露]]、[[K8s 污点与横向移动]]、[[Docker 特权模式逃逸]]
+来源：第 97 天讲义；第 101 天视频笔记。
+
+## 关联
+
+- **对比** [[etcd 与 K8s 配置泄露]]：那边 2379 要关 `client-cert-auth`、改监听地址两项同时成立；这边 6443 是 RBAC 把匿名绑进 `cluster-admin`。
+- **对比** [[Dashboard 与 Kubectl Proxy 暴露]]：面板靠 `enable-skip-login` 跳过登录，proxy 用 `--address 0.0.0.0` 转发 8009；这边 6443 认证没开。
+- **后续** [[K8s 污点与横向移动]]：建 Pod 只解决能下发指令，落哪台 node 归调度器；要上带污点的 master，得补 `spec.tolerations` 容忍字段。
+- **后续** [[Docker 特权模式逃逸]]：`/run` 只把 `cmd=` 丢进容器执行，宿主机新建的文件它 `ls` 不到；要上 node 得看 `CapEff` 全 f、挂 `/dev/vda1`。
 
 [[安全|返回安全]]

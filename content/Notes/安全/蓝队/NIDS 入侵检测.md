@@ -73,7 +73,7 @@ Suricata 的几份日志各有分工：`suricata.log` 记启动、规则加载�
 | 输出 | fast/full、unified2 | `eve.json` 结构化输出 |
 | 定位 | 理解规则模型的起点 | 生产环境主力 |
 
-教材认为国内多数厂商的流量 IDS 正是在 Snort 的抓包、协议解析与检测引擎上改写扩展的，所以先读 Snort 规则能看懂商业设备的规则界面；工程落地则多直接上 Suricata，靠 `eve.json` 把检测接进 ELK。想省掉拼装可以看 Security Onion 这类打包发行版，它把 Snort/Suricata、Zeek、ELK、OSSEC 装在一起。
+教材认为国内多数厂商的流量 IDS 正是在 Snort 的抓包、协议解析与检测引擎上改写扩展的，所以先读 Snort 规则能看懂商业设备的规则界面；工程落地则多直接上 Suricata，靠 `eve.json` 把检测接进 [[日志采集与 ELK 分析#ELK：把多机日志收成可检索的索引|ELK]]。想省掉拼装可以看 Security Onion 这类打包发行版，它把 Snort/Suricata、Zeek、ELK、OSSEC 装在一起。
 
 ## 检测边界：密文、分片与规避
 

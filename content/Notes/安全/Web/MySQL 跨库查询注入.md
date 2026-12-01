@@ -51,6 +51,13 @@ MySQL 跨库查询注入是注入点所连的数据库用户拥有全局权限�
 
 跨库成立的前提是「多站点共用一个高权限账号」这一种部署。站点与数据库分离部署、云数据库按实例授权、容器里一应用一库一账号的场景越来越多，注入点拿到的都是只授权单库的账号，此时枚举到当前库的库表列就到顶了，见 [[Web应用架构与站库分离]]。判断仍从 `user()` 开始，不要先假定自己能跨。
 
-来源：第 42 天讲义；第 42 天视频笔记。相关：[[MySQL 文件读写]]、[[Access 数据库注入]]、[[SQL 盲注]]、[[Web应用架构与站库分离]]
+来源：第 42 天讲义；第 42 天视频笔记。
+
+## 关联
+
+- **前置** [[Web应用架构与站库分离]]：先看 config 里 Server、Database 字段判断站库是否同机；站库分离或云实例按库授权时，注入点只有单库账号，跨库不成立。
+- **对比** [[Access 数据库注入]]：Access 没有 information_schema，只能 exists() 配字典猜表；MySQL 查 information_schema.tables 按 table_schema 直接取表名。
+- **后续** [[MySQL 文件读写]]：user() 为 root@localhost 时先测 FILE 权限与 secure_file_priv，能用就 load_file() 读配置、into outfile 写脚本拿 Web 权限。
+- **后续** [[SQL 盲注]]：union 被 WAF 拦或回显位不输出时，跨库取数改用 length()、substr()、ascii() 做布尔或延时判断，逐位问出库名表名。
 
 [[安全|返回安全]]

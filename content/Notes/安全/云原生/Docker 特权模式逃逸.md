@@ -46,6 +46,13 @@ Docker 特权模式逃逸指容器以 `--privileged` 启动、或挂着宿主机
 
 三条路的触发配置分别是 `--privileged=true`、`-v /var/run/docker.sock:...`、`-v /proc:/proc`。差别在权限高低：Java/JSP 站点的 webshell 往往是系统权限（root），前两条一步做完；PHP 站点（DVWA 一类）拿到的是 `www-data`，`mount` 直接失败、`/root` 也读不到。此时要么先提权，要么改走 [[容器逃逸内核漏洞与 CDK]] 那类不依赖容器配置的漏洞路径——限制更少、低权限也能直接跑 exp，教材认为常是权限不够时的首选。判定顺序即：先确认在容器里，再看配置，最后看权限够不够。
 
-来源：第 95 天讲义；第 95 天视频笔记。相关：[[容器逃逸内核漏洞与 CDK]]、[[Linux Capabilities 与 LD_Preload]]、[[Docker 容器应急分析]]
+来源：第 95 天讲义；第 95 天视频笔记。
+
+## 关联
+
+- **上位** [[Docker 逃逸]]：那边按启动方式把逃逸分成特权模式、危险挂载、组件与内核漏洞三条路，本篇只展开前两条中的 `--privileged` 与 `docker.sock` 挂载。
+- **对比** [[容器逃逸内核漏洞与 CDK]]：`www-data` 下 `mount` 直接失败，先提权或改走那边：后者不依赖启动参数，核 runc/containerd 版本区间与宿主内核 CVE，低权限也能跑 CDK 的 exp。
+- **易混** [[Linux Capabilities 与 LD_Preload]]：两个词都叫 capability 但讲的是两套授权：本篇看 `CapEff` 掩码是否全 `f` 判容器特权，那边用 `getcap -r /` 找带 `cap_setuid` 的单文件，再借它改 UID 提权。
+- **对比** [[Docker 容器应急分析]]：攻防两侧看同一组配置：本篇三种触发条件正是那边 `docker inspect` 里要核的 `--privileged`、`-v /var/run/docker.sock`，隔离复现时还刻意不加。
 
 [[安全|返回安全]]

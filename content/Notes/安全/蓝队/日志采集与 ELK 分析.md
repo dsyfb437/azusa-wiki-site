@@ -4,7 +4,7 @@ tags: [安全, 蓝队, 待核对]
 
 # 日志采集与 ELK 分析
 
-日志采集与 ELK 分析是[[Web 入侵应急分析入口|应急响应]]中把散落在各主机与中间件上的日志成批收下来、集中到可检索平台上按时间与字段拉出攻击痕迹的做法，解决逐台登机器翻文件既慢又易漏的问题，产出止于线索与时间线。
+日志采集与 ELK 分析是[[Web 入侵应急分析入口|应急响应]]中把散落在各主机与中间件上的日志成批收下来、集中到可检索平台上按时间与字段拉出攻击痕迹的做法，解决逐台登机器翻文件既慢又易漏的问题，产出止于线索与[[应急响应报告与值守文档#时间线是报告的骨架|时间线]]。
 
 ## 先定采集清单与时间基准
 
@@ -25,7 +25,7 @@ tags: [安全, 蓝队, 待核对]
 - **FullEventLogView**：把 evtx 当表格读，按事件 ID、来源、级别、时间过滤并导出 CSV，先确认「某时段有哪些事件」。
 - **LastActivityView**：从事件日志、Prefetch、注册表拼出程序与用户活动记录，回答「这台机器最近被人动过什么」。
 - **LogonTracer**：专解析登录事件（`4624`），把账号、主机、IP 画成关系图，爆破与横向路径在图上最直观；它依赖 Neo4j。
-- **chainsaw**：用 Sigma 规则批量狩猎 evtx，命中输出 CSV，命令形如 `chainsaw.exe hunt output/ -s sigma/ --mapping mappings/sigma-event-logs-all.yml -r rules/ --csv --output results`；**APT-Hunter** 思路相同，按规则统计事件日志里的异常。
+- **chainsaw**：用 [[Sigma 规则与 SIEM 联动#Sigma、Suricata、Yara 各管一类数据源|Sigma 规则]]批量狩猎 evtx，命中输出 CSV，命令形如 `chainsaw.exe hunt output/ -s sigma/ --mapping mappings/sigma-event-logs-all.yml -r rules/ --csv --output results`；**APT-Hunter** 思路相同，按规则统计事件日志里的异常。
 
 要盯的事件 ID 比较固定：`4624` 登录成功（重点看类型 3 与 10）、`4625` 失败、`4672` 授予特殊权限、`4648` 显式凭据登录、`4688` 进程创建、`7045` 服务安装、`1102` 日志被清除。`1102` 出现本身就是线索。
 

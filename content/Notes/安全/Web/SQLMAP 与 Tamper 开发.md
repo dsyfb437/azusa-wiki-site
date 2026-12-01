@@ -68,16 +68,24 @@ def tamper(payload, **kwargs):
 
 `--level`（1~5，默认 1）与 `--risk`（0~3，默认 1）控制测试深度：等级越高，尝试的 payload 越多、跑得越慢；payload 定义在安装包的 `data/xml/payloads` 下，按 union、time、boolean 分类，每条带等级编号。等级低时不测 HTTP 头，代码里接收 `User-Agent` 参数、页面完全不体现的注入点就会被漏掉；把等级调高后工具把头字段全测一遍，才在 UA 里发现注入点——不是玄学，是之前没测那个位置。
 
-指纹同样要处理。默认 `User-Agent` 带 `sqlmap` 与版本号，是它的固有流量特征，防守方与面试都盯着这一条，`--random-agent` 随机、`--user-agent` 自定义都能改掉。请求过快被屏蔽时用 `--delay` 限速，时间盲注的判定间隔由 `--time-sec` 控制。要看工具怎么一步步测、payload 怎么构造、哪一步被拦，加 `--proxy` 把流量导到本地 Burp 的监听端口，接法见 [[BurpSuite 与浏览器插件]]。
+指纹同样要处理。默认 `User-Agent` 带 `sqlmap` 与版本号，是它的固有流量特征，防守方与面试都盯着这一条，`--random-agent` 随机、`--user-agent` 自定义都能改掉。请求过快被屏蔽时用 `--delay` 限速，时间盲注（[[SQL 盲注]]）的判定间隔由 `--time-sec` 控制。要看工具怎么一步步测、payload 怎么构造、哪一步被拦，加 `--proxy` 把流量导到本地 Burp 的监听端口，接法见 [[BurpSuite 与浏览器插件]]。
 
 ## 卡住时按这个顺序排
 
 1. 先看 `-v 4` 的请求包：payload 有没有发出去、有没有被改写、目标是否真的收到。
-2. 区分「访问不到」与「绕不过」：前者是头、[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies)、编码层的问题，后者是过滤规则的问题，两者解法相反。
+2. 区分「访问不到」与「绕不过」：前者是头、[Cookie](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies)、编码层的问题（[[注入请求格式与编码]]），后者是过滤规则的问题，两者解法相反。
 3. 权限类操作（文件、命令）失败，回查 `--current-user` 与 `--privileges`，别急着换参数。
 4. 数据类操作失败，确认上一步是否跑完、库名表名是否与回显一致。
 5. 都排除后再调 `--level` 与 `--risk` 扩大尝试范围，或用 `--proxy` 逐包比对。
 
-来源：第 46 天讲义；第 46 天视频笔记。相关：[[Access 数据库注入]]、[[MySQL 跨库查询注入]]、[[MySQL 文件读写]]、[[注入请求格式与编码]]
+来源：第 46 天讲义；第 46 天视频笔记。
+
+## 关联
+
+- **前置** [[注入请求格式与编码]]：参数在表单体或 JSON 体里时先按取参位置定 --data、--cookie 或整包 -r，注入处加 * 标注，拼错只会提示没有参数而被误判成没有注入点。
+- **特例** [[Access 数据库注入]]：Access 没有系统表可查，表名列名只能靠 data/txt 字典爆破，跑 --tables 前要先挂表名字典，靶标特有表名不进字典就猜不到。
+- **后续** [[MySQL 跨库查询注入]]：先用 --is-dba 判 root，再以 --current-db 与 -D 限定范围，否则 --tables 会把所有库拆一遍，跨库取数表名须带库名前缀。
+- **并用** [[MySQL 文件读写]]：--file-read 与手工 load_file() 是同一套前提：都要 root 与 FILE 权限，目录还受数据库变量限制，工具读不全就回手工补。
+- **对比** [[WAF防护]]：tamper 只改编码层与 select、and 关键字拼写，WAF 还按状态码与 UA 版本号拦，须换 --random-agent 并加 --delay。
 
 [[安全|返回安全]]

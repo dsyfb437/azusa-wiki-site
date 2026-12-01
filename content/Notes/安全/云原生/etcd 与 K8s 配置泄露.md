@@ -50,7 +50,7 @@ kubectl 按固定顺序找配置：`--kubeconfig` 参数优先，其次是环境
 
 ## 凭据到手后的落点都是同一个后门 Pod
 
-不管入口是 etcd 里捞到的 token、泄漏的 kubeconfig，还是面板，后续三步完全一样：
+不管入口是 etcd 里捞到的 token、泄漏的 kubeconfig，还是集群面板（[[Dashboard 与 Kubectl Proxy 暴露]]），后续三步完全一样：
 
 1. 提交一个 Pod 清单：镜像选尽量小的 Linux 启动镜像（省拉取时间），把宿主机根目录用 `hostPath` 挂到容器内的 `/mnt`。
 2. `kubectl exec -it <pod> -- bash` 进容器。
@@ -66,6 +66,13 @@ kubectl 按固定顺序找配置：`--kubeconfig` 参数优先，其次是环境
 
 实战主流也不是先打 K8s 未授权，而是先打 Pod 里的业务应用，拿到容器后逃逸到节点，再横向到 master（[[K8s 污点与横向移动]]）。etcd 与配置文件泄漏是这条链后半段的加速器：拿到它们就不必一层层往上爬。
 
-来源：第 98 天讲义；第 103 天视频笔记。相关：[[Kubelet 与 API Server 未授权]]、[[Dashboard 与 Kubectl Proxy 暴露]]、[[SSRF 服务端请求伪造]]、[[Docker 特权模式逃逸]]
+来源：第 98 天讲义；第 103 天视频笔记。
+
+## 关联
+
+- **前置** [[SSRF 服务端请求伪造]]：etcd 只监听 <本机> 且 `client-cert-auth` 为 true，外部连不上，只能靠业务应用的 SSRF 让 Pod 打 <本机>:2379。
+- **对比** [[Kubelet 与 API Server 未授权]]：6443 是 RBAC 把 `system:anonymous` 绑进 `cluster-admin`；2379 要证书校验与监听地址同时放开。
+- **并用** [[Dashboard 与 Kubectl Proxy 暴露]]：面板 `enable-skip-login` 或 proxy 的 `--address` 是另一路入口，落点同为挂 `hostPath` 的后门 Pod。
+- **易混** [[Docker 特权模式逃逸]]：建 Pod 写 `hostPath` 就能把 `/` 挂到 `/mnt` 再 `chroot`，不必 `--privileged`；那边先验 `CapEff`。
 
 [[安全|返回安全]]

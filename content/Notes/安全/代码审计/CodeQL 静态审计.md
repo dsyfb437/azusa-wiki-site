@@ -60,6 +60,13 @@ CSV 一行一条告警，给的是规则名、severity、message、文件与起�
 
 静态扫描误报率高，结果只能当线索。教材的做法是把 CodeQL 调出的可疑点交给 [[IAST 与 DevSecOps]] 的 Agent 在同项目上逐个触发验证，确认打得通再跟调用链、写报告；从可疑点走到证书的链路就是这么来的。只数条数、不验误报，等于没做审计。
 
-来源：第 129 天讲义；第 130 天视频笔记。相关：[[SCA 组件依赖分析]]、[[IAST 与 DevSecOps]]、[[Java 持久层注入]]
+来源：第 129 天讲义；第 130 天视频笔记。
+
+## 关联
+
+- **对比** [[SCA 组件依赖分析]]：SCA 只解析 `pom.xml` 与 `WEB-INF/lib` 里的组件坐标，从不进函数体；CodeQL 在源码上从 `getParameter` 追到 `execute` 走污点数据流，两份报告不能互替。
+- **后续** [[IAST 与 DevSecOps]]：CodeQL 报出的反序列化、路径穿越只是可疑点，要交给洞态 Agent 在项目跑起来时逐个触发，请求真流到 sink、污点落进调用链，才算确认成漏洞。
+- **特例** [[Java 持久层注入]]：CodeQLpy 重写官方 Java 规则后翻出 MyBatis 注入：新规则把 mapper XML 里的 `${}` 当 sink、`getParameter` 当 source，沿数据流判拼接是否可控。
+- **对比** [[1day 漏洞挖掘与关键搜索]]：1day 挖掘靠搜 `$_FILES`、`unlink` 这类危险函数名定位入口，函数被封装就漏搜；CodeQL 沿 source 到 sink 的数据流找路径，绕开函数名这一层。
 
 [[安全|返回安全]]

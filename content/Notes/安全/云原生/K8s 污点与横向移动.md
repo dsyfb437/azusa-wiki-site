@@ -31,7 +31,7 @@ Pod 想落到有污点的节点，必须在 `spec.tolerations` 里显式声明�
 
 ## 第一跳：未授权建 Pod 与 hostPath 挂载拿到节点
 
-靶场里逃逸的四条常规路（挂载目录、特权模式、Docker 自身漏洞、内核漏洞）常常一条都不满足，此时先做信息收集而不是硬打。CDK 一类的工具会依次输出 SUID、节点数据、提权方式、端口、K8s 账号、内核漏洞线索、API 端口与地址，最有价值的发现是 **API Server 允许匿名请求（anonymous request）**；同时探到的地址是集群虚拟 IP，形如 `https://<API Server 内部地址>:443`，落在装集群时分配的 Service 网段里，不是节点平时用的内网网段。
+靶场里逃逸的四条常规路（挂载目录、特权模式、Docker 自身漏洞、内核漏洞）常常一条都不满足，此时先做信息收集而不是硬打。[[容器逃逸内核漏洞与 CDK|CDK]] 一类的工具会依次输出 SUID、节点数据、提权方式、端口、K8s 账号、内核漏洞线索、API 端口与地址，最有价值的发现是 **API Server 允许匿名请求（anonymous request）**；同时探到的地址是集群虚拟 IP，形如 `https://<API Server 内部地址>:443`，落在装集群时分配的 Service 网段里，不是节点平时用的内网网段。
 
 有匿名请求基本等于有创建权限：向 `/api/v1/namespaces/<命名空间>/pods` 发 POST，请求体是一个挂载了宿主机根目录的 Pod——`volumes[].hostPath.path` 写 `/`，`volumeMounts[].mountPath` 写 `/host`——`metadata.name` 换成没被占用的唯一值。这里最容易翻车的不是思路而是标点：教材演示中两次失败都只是引号或符号写错，命令里多一个引号就「毫无回显」，改成单引号或换回原样的命令才成功。验证不能看面板，要 `get pods` 后过滤自己起的名字。
 
@@ -73,6 +73,13 @@ kubectl -s https://<API Server 内部地址>:443/ --kubeconfig=config \
 
 防守侧要收的口子正好对应上面每一跳：关闭 API Server 匿名认证，并在 RBAC 里去掉 `system:anonymous` 的默认绑定；用准入控制限制 `hostPath` 挂载与 `privileged`、`hostPID`、`hostNetwork`；master 的 `NoSchedule` 之外再加节点隔离，避免任何带容忍的 Pod 都能落到控制面；收紧节点上 `kubeconfig`、`admin.conf` 的权限并轮换证书。检测上，突然出现的 `ubuntu:18.04` 加长 `sleep` 的常驻 Pod、挂载 `/` 的 Pod、以及 Pod 网段对 API Server 的匿名 POST，都是高价值告警点。
 
-来源：第 99 天讲义；第 104 天视频笔记。相关：[[Kubelet 与 API Server 未授权]]、[[etcd 与 K8s 配置泄露]]、[[容器逃逸内核漏洞与 CDK]]、[[Docker 逃逸]]
+来源：第 99 天讲义；第 104 天视频笔记。
+
+## 关联
+
+- **前置** [[Kubelet 与 API Server 未授权]]：第一跳就是照该篇在 6443 发匿名 POST，请求体是带 `hostPath` 根挂载的 Pod；它按 8080、6443、10250 各端口返回码判断哪个口未授权，POST 路径末尾斜杠写错会返回 405。
+- **前置** [[容器逃逸内核漏洞与 CDK]]：先在容器里跑 `cdk ev` 收集 K8s 账号、API 地址与端口，本条正是靠它发现 API Server 允许匿名建 Pod；该篇的 `cdk auto-escape` 负责从容器落到节点。
+- **对比** [[etcd 与 K8s 配置泄露]]：本条捡宿主机上的 `kubeconfig` 直连集群，不依赖未授权；该篇要靠 2379 端口通且 `client-cert-auth` 关闭，再用 `etcdctl --prefix` 捞 token，条件更苛刻但拿到的是同类凭证。
+- **上位** [[Docker 逃逸]]：该篇按启动方式把逃逸分成特权模式、危险挂载、组件与内核漏洞三条，止步于容器到宿主；本条从落到 node 起接着走，用 `describe node` 读 `Taints`、补 `tolerations` 调度到 master。
 
 [[安全|返回安全]]

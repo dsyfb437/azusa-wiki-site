@@ -14,7 +14,7 @@ HIDS（Host-based Intrusion Detection System）是在每台主机上装采集代
 
 Wazuh 与 Elkeid 的搭建都是两步：服务端部署、客户端加入。拆开是四层：采集代理、接入与规则分析、存储检索、展示运营。
 
-- **Wazuh**：`wazuh-agent` 采集上报，`wazuh-manager` 负责解码、规则匹配、基线扫描与告警；4.x 起用 `wazuh-indexer`（OpenSearch 分支）存数据、`wazuh-dashboard` 查询展示，更早的 3.x 是 agent + manager + ELK 的组合，所以教材的验收项里直接写了「ELK 分析」。
+- **Wazuh**：`wazuh-agent` 采集上报，`wazuh-manager` 负责解码、规则匹配、基线扫描与告警；4.x 起用 `wazuh-indexer`（OpenSearch 分支）存数据、`wazuh-dashboard` 查询展示，更早的 3.x 是 agent + manager + [[日志采集与 ELK 分析#ELK：把多机日志收成可检索的索引|ELK]] 的组合，所以教材的验收项里直接写了「ELK 分析」。
 - **Elkeid**：`Elkeid Agent` 按插件拆分采集能力（collector 进程与网络、baseline 基线、scanner 扫描、journal_watcher 日志），`Elkeid Driver` 以内核模块或 eBPF 抓系统调用，`Elkeid HUB` 做规则编排与告警外发，`Elkeid Server` 与 `Elkeid Manager` 管接入和展示，用 `ElkeidUP` 一键部署，对机器规格与 Kafka、MongoDB、Redis、Elasticsearch 等依赖有要求。
 
 采集面决定检测面：进程创建与命令行、文件落地与改动、网络连接、登录与提权、内核模块加载、容器内行为。Linux 侧靠 `/proc`、`auditd`、eBPF 或内核模块，Windows 侧靠 ETW、Sysmon 与安全日志。
@@ -23,7 +23,7 @@ Wazuh 与 Elkeid 的搭建都是两步：服务端部署、客户端加入。拆
 
 Wazuh 的检测链是「decoder 把原始日志切成字段，rule 匹配字段并给出 level，manager 汇总告警」。自定义规则放在 `/var/ossec/etc/rules`，解码器放在 `/var/ossec/etc/decoders`，自带规则集在 `/var/ossec/ruleset/rules`。配置文件是 `ossec.conf`：`<localfile>` 指定日志来源，`<syscheck>` 下的 `<directories>` 配文件完整性监控目录，`report_changes` 记录内容变化、`whodata` 追到改动进程与用户，`<rootcheck>` 做 rootkit 与策略检查。
 
-基线检测由 SCA 承担，策略写成 YAML，`checks` 里逐项给出 `condition`（all 或 any）与 `rules`，结果按 CIS Benchmark 的通过率打分。讲义把「基线检测、ATT&CK 攻击、日志分析、漏洞自查」列为它的四项主功能，验收则按 ELK 分析、基线检查、病毒扫描、入侵检测四项走。
+基线检测由 SCA 承担，策略写成 YAML，`checks` 里逐项给出 `condition`（all 或 any）与 `rules`，结果按 CIS Benchmark 的通过率打分。讲义把「基线检测、ATT&CK 攻击、日志分析、漏洞自查」列为它的四项主功能，验收则按 ELK 分析、[[Windows 与 Linux 基线检查#先分清基线检查与应急排查|基线检查]]、病毒扫描、入侵检测四项走。
 
 ## Elkeid：全量行为采集与插件化验收
 
@@ -43,7 +43,7 @@ HIDS 告警天然是点，ATT&CK 提供的是线。Wazuh 规则里用 `<mitre><i
 
 - **代理掉线最常见**：先看最后在线时间与心跳，再怀疑规则。
 - **采集面开太满拖垮业务机**：全目录文件监控、全量网络连接要收敛到关键目录与端口。
-- **时间不同步**：告警时间线与日志对不上，先统一 NTP。
+- **时间不同步**：告警[[应急响应报告与值守文档#时间线是报告的骨架|时间线]]与日志对不上，先统一 NTP。
 - **默认规则级别低**：不少规则默认 level 不高、不进告警队列，需要按场景提级。
 - **容器双采**：宿主代理与容器内代理并存会重复告警，选一条采集路径。
 - **留存规划**：行为数据量远大于流量告警，索引与保留周期要提前定，见 [[日志采集与 ELK 分析]]。

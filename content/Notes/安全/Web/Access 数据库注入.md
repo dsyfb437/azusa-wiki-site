@@ -52,6 +52,13 @@ Access 没有 `limit`，取第 N 行用 `top` 加排除：`select top 1` 拿第�
 
 跑通与否取决于字典而非注入点：跑出表却猜不到字段，或一个表名都没中，先换字典、用 `--dbms=Microsoft Access` 指认库类型，别急着判「无注入」。每条候选都是一次请求，慢是常态。
 
-来源：第 41 天讲义；第 41 天视频笔记。相关：[[数据库文件泄漏下载]]、[[IIS 中间件漏洞]]、[[MySQL 跨库查询注入]]、[[SQLMAP 与 Tamper 开发]]
+来源：第 41 天讲义；第 41 天视频笔记。
+
+## 关联
+
+- **对比** [[数据库文件泄漏下载]]：本篇卡在 `exists(select * from admin)` 猜表名这一步，字典里没有就断；库文件泄漏按默认目录请求 `database/%23d.mdb` 把整库拖下来，打开就能读 `admin` 表，同样的数据少一道猜解。
+- **对比** [[MySQL 跨库查询注入]]：Access 没有库的概念，所有表同在一个 `.mdb`，`union` 换表只改表名；MySQL 跨库先用 `user()` 判是不是 root，取数据写成 `from <目标库>.<表名>`，缺库名前缀就报「表不存在」。
+- **后续** [[IIS 中间件漏洞]]：dump 到 32 位 MD5 只是前半程，找后台靠 8.3 短名逐位确认 `DATABA~1` 这类目录名再拼 `.mdb` 文件名；上传后门的 `1.asp;.jpg` 双后缀能否被 ASP 解析，也决定这半程走不走得通。
+- **后续** [[SQLMAP 与 Tamper 开发]]：手工判到 `and 1=2` 页面为空、`exists(select * from admin)` 命中后，取数交给 `--tables` 与 `--columns -T admin --dump`；跑空多半是字典没收录表名，先补 `data/txt`，再用 `--dbms=Microsoft Access` 重跑。
 
 [[安全|返回安全]]

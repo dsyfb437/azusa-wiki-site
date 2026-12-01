@@ -46,6 +46,14 @@ Java 操作数据库的常规路径有三条：[JDBC](https://docs.oracle.com/ja
 
 `${}` 的问题在 SQL 文本这一侧：值被替换进语句，闭合引号或追加子句都能改变语义。XML 解析器打开外部实体是另一类问题，载荷落在 XML 报文的 DTD 里，归 [[XXE 外部实体注入]]。两者都可能出现在同一个 XML 目录或同一份 mapper 配置里，审计时要分开看：前者搜 `${}` 和语句拼接，后者看解析器有没有关掉外部实体引用。
 
-来源：第 66 天讲义；第 66 天视频笔记。相关：[[JDBC 拼接与 SQL 预编译]]、[[MyBatis 与 Hibernate 持久层注入]]、[[SQL 预编译与过滤器]]、[[XXE 外部实体注入]]
+来源：第 66 天讲义；第 66 天视频笔记。
+
+## 关联
+
+- **特例** [[JDBC 拼接与 SQL 预编译]]：JDBC 是三条路径里唯一要开发者自己挑 `createStatement` 还是 `prepareStatement` 的一条；该篇用 JFinal 后台排序的 `getOrderColumn()` 链子，说明语句先拼好时，API 是预编译的也白搭。
+- **后续** [[MyBatis 与 Hibernate 持久层注入]]：本文只交代 `#{}` 与 `${}` 的分工，Hibernate 那半边由该篇接着补：`createQuery` 把参数拼进 HQL、`createSQLQuery` 回落成原生 SQL、`JpaSort.unsafe()` 关掉属性名过滤，三种写法都要单独查。
+- **对比** [[原生开发 SQL 注入审计]]：PHP 原生没有 ORM 默认绑定，靠正则 `where.*=` 一次捞出上百处再人工筛过滤（`intval`、`addslashes`）；Java 这边换成搜 `%${` 与 `${` 再顺 mapper 追，两套定位手法正好对照。
+- **后续** [[SQL 盲注]]：判出注入点之后的下一步：结果没人输出就走布尔、延时、报错三条信道，`if(length(database())=6, sleep(5), 0)` 是延时判断的样子，`union select` 那套在这里没有落点。
+- **易混** [[XXE 外部实体注入]]：同一份 mapper XML 里两件事别混：`${}` 改的是 SQL 文本结构，XXE 的 `<!ENTITY 名 SYSTEM "file:///">` 落在 DTD 里由解析器展开；审计时一个搜 `${`、一个查解析器有没有关外部实体。
 
 [[安全|返回安全]]

@@ -56,6 +56,13 @@ Spring 里出现 `#{}` 不代表能注入，按上下文分开看：
 
 [[SSTI 模板注入]] 走模板引擎（Thymeleaf、Velocity、FreeMarker），表达式嵌在模板里由引擎渲染；SpEL 是 Spring 自带的求值器，可挂在模板上，也可只存在于普通 Java 调用中。共同判断依据是「输入是否进入求值器」，区别在求值器是谁：前者看渲染参数，SpEL 看 `parseExpression()` 的入参。SpEL 也因「把字符串当代码」常与 OGNL、JSP EL、MVEL 并列为表达式注入，后续 [[JNDI 注入]]、[[RCE 代码与命令执行]] 都建立在同一套求值能力上。
 
-来源：第 66 天讲义；第 66 天视频笔记。相关：[[SSTI 模板注入]]、[[Java 反射机制]]、[[JNDI 注入]]、[[RCE 代码与命令执行]]
+来源：第 66 天讲义；第 66 天视频笔记。
+
+## 关联
+
+- **前置** [[Java 反射机制]]：黑名单绕过用的 `Class.forName` 取类、`getMethod` 取方法、`invoke` 带参调用，就是该篇讲的三件套；`T()` 与拆分链都落在这些成员 API 上，没吃透就拼不出表达式。
+- **对比** [[SSTI 模板注入]]：两者都看「输入是否进了求值器」，但入口不同：SSTI 落在 `render_template_string` 这类渲染函数，本篇落在 `parseExpression()` 的入参，求值器一个是模板引擎、一个是 Spring 自带。
+- **后续** [[JNDI 注入]]：命令执行被过滤时可改走 JNDI，表达式里 `new InitialContext().lookup('ldap://…')` 就把求值接到远程类装载；`SimpleEvaluationContext` 关了构造器，这条路只在标准上下文成立。
+- **上位** [[RCE 代码与命令执行]]：该篇把 Java 的落点归为「没有 eval，走反射与 OGNL、SpEL、MVEL 表达式引擎」，本篇就是其中一条路径的展开，攻击链最后同样收在 `Runtime.getRuntime().exec()`。
 
 [[安全|返回安全]]

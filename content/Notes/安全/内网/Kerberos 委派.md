@@ -34,7 +34,7 @@ tags: [安全, 内网, 待核对]
 
 配置选「仅信任此计算机来委派指定的服务」→ 添加域控计算机 → 服务选 CIFS，即 `\\` 访问共享的协议；机器账户与用户账户两边都要设。发现要换成 `msds-allowedtodelegateto=*` 查询，用查非约束那条命令只会剩 DC 自带项，这是最常见的误判。
 
-条件是拿到被配置委派账户的哈希或明文。链路：Kekeo `tgt::ask` 换 TGT → `tgs::s4u` 带 `/user:<域管>` 与 `/service:cifs/<靶机>`，S4U2Self 拿到域管访问本服务的 ST1，S4U2Proxy 换成 cifs/<靶机> 的 ST → `kerberos::ptt` 导入 → `dir \\<靶机>\c$`。导入前后各连一次，拒绝访问变可读即生效。getST.py 与 Rubeus 等价：前者本地跑不愁免杀但要走代理，后者要上传、免代理但要过免杀。
+条件是拿到被配置委派账户的[[域内凭据获取|哈希或明文]]。链路：Kekeo `tgt::ask` 换 TGT → `tgs::s4u` 带 `/user:<域管>` 与 `/service:cifs/<靶机>`，S4U2Self 拿到域管访问本服务的 ST1，S4U2Proxy 换成 cifs/<靶机> 的 ST → `kerberos::ptt` 导入 → `dir \\<靶机>\c$`。导入前后各连一次，拒绝访问变可读即生效。getST.py 与 Rubeus 等价：前者本地跑不愁免杀但要走代理，后者要上传、免代理但要过免杀。
 
 ## RBCD：委派配置权下放到机器自身
 
@@ -42,7 +42,7 @@ tags: [安全, 内网, 待核对]
 
 - **一个域用户加入多台机器**：机器账户 SID 与加域用户同后缀，SID 相同即同一账号加入；用 AdFind 按 `mS-DS-CreatorSID` 与 `objectsid` 反查，确认凭据在手。收益是该用户加入过的每台机器，不是 DC。
 - **被控用户属于 Account Operators 组**：成员可改域内任意主机（DC 除外）这条属性，SID 不一致也能打。
-- **都不满足**：打印机强制认证把 DC 的认证引到攻击机，再用 CVE-2019-1040 绕 [NTLM](https://learn.microsoft.com/en-us/windows/win32/secauthn/microsoft-ntlm) MIC 校验做中继。
+- **都不满足**：打印机强制认证把 DC 的认证引到攻击机，再用 CVE-2019-1040 绕 [NTLM](https://learn.microsoft.com/en-us/windows/win32/secauthn/microsoft-ntlm) MIC 校验做[[NTLM 中继|中继]]。
 
 流程：新建机器账户（addcomputer.py、bloodyAD、Powermad 均可，优先不要明文的）→ 取 SID → 用 PowerView 的 RawSecurityDescriptor 把 SID 写进目标机属性 → getST.py 申请 `cifs/<靶机>` 并 `-impersonate <域管>` → `kerberos::ptc` 导入 → 连 C\$ 建服务上线。
 
@@ -52,6 +52,13 @@ tags: [安全, 内网, 待核对]
 
 先查 524288 位看非约束，再查 `msds-allowedtodelegateto` 看约束（两条语句不同），再看机器 SID 与 Account Operators 组判断 RBCD，都不满足才走中继。
 
-来源：第 182、183 天讲义；第 190、191 天视频笔记。相关：[[Kerberos 票据攻击]]、[[NTLM 中继]]、[[域内凭据获取]]、[[Impacket 套件]]
+来源：第 182、183 天讲义；第 190、191 天视频笔记。
+
+## 关联
+
+- **前置** [[域内凭据获取]]：约束委派卡在「手里得有被委派账户的哈希或明文」，RBCD 也要先拿下能写属性的那个账户，凭据在内存、浏览器、配置文件里怎么收、收完怎么标形态都在那篇。
+- **对比** [[Kerberos 票据攻击]]：那篇解决「票从哪来、怎么导进 lsass 用」，票是现成的或凭已有哈希换的；本篇是让 KDC 按 S4U 替指定用户现场签一张访问某服务的票，两条路最后都落在 `kerberos::ptt` 导入才生效。
+- **并用** [[NTLM 中继]]：RBCD 的「同后缀域用户加入多台机器」与「被控用户在 Account Operators 组」都不成立时，用中继篇的 printerbug 强制回连加 ntlmrelayx 把中继来的机器账户 SID 写进 `msDS-AllowedToActOnBehalfOfOtherIdentity`，再回本篇 getST 收尾。
+- **并用** [[Impacket 套件]]：本篇用到的 addcomputer.py 与 getST.py 都是这套脚本里的，`<域>/<用户>:<口令>@<靶机>` 的账号段、`-hashes` 写法与「脚本不上传、经 Socks 节点本地跑」的规矩照套件篇来。
 
 [[安全|返回安全]]

@@ -49,6 +49,14 @@ Java 的 [JSON](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Referenc
 
 Log4j 升到 2.17.0 以上；Fastjson 开 `safeMode` 或升到 1.2.83 以上；Jackson 关 default typing、上白名单；XStream 显式 `allowTypes`；Shiro 换随机密钥、升到 1.4.2 以上。JNDI 侧启动参数关远程 codebase：`com.sun.jndi.ldap.object.trustURLCodebase=false`、`com.sun.jndi.rmi.object.trustURLCodebase=false`。
 
-来源：第 67 天讲义；第 70 天视频笔记。相关：[[JNDI 注入]]、[[FastJson 反序列化与 JNDI 注入]]、[[Log4j2 日志注入]]、[[不回显带外通信]]
+来源：第 67 天讲义；第 70 天视频笔记。
+
+## 关联
+
+- **前置** [[JNDI 注入]]：组件链最后都落到 `lookup()`，先用该篇 8u113/8u191 的版本表，判断 `trustURLCodebase` 关掉后还能否远程拉类。
+- **前置** [[SCA 组件依赖分析]]：成立条件第一条靠它核：`mvn dependency:tree` 或 OpenSCA 查传递依赖里 fastjson、log4j-core 版本落在哪个区间。
+- **特例** [[FastJson 反序列化与 JNDI 注入]]：Fastjson 一行结论的展开：`@type` 落地全看 `autoType` 与黑名单版本，1.2.24 无校验、1.2.68 起 `safeMode`。
+- **特例** [[Log4j2 日志注入]]：Log4j 一行展开：`logger.error` 里的 `${jndi:ldap:…}` 由 Lookup 求值，2.15.0 修不全、2.17.1 才收口。
+- **后续** [[不回显带外通信]]：本篇不出网三条信道里的带外一条：组件链打通但不回显时，把命令输出编进 DNSLog 域名前缀，Windows 下反斜杠非法要先替换。
 
 [[安全|返回安全]]

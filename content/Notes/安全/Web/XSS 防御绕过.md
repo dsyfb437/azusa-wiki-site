@@ -66,6 +66,14 @@ HttpOnly 比 CSP 早，目标很窄：禁止 JavaScript 读到带该属性的 co
 
 XSStrike 一类工具只回答「这条 payload 有没有被过滤」，能否执行仍要回浏览器验证；跨站本就是等受害者触发的被动漏洞，扫出一堆点意义有限。真正该记住的是：执行不了先怀疑 CSP 和 HttpOnly 在拦，而不是继续换 payload。
 
-来源：第 55 天讲义；第 55 天视频笔记。相关：[[XSS 跨站脚本]]、[[XSS 利用与钓鱼]]、[[Cookie、Session 与 Token 身份验证]]、[[Filter 过滤器与功能入口]]
+来源：第 55 天讲义；第 55 天视频笔记。
+
+## 关联
+
+- **前置** [[XSS 跨站脚本]]：先要按「可控输入原样进入输出」确认注入点成立、分清反射存储与 DOM 三型，才谈得上被判为哪类防护拦住。
+- **前置** [[Cookie、Session 与 Token 身份验证]]：HttpOnly 只封 document.cookie 这一个点，须先懂 setcookie() 参数与三套凭据分工，才判断该换读法还是换目标。
+- **易混** [[Filter 过滤器与功能入口]]：两者中文都译作过滤器却是两回事：那边是 JavaEE 的 doFilter 与 filter-mapping 管请求分发，这边是 htmlspecialchars() 一类的输出实体化，判断对象不同。
+- **特例** [[XSS 文件载体、MXSS 与 UXSS]]：实体化一般绕不过，MXSS 是例外：payload 被转义存下后，另一处富文本渲染二次解析、浏览器补齐残缺标签，脚本重新成立。
+- **对比** [[CSRF 请求伪造]]：HttpOnly 只锁 cookie 这一个点，CSRF 则压根不读 cookie，只借浏览器自动携带的登录态代发请求，所以偷不到时改走它更实际。
 
 [[安全|返回安全]]

@@ -78,6 +78,13 @@ Java 项目的顺序是三件事：确认模板引擎（依赖、配置、页面
 3. 后台模板编辑、在线拉取主题等能力收敛权限并留审计，模板目录不允许应用外写入。
 4. 服务以最小权限运行，模板渲染进程不挂载敏感目录。
 
-来源：第 70、121 天讲义；第 70、121 天视频笔记。相关：[[SPEL 表达式注入]]、[[模板注入与 RCE]]、[[Smarty 模板引用与 MVC]]、[[SpringBoot、MyBatis 与 Thymeleaf 注入]]
+来源：第 70、121 天讲义；第 70、121 天视频笔记。
+
+## 关联
+
+- **易混** [[SPEL 表达式注入]]：同是把字符串送进求值器，判据却不同：SpEL 看 `parseExpression()` 的入参，SSTI 看渲染参数是否被 `render_template_string` 或模板引擎编译；且 SpEL 换上 `SimpleEvaluationContext` 就把 `T()` 禁掉，两者不能互相套用。
+- **对比** [[模板注入与 RCE]]：那条只覆盖 PHP 侧，危险点是 `file_get_contents`+`str_replace`+`eval` 三步，以及 Smarty 3.x 用注释闭合符包住 `phpinfo()` 的传参；本条走 Jinja2 的 `__subclasses__()` 和 FreeMarker 的 `Execute`。
+- **前置** [[Smarty 模板引用与 MVC]]：先弄清模板属 MVC 的 View 层、`assign()` 与 `display()` 的调用顺序、`template_dir` 与 `compile_dir` 四个目录各自放什么，才知道变量从哪条缝进模板、编译缓存落在哪，注入面正在这条链上。
+- **特例** [[SpringBoot、MyBatis 与 Thymeleaf 注入]]：落地案例是 `return "index" + lang` 把请求参数拼成视图名；同一入口在 Spring Boot 2.6.13 打不动，换到 2.2.0 才弹出计算器，说明危害受 Thymeleaf 引擎版本区间约束。
 
 [[安全|返回安全]]

@@ -27,7 +27,7 @@ Swagger 用于生成、描述和调用 RESTful 接口，作用是把项目中所
 
 识别有两个方向：
 
-- 黑盒访问 `swagger-ui.html` 一类固定地址，`/v2/api-docs` 常直接返回整份 JSON 接口清单；目录扫描字典里一般已内置 swagger 路径，扫到再打开调试页。
+- 黑盒访问 `swagger-ui.html` 一类固定地址，`/v2/api-docs` 常直接返回整份 JSON 接口清单；springdoc 与 Knife4j 的入口路径不同，对照见 [[Swagger 接口文档泄露]]，目录扫描字典里一般已内置这几条路径，扫到再打开调试页。
 - 白盒搜 Swagger 的配置类与依赖声明，看它是否只在开发环境启用。
 
 接口枚举的另一条来源是前端 JS，见 [[JS前端架构与接口枚举]]，两处清单可以互相补全。
@@ -59,6 +59,13 @@ Swagger 与 Druid 的共同点是接口与监控面没做鉴权。Druid 的收�
 
 处置也直接：生产环境关掉 swagger-ui 与 api-docs，或至少限制访问来源；Druid 面板配 `loginUsername`、`loginPassword`，再用 `allow`、`deny` 收窄来源；接口鉴权落在服务端每个接口上，别指望前端隐藏菜单。同类接口面暴露的对照见 [[Actuator 与 Swagger 泄漏]]，接口分类与特征见 [[API 接口安全与分类特征]]。
 
-来源：第 69 天讲义；第 72 天视频笔记。相关：[[Swagger 接口文档泄露]]、[[Actuator 与 Swagger 泄漏]]、[[未授权访问]]、[[API 接口安全与分类特征]]
+来源：第 69 天讲义；第 72 天视频笔记。
+
+## 关联
+
+- **特例** [[Swagger 接口文档泄露]]：那篇专讲 Swagger，按 Springfox、springdoc、Knife4j 分列 `/v2/api-docs`、`/v3/api-docs`、`/doc.html` 三套入口，判定泄漏看响应体 `paths` 不看状态码。
+- **对比** [[Actuator 与 Swagger 泄漏]]：同属配置不当：Actuator 用 `heapdump`、`env` 交出配置与明文凭据，Swagger 只交接口清单；那篇还写了 `include=*` 放开与端点关闭的配置。
+- **上位** [[未授权访问]]：面板能打开只是暴露面，定洞按那篇的口径：低权或无身份能打开后台页面、调通功能接口才算；本文的 Session 复用与 URI 直访只是取证动作。
+- **上位** [[API 接口安全与分类特征]]：本文只负责找到清单，接口本身按 SOAP、OpenAPI、RESTful 怎么分类、Method 与 Authorization 六层怎么改包，都在那篇的总表里。
 
 [[安全|返回安全]]
