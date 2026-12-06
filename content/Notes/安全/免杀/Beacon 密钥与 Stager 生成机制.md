@@ -50,3 +50,5 @@ Stager 的字节来自 `beacon` 目录下的 beacon DLL（`beacon.x64.dll` 等�
 来源：第 164 天讲义；第 171 天视频笔记。相关：[[CS 二开与流量特征消除]]、[[PowerShell 无文件落地与 C Sharp 参数调用]]、[[ShellCode 生成提取与 Loader 开发]]、[[C2 工具流量与 JA3 指纹]]
 
 [[安全|返回安全]]
+
+![[安全概念索引#密钥与传输保护|专题导航]]

@@ -45,3 +45,5 @@ TP5 把原生的取参函数收进 `Request` 对象：`Request::instance()->para
 来源：第 27 天讲义；第 27 天视频笔记。相关：[[ThinkPHP 路由与 MVC 开发]]、[[ThinkPHP 框架审计]]、[[ThinkPHP 与 Laravel 框架漏洞]]、[[PHP 文件上传与类型过滤]]
 
 [[安全|返回安全]]
+
+![[安全概念索引#组件与版本管理|专题导航]]

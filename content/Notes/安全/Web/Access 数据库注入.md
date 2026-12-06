@@ -62,3 +62,5 @@ Access 没有 `limit`，取第 N 行用 `top` 加排除：`select top 1` 拿第�
 - **后续** [[SQLMAP 与 Tamper 开发]]：手工判到 `and 1=2` 页面为空、`exists(select * from admin)` 命中后，取数交给 `--tables` 与 `--columns -T admin --dump`；跑空多半是字典没收录表名，先补 `data/txt`，再用 `--dbms=Microsoft Access` 重跑。
 
 [[安全|返回安全]]
+
+![[安全概念索引#数据库与查询|专题导航]]

@@ -100,3 +100,5 @@ reg add "HKCU\Environment" /v UserInitMprLogonScript /t REG_SZ /d "<脚本路径
 来源：第 192 天讲义。相关：[[映像劫持]]、[[组策略 GPO]]、[[计划任务与 WMI 横向]]、[[权限维持排查与清理]]
 
 [[安全|返回安全]]
+
+![[安全概念索引#终端行为与证据|专题导航]]

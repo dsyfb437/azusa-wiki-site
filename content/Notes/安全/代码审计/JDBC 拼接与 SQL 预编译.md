@@ -57,3 +57,5 @@ JDBC 拿 Statement 只有两种写法。`createStatement()` 返回 `Statement`�
 来源：第 117 天讲义；本日无视频笔记。相关：[[MyBatis 与 Hibernate 持久层注入]]、[[SQL 预编译与过滤器]]、[[Servlet、JDBC 与 MyBatis]]、[[原生开发 SQL 注入审计]]
 
 [[安全|返回安全]]
+
+![[安全概念索引#数据库与查询|专题导航]]

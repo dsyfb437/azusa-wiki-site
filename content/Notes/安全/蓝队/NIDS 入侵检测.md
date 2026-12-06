@@ -21,7 +21,7 @@ Snort 的 `-A fast` 只写一行摘要，`-l` 指定日志目录；Suricata 的 
 
 ## Snort 规则 = 规则头框流量 + 选项定特征
 
-规则头写作 `<action> <protocol> <src_ip> <src_port> -> <dst_ip> <dst_port>`，动作取 `alert`（告警）、`log`（只记录）、`pass`（白名单放行）；地址支持 `any`、CIDR 与 `$HOME_NET` 变量。端口写对是降低误报的第一步，HTTP 就限定 `tcp` 与 80/443，不要图省事留 `any`。
+规则头写作 `<action> <protocol> <src_ip> <src_port> -> <dst_ip> <dst_port>`，动作取 `alert`（告警）、`log`（只记录）、`pass`（白名单放行）；地址支持 `any`、CIDR 与 `$HOME_NET` 变量。端口写对是降低[[安全检测的误报与漏报|误报]]的第一步，HTTP 就限定 `tcp` 与 80/443，不要图省事留 `any`。
 
 ```
 alert tcp any any -> any <端口> (msg:"reverse tcp port hit"; sid:1000001; rev:1;)
@@ -86,3 +86,5 @@ NIDS 的盲区写在三处：全站 HTTPS 后只剩握手与元数据；分片�
 来源：第 225 天讲义；本日无视频笔记。相关：[[Suricata 规则开发]]、[[HIDS 主机入侵检测]]、[[C2 工具流量与 JA3 指纹]]、[[内网隧道流量特征]]
 
 [[安全|返回安全]]
+
+![[安全#安全监测与事件记录|专题导航]]

@@ -63,3 +63,5 @@ Spring Boot 高版本还要配 `spring.mvc.pathmatch.matching-strategy=ant_path_
 来源：第 39 天讲义；第 39 天视频笔记。相关：[[Swagger 与 Druid 泄漏]]、[[SpringBoot、MyBatis 与 Thymeleaf 注入]]、[[开发框架与组件指纹]]、[[未授权访问]]
 
 [[安全|返回安全]]
+
+![[安全概念索引#服务资产与责任归属|专题导航]]

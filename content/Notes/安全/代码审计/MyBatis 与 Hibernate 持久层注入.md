@@ -58,3 +58,5 @@ tags: [安全, 代码审计, 待核对]
 来源：第 117 天讲义；本日无视频笔记。相关：[[JDBC 拼接与 SQL 预编译]]、[[SQL 预编译与过滤器]]、[[Servlet、JDBC 与 MyBatis]]、[[SpringBoot、MyBatis 与 Thymeleaf 注入]]
 
 [[安全|返回安全]]
+
+![[安全概念索引#数据库与查询|专题导航]]

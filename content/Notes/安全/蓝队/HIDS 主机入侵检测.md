@@ -21,7 +21,7 @@ Wazuh 与 Elkeid 的搭建都是两步：服务端部署、客户端加入。拆
 
 ## Wazuh：解码器与规则，加 SCA 基线
 
-Wazuh 的检测链是「decoder 把原始日志切成字段，rule 匹配字段并给出 level，manager 汇总告警」。自定义规则放在 `/var/ossec/etc/rules`，解码器放在 `/var/ossec/etc/decoders`，自带规则集在 `/var/ossec/ruleset/rules`。配置文件是 `ossec.conf`：`<localfile>` 指定日志来源，`<syscheck>` 下的 `<directories>` 配文件完整性监控目录，`report_changes` 记录内容变化、`whodata` 追到改动进程与用户，`<rootcheck>` 做 rootkit 与策略检查。
+Wazuh 的检测链是「decoder 把[[安全事件的证据|原始日志]]切成字段，rule 匹配字段并给出 level，manager 汇总告警」。自定义规则放在 `/var/ossec/etc/rules`，解码器放在 `/var/ossec/etc/decoders`，自带规则集在 `/var/ossec/ruleset/rules`。配置文件是 `ossec.conf`：`<localfile>` 指定日志来源，`<syscheck>` 下的 `<directories>` 配文件完整性监控目录，`report_changes` 记录内容变化、`whodata` 追到改动进程与用户，`<rootcheck>` 做 rootkit 与策略检查。
 
 基线检测由 SCA 承担，策略写成 YAML，`checks` 里逐项给出 `condition`（all 或 any）与 `rules`，结果按 CIS Benchmark 的通过率打分。讲义把「基线检测、ATT&CK 攻击、日志分析、漏洞自查」列为它的四项主功能，验收则按 ELK 分析、[[Windows 与 Linux 基线检查#先分清基线检查与应急排查|基线检查]]、病毒扫描、入侵检测四项走。
 
@@ -53,3 +53,5 @@ HIDS 告警天然是点，ATT&CK 提供的是线。Wazuh 规则里用 `<mitre><i
 来源：第 226 天讲义；本日无视频笔记。相关：[[NIDS 入侵检测]]、[[Windows 与 Linux 基线检查]]、[[日志采集与 ELK 分析]]、[[Sigma 规则与 SIEM 联动]]
 
 [[安全|返回安全]]
+
+![[安全#安全监测与事件记录|专题导航]]

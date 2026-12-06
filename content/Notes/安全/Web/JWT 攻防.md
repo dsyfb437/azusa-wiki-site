@@ -59,3 +59,5 @@ token 形如 `header.payload.signature`，前两段是 base64url 编码的 JSON�
 - **后续** [[越权与未授权访问]]：签名关一过就接越权验证：把 payload 里 `sub`、`username`、`role` 换成目标对象，按水平、垂直越权判据确认服务端数据真的变了。
 
 [[安全|返回安全]]
+
+![[安全概念索引#认证与会话|专题导航]]

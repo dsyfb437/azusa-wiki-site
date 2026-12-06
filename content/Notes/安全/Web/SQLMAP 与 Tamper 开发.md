@@ -89,3 +89,5 @@ def tamper(payload, **kwargs):
 - **对比** [[WAF防护]]：tamper 只改编码层与 select、and 关键字拼写，WAF 还按状态码与 UA 版本号拦，须换 --random-agent 并加 --delay。
 
 [[安全|返回安全]]
+
+![[安全概念索引#数据库与查询|专题导航]]

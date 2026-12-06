@@ -35,7 +35,13 @@ Windows 中可以通过下面的地址访问某个发行版：
 
 如果同一项目同时出现在 Windows 目录和发行版的主目录里，要先判断是同一份文件的两种访问路径，还是两个独立副本。[[项目恢复验证]]里的样例构建可以用来核实究竟恢复了哪一份。
 
+## 参见
+
+- [[Git 暂存区]]解释文件已经落到磁盘以后，哪些改动会被写进下一次提交。
+
 ## 来源
 
 - Microsoft Learn 的 *Working across Windows and Linux file systems* 说明了项目的存放位置、从 Linux 打开资源管理器以及系统间的命令互操作。[Microsoft 原文](https://learn.microsoft.com/en-us/windows/wsl/filesystems)
 - [计算机与工程目录](计算机与工程.md)
+
+![[计算机与工程#开发环境与项目维护|专题导航]]

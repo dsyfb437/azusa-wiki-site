@@ -20,7 +20,7 @@ Sigma 是用 YAML 描述日志检测逻辑的通用开放签名格式：规则�
 - **`detection`**：匹配块 + 可选过滤块 + `condition`。最简形态是 `keywords` 直接列字符串、`filter` 排除噪声，写成 `condition: keywords and not filter`；规范写法把块命名成 `selection`、`filter_1`，条件写 `selection and not filter_1`。
 - **`tags` 与 `level`**：`tags` 填 ATT&CK 编号（如 `attack.initial_access`），随告警带出统计覆盖度；`level` 取 informational 至 critical，用于分级。
 
-`falsepositives` 写已知误报形态（漏洞扫描、运维批量操作），比堆过滤可控。
+`falsepositives` 写已知[[安全检测的误报与漏报|误报]]形态（漏洞扫描、运维批量操作），比堆过滤可控。
 
 ## sigma plugin 装后端，sigma convert 出查询
 
@@ -70,3 +70,5 @@ Web 攻击同理，命中后按 URI、状态码聚合，否则扫描器噪声会
 来源：第 234 天讲义；本日无视频笔记。相关：[[Suricata 规则开发]]、[[Yara 规则与样本识别]]、[[日志采集与 ELK 分析]]、[[爆破事件定性排查]]
 
 [[安全|返回安全]]
+
+![[安全#安全监测与事件记录|专题导航]]

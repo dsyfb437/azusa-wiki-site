@@ -68,3 +68,5 @@ www-data 下 `sudo -l` 报错、`cat /etc/sudoers` 被拒是常态：该账户�
 来源：第 139 天讲义；第 146 天视频笔记。相关：[[Linux 内核溢出提权]]、[[PATH、NFS 与 Cron 提权]]、[[Linux Capabilities 与 LD_Preload]]、[[权限提升与权限转移]]
 
 [[安全|返回安全]]
+
+![[安全概念索引#运行身份与最小权限|专题导航]]

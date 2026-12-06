@@ -83,3 +83,5 @@ kubectl -s https://<API Server 内部地址>:443/ --kubeconfig=config \
 - **上位** [[Docker 逃逸]]：该篇按启动方式把逃逸分成特权模式、危险挂载、组件与内核漏洞三条，止步于容器到宿主；本条从落到 node 起接着走，用 `describe node` 读 `Taints`、补 `tolerations` 调度到 master。
 
 [[安全|返回安全]]
+
+![[安全概念索引#容器与云资源|专题导航]]

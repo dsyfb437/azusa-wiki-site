@@ -76,3 +76,5 @@ select * from admin where id like '%${id}%'
 来源：第 38 天讲义；第 38 天视频笔记。相关：[[MyBatis 与 Hibernate 持久层注入]]、[[SSTI 模板注入]]、[[Servlet、JDBC 与 MyBatis]]、[[SpringBoot 与 Struts2 框架漏洞]]
 
 [[安全|返回安全]]
+
+![[安全概念索引#数据库与查询|专题导航]]

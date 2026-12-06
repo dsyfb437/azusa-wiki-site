@@ -76,3 +76,5 @@ kubectl 按固定顺序找配置：`--kubeconfig` 参数优先，其次是环境
 - **易混** [[Docker 特权模式逃逸]]：建 Pod 写 `hostPath` 就能把 `/` 挂到 `/mnt` 再 `chroot`，不必 `--privileged`；那边先验 `CapEff`。
 
 [[安全|返回安全]]
+
+![[安全概念索引#容器与云资源|专题导航]]

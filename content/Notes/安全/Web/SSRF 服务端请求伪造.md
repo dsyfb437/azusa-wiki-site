@@ -68,3 +68,5 @@ CSRF 与 SSRF 只差一个字母，C 是 client、S 是 server：前者借受害
 - **后续** [[实例元数据 SSRF]]：拿到 SSRF 后专打云元数据地址，从 ram/security-credentials/ 取 AccessKeyId 与 SecurityToken。
 
 [[安全|返回安全]]
+
+![[安全概念索引#网络通信与分区|专题导航]]

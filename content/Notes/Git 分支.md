@@ -16,6 +16,12 @@ Git 的分支是一个指向提交的可移动引用。两个人可以从同一�
 
 GitHub 的 Pull Request 可以比较两条分支，供协作者评审改动。比较的是已经提交的版本。若刚改的标题没有出现，先回到[[Git 暂存区]]，看它还在工作区、已暂存，还是已经随提交进入该分支。
 
+## 参见
+
+- [[图论#同一张图上的三个问题|图上的可达性与先后]]给出阅读提交图的两个角度。同一份拓扑次序可能对应多条历史路径。
+
 ## 出处
 
 Scott Chacon 与 Ben Straub 在 *Pro Git* 第 3.1 节用提交图解释分支与 `HEAD` 的移动。[Branches in a Nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
+
+![[计算机与工程#开发环境与项目维护|专题导航]]

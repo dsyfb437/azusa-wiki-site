@@ -62,6 +62,12 @@ def find_all(text, pattern):
 
 [古老铭文](https://cdoj.site/d/training_2026/p/S01)要求找出既是前缀又是后缀的子串，并统计它们各自在原串中出现的次数。
 
+## 参见
+
+- [[词法分析]]也按顺序读取字符，但它要从当前位置辨认下一个记号，KMP 则寻找给定模式出现的位置。
+
 ## 出处
 
 《字符串入门》PDF 第 45–52 页讲 KMP 的失配回退，并在第 52 页给出总时间复杂度。文中的 `aba` 是另拟的重叠例。线性时间算法见 D. E. Knuth、J. H. Morris Jr. 与 V. R. Pratt 的论文。[Fast Pattern Matching in Strings](https://doi.org/10.1137/0206024)
+
+![[数学与算法#贪心与字符串|专题导航]]

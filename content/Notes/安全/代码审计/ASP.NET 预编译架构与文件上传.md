@@ -69,3 +69,5 @@ aspnet_compiler.exe -v \ -p <后门所在目录> -d <输出目录>
 - **并用** [[鉴权逻辑与脆弱验证]]：`Application_PreRequestHandlerExecute` 判到 `?preload=1` 就短路放行，配合 `images` 目录能写任意后缀，两条缺陷叠加才凑成后门植入链。
 
 [[安全|返回安全]]
+
+![[安全概念索引#文件与对象存储|专题导航]]

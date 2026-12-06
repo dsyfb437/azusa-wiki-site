@@ -53,3 +53,5 @@ wmic service get name,displayname,pathname,startmode | findstr /i "Auto" | finds
 来源：第 137 天讲义；第 144 天视频笔记。相关：[[Windows 服务启动与远程管理提权]]、[[UAC 绕过]]、[[系统漏扫与提权辅助]]、[[白加黑与签名程序劫持]]
 
 [[安全|返回安全]]
+
+![[安全概念索引#代码来源与执行控制|专题导航]]

@@ -67,3 +67,5 @@ PriorityQueue#readObject -> heapify -> siftDown -> siftDownUsingComparator
 来源：第 123 天讲义；第 124 天视频笔记。相关：[[Shiro 反序列化]]、[[原生反序列化与 CC 链]]、[[FastJson 反序列化]]、[[Java 原生反序列化]]
 
 [[安全|返回安全]]
+
+![[安全概念索引#解析器与对象构造|专题导航]]
