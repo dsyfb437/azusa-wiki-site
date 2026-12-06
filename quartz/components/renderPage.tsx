@@ -10,6 +10,7 @@ import {
 import { FullSlug, RelativeURL, joinSegments, normalizeHastElement } from "../util/path"
 import { clone } from "../util/clone"
 import { Root, Element, ElementContent } from "hast"
+import { visit } from "unist-util-visit"
 import { GlobalConfiguration, SidebarModes } from "../cfg"
 import { i18n } from "../i18n"
 import { styleText } from "util"
@@ -264,6 +265,7 @@ export function renderTranscludes(
           continue
         }
 
+        const topicNavigation = el.properties.dataEmbedAlias === "专题导航"
         el.children = [
           ...(page.htmlAst.children.slice(startIdx, endIdx) as ElementContent[]).map((c) =>
             normalizeHastElement(c as Element, slug, transcludeTarget),
@@ -276,10 +278,25 @@ export function renderTranscludes(
               class: ["internal", "internal-link", "transclude-src"],
             },
             children: [
-              { type: "text", value: i18n(cfg.locale).components.transcludes.linkToOriginal },
+              {
+                type: "text",
+                value: topicNavigation ? "查看专题" : i18n(cfg.locale).components.transcludes.linkToOriginal,
+              },
             ],
           },
         ]
+        if (topicNavigation) {
+          el.tagName = "nav"
+          let title = ""
+          visit(page.htmlAst.children[startIdx], "text", (node) => {
+            title += node.value
+          })
+          el.properties.ariaLabel = title.trim() || blockRef
+          visit(el, { type: "element", tagName: "a" }, (link) => {
+            if (link.properties["data-slug"] === slug || link.properties.dataSlug === slug)
+              link.properties.ariaCurrent = "page"
+          })
+        }
       } else if (page.htmlAst) {
         // page transclude
         el.children = [
@@ -315,8 +332,7 @@ export function renderTranscludes(
         ]
       }
 
-      // Recurse into the replaced children to resolve nested transclusions,
-      // then remove from visited so sibling embeds of the same target work.
+      // Resolve nested transclusions before releasing this target for sibling embeds.
       walk(el)
       visited.delete(transcludeTarget)
     }

@@ -48,6 +48,35 @@ function makeComponentData(
 }
 
 describe("renderTranscludes", () => {
+  test("a topic navigation embed marks the current article without changing ordinary embeds", () => {
+    const nav = makeTranscludeBlockquote("guide", "#group")
+    nav.properties.dataEmbedAlias = "专题导航"
+    const ordinary = makeTranscludeBlockquote("guide", "#group")
+    const root: Root = { type: "root", children: [nav, ordinary] }
+    const guide: Root = {
+      type: "root",
+      children: [
+        { type: "element", tagName: "h2", properties: { id: "group" }, children: [] },
+        ...["current", "other"].map((article): Element => ({
+          type: "element",
+          tagName: "a",
+          properties: { href: "./" + article, "data-slug": article },
+          children: [{ type: "text", value: article }],
+        })),
+      ],
+    }
+    renderTranscludes(
+      root, cfg, "current" as FullSlug,
+      makeComponentData([makePageData("guide", guide)]) as QuartzComponentProps, new Set(),
+    )
+    assert.equal(nav.tagName, "nav")
+    assert.equal(nav.properties.ariaLabel, "group")
+    assert.equal((nav.children[1] as Element).properties.ariaCurrent, "page")
+    assert.equal((nav.children[2] as Element).properties.ariaCurrent, undefined)
+    assert.equal(ordinary.tagName, "blockquote")
+    assert.equal((ordinary.children[1] as Element).properties.ariaCurrent, undefined)
+  })
+
   test("resolves a single page transclusion", () => {
     const root: Root = {
       type: "root",

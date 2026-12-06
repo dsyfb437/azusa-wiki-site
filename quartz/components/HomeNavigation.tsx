@@ -1,4 +1,5 @@
 import { visit } from "unist-util-visit"
+import { RepositoryLink } from "./RepositoryLink"
 import { resolveRelative, simplifySlug, type FullSlug, type SimpleSlug } from "../util/path"
 import type { QuartzComponent } from "./types"
 
@@ -52,11 +53,13 @@ export const HomeNavigation: QuartzComponent = ({ allFiles, fileData }) => {
       <div class="desktop-only">
         <h2>笔记导航</h2>
         {items}
+        <RepositoryLink />
       </div>
       <div class="mobile-only">
         <details>
           <summary>笔记导航</summary>
           {items}
+          <RepositoryLink />
         </details>
       </div>
     </nav>

@@ -1,5 +1,5 @@
 import type { Element, Root } from "hast"
-import { visit } from "unist-util-visit"
+import { SKIP, visit } from "unist-util-visit"
 import { resolveRelative, simplifySlug, type FullSlug, type SimpleSlug } from "../util/path"
 import type { QuartzComponent } from "./types"
 
@@ -28,6 +28,8 @@ function sourceMentions(tree: Root): Map<SimpleSlug, Mention> {
   let section: Section | undefined
   let order = 0
   visit(tree, "element", (node) => {
+    // A shared footer links to its owner for transclusion, not as a citation.
+    if (node.properties.dataEmbedAlias === "专题导航") return SKIP
     if (/^h[1-6]$/.test(node.tagName)) {
       const id = node.properties.id
       section =
@@ -61,7 +63,8 @@ export const NoteBacklinks: QuartzComponent = ({ fileData, allFiles }) => {
       !source.slug ||
       source.slug === slug ||
       source.unlisted ||
-      source.frontmatter?.publish !== true
+      !source.frontmatter ||
+      source.frontmatter.publish === false
     )
       continue
     if (!source.links?.some((link) => targets.has(link))) continue
@@ -70,10 +73,6 @@ export const NoteBacklinks: QuartzComponent = ({ fileData, allFiles }) => {
       source.frontmatter.type === "map" ||
       source.aliases?.some((alias) => alias.endsWith("/index"))
     const link: SourceLink = { slug: source.slug, title: source.frontmatter.title }
-    if (isGuide) {
-      guides.push(link)
-      continue
-    }
     let mention: Mention | undefined
     if (source.htmlAst) {
       const occurrences = sourceMentions(source.htmlAst)
@@ -87,6 +86,11 @@ export const NoteBacklinks: QuartzComponent = ({ fileData, allFiles }) => {
         )
           mention = next
       }
+      if (!mention) continue
+    }
+    if (isGuide) {
+      guides.push(link)
+      continue
     }
     if (mention?.navigation) {
       hasChapterNavigation = true

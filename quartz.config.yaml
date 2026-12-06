@@ -281,10 +281,13 @@ layout:
         beforeBody: []
         left: []
         right: []
-    content: {}
+    content:
+      exclude:
+        - backlinks
     folder:
       exclude:
         - reader-mode
+        - backlinks
       positions:
         right: []
     tag:

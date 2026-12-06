@@ -9,7 +9,6 @@ registerCondition("is-index", (props) => props.fileData.slug === "index")
 const config = await loadQuartzConfig()
 export default config
 const siteLayout = await loadQuartzLayout()
-const afterBody = siteLayout.byPageType.content?.afterBody ?? siteLayout.defaults.afterBody ?? []
 // Some page types have a separate left toolbar; preserve explicitly empty slots (e.g. 404).
 const sidebars = Object.fromEntries(
   Object.entries(siteLayout.byPageType)
@@ -17,9 +16,16 @@ const sidebars = Object.fromEntries(
     .map(([type, page]) => [type, { left: [...page!.left!, HomeNavigation] }]),
 )
 export const layout = await loadQuartzLayout({
-  defaults: { left: [...(siteLayout.defaults.left ?? []), HomeNavigation] },
+  defaults: {
+    left: [...(siteLayout.defaults.left ?? []), HomeNavigation],
+  },
   byPageType: {
     ...sidebars,
-    content: { ...sidebars.content, afterBody: [...afterBody, NoteBacklinks] },
+    ...Object.fromEntries(
+      (["content", "folder"] as const).map((type) => {
+        const afterBody = siteLayout.byPageType[type]?.afterBody ?? siteLayout.defaults.afterBody ?? []
+        return [type, { ...sidebars[type], afterBody: [...afterBody, NoteBacklinks] }]
+      }),
+    ),
   },
 })

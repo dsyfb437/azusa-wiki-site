@@ -40,6 +40,35 @@ body {
   border-bottom: var(--rule);
 }
 
+.home-navigation .repository-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+  padding-block: 0.75rem 0.3rem;
+  border-top: var(--rule);
+  color: var(--quiet-ink);
+  font-family: var(--bodyFont);
+  text-decoration: none;
+  .repository-mark { width: 1.15rem; height: 1.15rem; flex: none; }
+  .repository-details { display: grid; gap: 0.16rem; line-height: 1.2; }
+  .repository-name { font-size: 0.875rem; font-weight: 600; }
+  .repository-stats {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    font-size: 0.72rem;
+    font-weight: 450;
+    font-variant-numeric: tabular-nums;
+    span { display: inline-flex; align-items: center; gap: 0.24rem; }
+    svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+  }
+  &:hover, &:focus-visible {
+    color: var(--secondary);
+    .repository-name { text-decoration: underline; text-underline-offset: 0.2em; }
+  }
+}
+
 // Keep the original fragment target when the page header already supplies the title.
 .center:has(> .page-header .article-title) > article .markdown-preview-view > h1[data-repeats-title]:first-child {
   height: 0;
@@ -102,6 +131,25 @@ body {
 }
 
 .page .center > article + hr { margin-block: 1.8rem 0; }
+
+.page article nav.transclude[data-embed-alias="专题导航"] {
+  margin: 2rem 0 0;
+  padding: 0.9rem 1.1rem 0.7rem;
+  border: var(--rule);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  font-size: 0.92rem;
+  > :is(h2, h3) { margin: 0 0 0.45rem; font-size: 1.12rem; }
+  > ul { padding: 0; margin: 0; list-style: none; }
+  li { padding-block: 0.3rem; border-top: var(--rule); }
+  li strong { color: var(--quiet-ink); }
+  a[aria-current="page"] { color: var(--dark); font-weight: 700; text-decoration: none; }
+  .transclude-src { display: inline-block; margin-top: 0.35rem; font-size: 0.8rem; }
+  @media (max-width: 580px) {
+    li strong { display: block; }
+  }
+}
+
 .note-backlinks {
   margin-block: 0 2rem;
   h2 { margin: 0 0 0.45rem; font: 550 1.18rem/1.5 var(--headerFont); }
