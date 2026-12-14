@@ -80,9 +80,9 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
   }
   const header = (
     <header class="mast">
-      <a href={root + "/"} aria-label="回到首页" class="sign">
+      <a href={root + "/"} aria-label={atHome ? undefined : "回到首页"} class="sign">
         <img class="portrait" src={asset("icon.png")} alt="" width="44" height="44" />
-        <span>{cfg.pageTitle}</span>
+        {atHome ? <h1>{cfg.pageTitle}</h1> : <span>{cfg.pageTitle}</span>}
       </a>
       <div class="book-search" role="search">
         <label>
@@ -126,22 +126,15 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
   )
 
   function Homepage() {
-    const { name, ending, about } = home.greeting
+    const { name, reading, about } = home.signature
     return (
       <main class="azusa-home">
-        <section class="welcome">
+        <div class="welcome">
           <Photo name="window" alt="白猫枕着笔记本睡在窗边，旁边放着一副蓝色耳机" />
-          <h1 lang="ja">
-            <a href={about} title="关于 · 朝西的窗" aria-label={name.map((part) => part.text).join("") + ending}>
-              {name.map(({ text, reading }) => (
-                <ruby key={text}>
-                  {text}<rt>{reading}</rt>
-                </ruby>
-              ))}
-              <span>{ending}</span>
-            </a>
-          </h1>
-        </section>
+          <a class="signature" href={about} lang="ja" title={`${reading} · 关于 · 朝西的窗`}>
+            {name}
+          </a>
+        </div>
         <p class="archive-note">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

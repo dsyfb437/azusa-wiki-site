@@ -1,11 +1,8 @@
 {
   "author": "朝雾杏沙",
-  "greeting": {
-    "name": [
-      { "text": "朝霧", "reading": "あさぎり" },
-      { "text": "杏沙", "reading": "あずさ" }
-    ],
-    "ending": "です！",
+  "signature": {
+    "name": "朝霧杏沙",
+    "reading": "あさぎり あずさ",
     "about": "https://azusaaa.com/about/"
   },
   "featured": [

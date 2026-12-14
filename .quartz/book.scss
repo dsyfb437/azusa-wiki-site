@@ -192,6 +192,10 @@ body {
       letter-spacing: -1px;
       text-decoration: none;
     }
+    .sign h1 {
+      font: inherit;
+      letter-spacing: inherit;
+    }
     .sign .portrait {
       width: 44px;
       height: auto;
@@ -259,56 +263,35 @@ body {
     }
   }
   .welcome {
-    --accent: #795873;
-    --kana: "Hiragino Sans", "Yu Gothic Medium", Meiryo, "Noto Sans JP", sans-serif;
-    @media (prefers-color-scheme: dark) {
-      --accent: #dfb4d5;
-    }
     height: clamp(138px, 23vw, 270px);
     position: relative;
     isolation: isolate;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     border-bottom: 1px solid var(--hair);
     overflow: hidden;
     picture {
       position: absolute;
       max-width: none;
       z-index: -1;
-      inset: 0 0 0 23%;
-      mask-image: linear-gradient(90deg, transparent, #0002 11%, #000c 31%, #000 47%);
+      inset: 0 0 0 8%;
+      mask-image: linear-gradient(90deg, transparent, #0002 10%, #000c 32%, #000 48%);
     }
     img {
-      object-position: 35% 30%;
+      object-position: 35% 57%;
     }
-    h1 {
-      margin-left: 4.5%;
-      font: 600 clamp(26px, 4.35vw, 50px)/1.25 "Klee One", "Yu Mincho", serif;
-      letter-spacing: 0.015em;
-    }
-    h1 a {
-      display: inline-block;
-      font: inherit;
-      color: var(--ink);
-      white-space: nowrap;
-    }
-    h1 a:hover {
-      text-decoration: none;
-      color: var(--accent);
-    }
-    ruby + ruby {
-      margin-inline-start: 0.12em;
-    }
-    rt {
+    .signature {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      margin: 0 0 clamp(10px, 2vw, 26px) 3.5%;
       color: var(--soft);
-      font: 500 clamp(10px, 1.28vw, 15px)/1.55 var(--kana);
-      letter-spacing: 0.025em;
+      font: 600 clamp(18px, 2.1vw, 25px)/1.4 "Klee One", "Yu Mincho", serif;
+      letter-spacing: 0.1em;
     }
-    span {
-      color: var(--accent);
-      font: 500 0.8em/1 var(--kana);
-      letter-spacing: -0.05em;
-      margin-inline-start: 0.08em;
+    .signature:hover {
+      color: var(--blue);
+      text-decoration: none;
     }
   }
   p.archive-note {
@@ -926,12 +909,8 @@ body {
       width: 100%;
       flex: 0 0 100%;
     }
-    .welcome h1 {
-      font-size: clamp(20px, 5.6vw, 26px);
-      margin-left: 3%;
-    }
     .welcome picture {
-      left: 10%;
+      left: 0;
       mask-image: linear-gradient(90deg, transparent 10%, #0002 27%, #000 55%);
     }
     .homecolumns h2 {
