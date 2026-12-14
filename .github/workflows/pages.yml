@@ -1,0 +1,58 @@
+name: Deploy wiki
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check out the published archive snapshot
+        uses: actions/checkout@v7
+        with:
+          repository: dsyfb437/azusa-wiki-archive
+          ref: d13bfa6f149b6ef125a0c82cb35a15681a4fb6ed
+          path: .archive
+          sparse-checkout: snapshot
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Build and check both versions
+        env:
+          XDG_CACHE_HOME: ${{ runner.temp }}/wiki-build
+          WIKI_ARCHIVE: ${{ github.workspace }}/.archive/snapshot/old.tar.gz
+        run: node .quartz/run.mjs b
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/wiki-build/azusa-wiki-next/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
