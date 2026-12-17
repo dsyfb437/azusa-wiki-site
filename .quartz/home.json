@@ -11,6 +11,10 @@
   },
   "repository": "https://github.com/dsyfb437/azusa-wiki-site",
   "branch": "main",
+  "archive": {
+    "name": "旧版 Wiki",
+    "search": true
+  },
   "materials": "sources/课程资料.md",
   "illustrations": {
     "映射与函数": "function"

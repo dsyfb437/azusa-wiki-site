@@ -48,7 +48,7 @@
     const back = $(".origin .back")
     if (back && previous && previous !== here) {
       back.href = document.referrer
-      back.textContent = "返回" + previous.title
+      back.textContent = "返回" + previous.label
       back.hidden = false
       back.onclick = (e) => {
         if (
@@ -70,7 +70,17 @@
     $$(".categories a").some((a) => a.href === breadcrumb.href)
   ) {
     first.parentElement.classList.add("is-directory")
-    $(".origin").append(" · ", breadcrumb.cloneNode(true))
+    const back = $(".origin .back")
+    if (back.hidden || path(back.href) !== path(breadcrumb.href))
+      $(".origin").append(" · ", breadcrumb.cloneNode(true))
+  }
+
+  // Offer wrap points in address cells without changing the copied URL.
+  for (const code of $$(".entry td code")) {
+    const url = code.textContent.match(/^(https?:\/\/)([^/:\s]+)(:\d+)?(\/\S*)?$/i)
+    if (!url || code.childElementCount) continue
+    code.replaceChildren(url[1], el("wbr"), url[2])
+    for (const part of url.slice(3)) if (part) code.append(el("wbr"), part)
   }
 
   // The same controls work in sidebars and in the narrow-screen panels.
@@ -139,12 +149,6 @@
       b.setAttribute("aria-expanded", String(!list.hidden))
     }
   const readMode = $("#read-mode")
-  if (readMode)
-    readMode.onclick = () => {
-      const on = book.classList.toggle("focused")
-      readMode.setAttribute("aria-pressed", String(on))
-      readMode.textContent = on ? "退出专注阅读" : "专注阅读"
-    }
 
   let menu
   const controlled = (b) => document.getElementById(b.getAttribute("aria-controls"))
@@ -157,18 +161,29 @@
   }
   // Keep a single set of page actions when switching between inline and dropdown layouts.
   const toolsToggle = $('button[aria-controls="tools"]')
-  if (toolsToggle) {
+  const compact = matchMedia("(max-width: 572px)")
+  function layoutTools() {
+    if (!toolsToggle) return
     const tools = controlled(toolsToggle)
-    const compact = matchMedia("(max-width: 572px)")
-    const layoutTools = () => {
-      const focusToggle = compact.matches && tools.contains(document.activeElement)
-      const focusAction = !compact.matches && document.activeElement === toolsToggle
-      if (menu === toolsToggle) closeMenu()
-      toolsToggle.hidden = !compact.matches
-      tools.classList.toggle("popup", compact.matches)
-      tools.hidden = compact.matches
-      if (focusToggle) toolsToggle.focus({ preventScroll: true })
-      if (focusAction) tools.querySelector("a,button")?.focus({ preventScroll: true })
+    const collapsed = compact.matches && !book.classList.contains("focused")
+    const focusToggle = collapsed && tools.contains(document.activeElement)
+    const focusAction = !collapsed && document.activeElement === toolsToggle
+    if (menu === toolsToggle) closeMenu()
+    toolsToggle.hidden = !collapsed
+    tools.classList.toggle("popup", collapsed)
+    tools.hidden = collapsed
+    if (focusToggle) toolsToggle.focus({ preventScroll: true })
+    if (focusAction) tools.querySelector("a,button")?.focus({ preventScroll: true })
+  }
+  if (readMode) {
+    readMode.onclick = () => {
+      const on = book.classList.toggle("focused")
+      readMode.setAttribute("aria-pressed", String(on))
+      readMode.textContent = on ? "退出专注阅读" : "专注阅读"
+      closePanels()
+      layoutTools()
+      const target = !on && toolsToggle && !toolsToggle.hidden ? toolsToggle : readMode
+      target.focus({ preventScroll: true })
     }
     layoutTools()
     compact.addEventListener("change", layoutTools)
@@ -285,8 +300,17 @@
   const input = $(".lookup input")
   const matches = $("#matches")
   const normalize = (value) => value.normalize("NFKC").toLowerCase().replaceAll(/\s/g, "")
-  let full = {}
+  const query = () => normalize(input.value).replace(/^§(?=\d)/, "")
+  const archiveUrl = book.dataset.archive
+  const oldName = book.dataset.archiveName
+  const currentHits = el("div")
+  const oldHits = el("div", null, "archive-hits")
+  matches.append(currentHits, oldHits)
+  let full = {},
+    archiveRequest,
+    archiveTimer
   function closeSearch() {
+    clearTimeout(archiveTimer)
     matches.hidden = true
     $(".header").classList.remove("searching")
   }
@@ -295,72 +319,164 @@
     input.focus()
     search()
   }
-  function search() {
-    const q = normalize(input.value)
-    matches.replaceChildren()
-    const results = notes
-      .map((n) => {
-        const names = [n.title, ...n.aliases].map(normalize)
-        const rank = !q
-          ? 1
-          : names.includes(q)
-            ? 5
-            : names.some((t) => t.startsWith(q))
-              ? 4
-              : names.some((t) => t.includes(q))
-                ? 3
-                : normalize(full[n.slug]?.content || "").includes(q)
-                  ? 2
-                  : 0
-        return { n, rank }
-      })
-      .filter((r) => r.rank)
-      .sort((a, b) => b.rank - a.rank || Number(b.n.entry) - Number(a.n.entry))
-    for (const { n, rank } of results.slice(0, 10)) {
+  const score = (s, q) => (s === q ? 6 : s.startsWith(q) ? 5 : s.includes(q) ? 4 : 0)
+  function currentResults(q) {
+    const results = []
+    for (const n of notes) {
+      const rank = !q ? 1 : Math.max(...[n.title, ...n.aliases].map((s) => score(normalize(s), q)))
+      if (rank) {
+        results.push({ ...n, rank })
+        continue
+      }
+      const { content = "", sections = [] } = full[n.slug] || {}
+      const before = results.length
+      let chapter = ""
+      for (const section of sections) {
+        if (!section.pending) chapter = section.name
+        const name = normalize(section.name)
+        if (!name.includes(q)) continue
+        results.push({
+          ...n,
+          title: section.name,
+          desc: section.pending && chapter ? n.title + " · " + chapter : n.title,
+          kind: section.pending ? "待写" : n.kind,
+          url: n.url + "#" + encodeURIComponent(section.id),
+          rank: name === q || section.name.startsWith(q + " ") ? 3 : 2,
+        })
+      }
+      if (results.length !== before) continue
+      // Resolve the matching line against the original text offsets, even for queries
+      // with inconsistent spacing, full-width characters or alternate capitalization.
+      let offset = 0
+      for (const line of content.split("\n")) {
+        if (normalize(line).includes(q)) {
+          const section = sections.findLast((s) => s.start <= offset)
+          const pos = Math.max(0, line.toLowerCase().indexOf(input.value.trim().toLowerCase()) - 10)
+          const snippet = (pos ? "…" : "") + line.slice(pos, pos + 68)
+          results.push({
+            ...n,
+            url: n.url + (section ? "#" + encodeURIComponent(section.id) : ""),
+            desc: section ? section.name + " · " + snippet : snippet,
+            rank: 1,
+          })
+          break
+        }
+        offset += line.length + 1
+      }
+    }
+    return results.sort((a, b) => b.rank - a.rank || Number(b.entry) - Number(a.entry))
+  }
+  function renderHits(container, items, limit, title) {
+    for (const n of items.slice(0, limit)) {
       const a = link(n.url, null, "hit")
       const label = el("span", n.title, "label")
-      if (rank === 2) {
-        const content = full[n.slug].content
-        const pos = Math.max(
-          0,
-          content.toLowerCase().indexOf(input.value.trim().toLowerCase()) - 10,
-        )
-        label.append(el("span", (pos ? "…" : "") + content.slice(pos, pos + 60), "desc"))
-      }
-      a.append(label, el("span", n.kind, "kind"))
-      matches.append(a)
+      if (n.desc) label.append(el("span", n.desc, "desc"))
+      a.append(label)
+      if (n.kind) a.append(el("span", n.kind, "kind"))
+      container.append(a)
     }
-    if (!results.length) matches.append(el("div", "没有匹配的条目", "emptyhit"))
-    if (results.length > 10) {
-      const all = el("button", "查看全部 " + results.length + " 项结果")
+    if (items.length > limit) {
+      const all = el("button", "查看全部 " + items.length + " 项结果")
       all.type = "button"
       all.onclick = () => {
         closeSearch()
-        showList(
-          "搜索结果",
-          results.map((r) => r.n),
-        )
+        showList(title, items)
       }
-      matches.append(all)
+      container.append(all)
     }
-    matches.hidden = false
   }
-  if (typeof fetchData !== "undefined")
+  // The archived snapshot stays independent of the live catalogue, history and random pool.
+  // Only fetch it on a real query. Keep the primary results and their keyboard focus intact.
+  function loadArchive() {
+    return (archiveRequest ??= fetch(archiveUrl + "static/contentIndex.json")
+      .then((response) => {
+        if (!response.ok) throw Error()
+        return response.json()
+      })
+      .then((index) =>
+        Object.entries(index)
+          .filter(([slug]) => slug.startsWith("notes/"))
+          .map(([slug, page]) => ({
+            title: page.title,
+            key: normalize(page.title),
+            text: normalize(page.content || ""),
+            url: archiveUrl + slug.split("/").map(encodeURIComponent).join("/"),
+          })),
+      )
+      .catch(() => {
+        archiveRequest = null
+        return null
+      }))
+  }
+  async function searchArchive(q) {
+    const archive = await loadArchive()
+    if (matches.hidden || query() !== q) return
+    oldHits.replaceChildren()
+    if (!archive) {
+      oldHits.append(link(archiveUrl, "暂时无法检索，前往" + oldName, "fallback"))
+      return
+    }
+    const items = []
+    for (const n of archive) {
+      const rank = score(n.key, q) || (n.text.includes(q) ? 1 : 0)
+      if (rank) items.push({ title: n.title, url: n.url, rank })
+    }
+    if (!items.length) {
+      if (!currentHits.querySelector("a"))
+        currentHits.querySelector(".emptyhit").textContent = "没有匹配的条目"
+      return
+    }
+    items.sort((a, b) => b.rank - a.rank)
+    oldHits.append(el("div", oldName, "group-title"))
+    renderHits(oldHits, items, 3, oldName + " · 搜索结果")
+  }
+  function renderCurrent(q) {
+    currentHits.replaceChildren()
+    const results = currentResults(q)
+    renderHits(currentHits, results, q ? 6 : 10, "搜索结果")
+    if (!results.length)
+      currentHits.append(el("div", archiveUrl ? "新版暂无匹配条目" : "没有匹配的条目", "emptyhit"))
+  }
+  function search() {
+    const q = query()
+    clearTimeout(archiveTimer)
+    renderCurrent(q)
+    oldHits.replaceChildren()
+    matches.hidden = false
+    matches.scrollTop = 0
+    if (archiveUrl && q) {
+      if (archiveRequest) searchArchive(q)
+      else
+        archiveTimer = setTimeout(() => {
+          oldHits.append(el("div", "正在检索" + oldName + "…", "emptyhit"))
+          searchArchive(q)
+        }, 220)
+    }
+  }
+  const indexReady =
+    typeof fetchData !== "undefined" &&
     fetchData.then((index) => {
       full = index || {}
-      if (!matches.hidden) search()
+      if (!matches.hidden && !currentHits.contains(document.activeElement)) renderCurrent(query())
     })
   $(".lens").onclick = showSearch
   $(".shut-search").onclick = closeSearch
+  matches.addEventListener("click", (e) => {
+    if (e.target.closest("a")) closeSearch()
+  })
   input.onfocus = input.oninput = input.onclick = search
-  $(".lookup").onsubmit = (e) => {
+  $(".lookup").onsubmit = async (e) => {
     e.preventDefault()
-    if (!input.value.trim()) {
-      showSearch()
-      return
-    }
+    const q = query()
+    if (!q) return showSearch()
     if (matches.hidden) search()
-    matches.querySelector("a")?.click()
+    await indexReady
+    if (matches.hidden || query() !== q) return
+    if (!currentHits.querySelector("a") && archiveUrl) {
+      clearTimeout(archiveTimer)
+      await searchArchive(q)
+    }
+    if (!matches.hidden && query() === q) matches.querySelector("a.hit")?.click()
   }
   document.addEventListener("keydown", (e) => {
     if (e.isComposing || e.altKey || e.metaKey || e.ctrlKey || dialog.open) return
@@ -383,6 +499,7 @@
     }
     if (e.key === "/" && !e.target.matches("input,textarea,[contenteditable]")) {
       e.preventDefault()
+      if (book.classList.contains("focused")) readMode.click()
       showSearch()
     }
     if (e.target.closest(".lookup") && ["ArrowDown", "ArrowUp"].includes(e.key)) {

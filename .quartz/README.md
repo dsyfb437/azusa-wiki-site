@@ -42,6 +42,7 @@ WIKI_ARCHIVE="$HOME/azusa-wiki-archive/snapshot/old.tar.gz" WIKI_PORT=8081 node 
 - 专题按二级标题分组，组内按正文中首次链接的顺序排列。首页条目旁的小字默认选取正文中的小标题，点击可直达该节。想另写一句说明时，可在目录的 Markdown 链接中加标题，或在条目的 frontmatter 中写 `caption`，链接标题优先。
 - 课程按二级标题计章，展开可跳到各章。已写的小节直接出现在课程名下。首页计数、条目索引和随机条目共用一份清单，排除首页、目录、样稿、随笔和空白页。尚未归入目录的正文也会列在首页。
 - [条目](../notes/)使用相对链接。空白小节以灰色标题保留在课程目录里，写入内容后才会生成页面。与已有章节互相引用时，可以先看[这篇条目的源文件](../notes/微积分/01%20函数、极限与连续/1.1%20映射与函数.md)。
+- 搜索先按标题和别名匹配，再查小标题和正文。命中正文时，链接指向所在小节。目录中带编号的空白小节会标明「待写」，点击后定位到目录中的对应行。例如，搜索「泰勒公式」可以直接找到微积分Ⅰ的 §2.8。
 - `assets/` 放插图等附件，[sources/](../sources/课程资料.md) 放参考原件。网页构建只复制首页和条目以 Markdown 相对链接引用的附件。路径中的空格写成 `%20`。仓库本身公开，未被引用的文件也可以从 GitHub 访问。
 - [站点配置](home.json)保存署名、博客、仓库和课程资料索引的地址。`illustrations` 仅关联条目配图。站名见 [Quartz 配置](quartz.config.yaml)，配色在 [book.scss](book.scss) 中。
 - [页面布局](Book.tsx)、[排版](book.scss)和[阅读交互](client.js)分别负责页面结构、样式与浏览器行为。修改[构建脚本](run.mjs)、[归档脚本](archive.mjs)或启动器后需要重启预览。
@@ -58,5 +59,7 @@ WIKI_ARCHIVE="$HOME/azusa-wiki-archive/snapshot/old.tar.gz" WIKI_PORT=8081 node 
 [主仓库部署流程](../.github/workflows/pages.yml)在 `main` 收到推送或手动触发时运行。它检出[已固定的归档快照](https://github.com/dsyfb437/azusa-wiki-archive/tree/d13bfa6f149b6ef125a0c82cb35a15681a4fb6ed/snapshot)，运行正式构建，检查站内链接和资源，再由 GitHub Pages 发布两个版本。可在[部署记录](https://github.com/dsyfb437/azusa-wiki-site/actions/workflows/pages.yml)查看结果。
 
 旧站保留在同一域名的 `/old/`，使用独立的样式、搜索和导航。原文章、目录和别名会转到对应旧页，保留查询参数和章节锚点。新版写到同一网址时会自动接管该网址，旧文章仍可从 `/old/` 访问。迁移完成前保留归档、旧网址和首页入口。
+
+本站在 [home.json](home.json) 中启用 `archive`。输入搜索词后，浏览器按需读取旧站索引，将匹配的条目单列在「旧版 Wiki」下。旧版条目不计入新版篇数、条目索引和随机条目。`archive.search` 只控制搜索分组，关闭后仍可通过旧版入口查阅。复用前端的独立站点可以省略整个 `archive` 配置，无需旧站快照。
 
 如果构建报告快照缺失，先检查主仓库旁边的 `azusa-wiki-archive/snapshot/old.tar.gz` 或 `WIKI_ARCHIVE`。如果 SHA-256 不匹配，核实快照来自部署流程固定的提交。构建失败会保留上一次成功生成的站点。

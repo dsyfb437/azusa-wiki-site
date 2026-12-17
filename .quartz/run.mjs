@@ -1,6 +1,5 @@
 // Run from either the Obsidian vault or its .quartz directory. Nothing is pushed.
 import { createHash } from "node:crypto"
-import { mountArchive } from "./archive.mjs"
 import { execFileSync } from "node:child_process"
 import { createServer } from "node:http"
 import { createRequire } from "node:module"
@@ -82,27 +81,39 @@ async function exportVault(input) {
     if (!body) continue
     const file = relative(vault, src)
     const output = join(input, file)
+    const sections = new Set()
     const text = body
       .replace(/^(---\r?\n[\s\S]*?\r?\n---\s*)?# [^\r\n]+\r?\n/, "$1")
-      .replace(/(!?)\[([^\]\r\n]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (whole, embed, title, url) => {
-        if (/^(?:https?:|mailto:|#|\/\/)/i.test(url)) return whole
-        const target = resolve(dirname(src), decodeURIComponent(url.split("#")[0]))
-        const path = relative(vault, target)
-        if (pending.has(target))
-          return (
-            '<span class="pending" title="待写">' +
-            title.replaceAll("&", "&amp;").replaceAll("<", "&lt;") +
-            "</span>"
-          )
-        if (pages.has(target)) return whole
-        if (
-          (path.startsWith("assets" + sep) || path.startsWith("sources" + sep)) &&
-          existsSync(target)
-        ) {
-          assets.add(path)
-        } else errors.push(file + " → " + url)
-        return whole
-      })
+      .replace(
+        /(!?)\[([^\]\r\n]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g,
+        (whole, embed, title, url, offset, markdown) => {
+          if (/^(?:https?:|mailto:|#|\/\/)/i.test(url)) return whole
+          const target = resolve(dirname(src), decodeURIComponent(url.split("#")[0]))
+          const path = relative(vault, target)
+          if (pending.has(target)) {
+            // Keep numbered syllabus entries addressable without publishing empty files.
+            const standalone = /^[ \t]*(?:\r?\n|$)/.test(markdown.slice(offset + whole.length))
+            const number = standalone && title.match(/^(\d+(?:\.\d+)+)\s/)?.[1]
+            const id = number && !sections.has(number) ? ' id="section-' + number + '"' : ""
+            if (number) sections.add(number)
+            return (
+              '<span class="pending" title="待写"' +
+              id +
+              ">" +
+              title.replaceAll("&", "&amp;").replaceAll("<", "&lt;") +
+              "</span>"
+            )
+          }
+          if (pages.has(target)) return whole
+          if (
+            (path.startsWith("assets" + sep) || path.startsWith("sources" + sep)) &&
+            existsSync(target)
+          ) {
+            assets.add(path)
+          } else errors.push(file + " → " + url)
+          return whole
+        },
+      )
     if (/(?:file:\/\/|(?:^|[\s(])[a-z]:[\\/]|\/mnt\/[a-z]\/)/im.test(text))
       errors.push(file + " 存在本机路径")
     await mkdir(dirname(output), { recursive: true })
@@ -157,6 +168,8 @@ async function linkBlogPreview(out) {
 async function audit(out, html) {
   const { fromHtml } = await import(pathToFileURL(requireQuartz.resolve("hast-util-from-html")))
   const { visit } = await import(pathToFileURL(requireQuartz.resolve("unist-util-visit")))
+  const indexPath = join(out, "static/contentIndex.json")
+  const index = JSON.parse(await readFile(indexPath, "utf8"))
   const errors = new Set(),
     links = [],
     ids = new Map()
@@ -164,9 +177,25 @@ async function audit(out, html) {
     const path = "/" + relative(out, file)
     const root = fromHtml(await readFile(file, "utf8"))
     const anchors = new Set()
+    const page = index[relative(out, file).replace(/\.html$/, "")]
+    if (page) page.sections = []
+    const lines = page ? "\n" + page.content + "\n" : ""
+    let cursor = 0
     ids.set(path, anchors)
     visit(root, "element", (node) => {
       const { href, src, id } = node.properties
+      if (page && id) {
+        // Use the rendered anchor, not a second implementation of Quartz's slug rules.
+        const pending = node.properties.className?.includes("pending")
+        const name = pending ? node.children[0]?.value : node.properties.dataHeading
+        if (name) {
+          const start = lines.indexOf("\n" + name + "\n", cursor)
+          if (start >= 0) {
+            page.sections.push({ id, name, start, ...(pending && { pending: true }) })
+            cursor = start + name.length
+          }
+        }
+      }
       if (node.properties.dataNotes) {
         const candidates = JSON.parse(String(node.properties.dataNotes))
         if (candidates.some((n) => !n.slug || n.slug === "404" || n.slug === "index"))
@@ -197,6 +226,7 @@ async function audit(out, html) {
   )
     throw Error("未生成新库首页")
   if (errors.size) throw Error("生成后断链\n" + [...errors].join("\n"))
+  await writeFile(indexPath, JSON.stringify(index))
   console.log("校验通过 · " + html.length + " 页 · " + links.length + " 个站内链接与资源")
 }
 
@@ -208,6 +238,7 @@ async function build() {
     for (const f of ["quartz.ts", "quartz.config.yaml", "Book.tsx", "catalogue.ts"])
       await cp(join(theme, f), join(engine, f))
     const home = JSON.parse(await readFile(join(theme, "home.json"), "utf8"))
+    if (home.archive) home.archive.url = "/old/"
     if (!home.materials || !existsSync(join(vault, home.materials))) home.materials = ""
     await writeFile(join(engine, "home.json"), JSON.stringify({ ...home, preview }))
     await cp(join(theme, "book.scss"), join(engine, "quartz/styles/custom.scss"))
@@ -242,7 +273,10 @@ async function build() {
       await linkBlogPreview(out)
     }
     const current = (await list(out)).filter((f) => f.endsWith(".html"))
-    await mountArchive(out)
+    if (home.archive) {
+      const { mountArchive } = await import("./archive.mjs")
+      await mountArchive(out)
+    }
     await audit(out, current)
     const target = join(cache, preview ? "preview" : "public")
     const previous = join(scratch, "previous")
@@ -265,7 +299,7 @@ async function serve(out) {
   const handler = requireQuartz("serve-handler")
   // A URL without a trailing slash would resolve the archive's relative resources at the site root.
   const folders = new Set(
-    (await list(join(out, "old")))
+    (existsSync(join(out, "old")) ? await list(join(out, "old")) : [])
       .filter((file) => file.endsWith("/index.html"))
       .map((file) => "/" + encodeURI(relative(out, dirname(file)))),
   )

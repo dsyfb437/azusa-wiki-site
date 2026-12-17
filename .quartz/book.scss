@@ -359,7 +359,8 @@ body {
   .tabs a[aria-current="page"]:hover {
     text-decoration: none;
   }
-  .tabs .read {
+  .tabs > .more,
+  .tools:not(.popup) > :first-child {
     margin-left: auto;
   }
   .tabs .more {
@@ -421,21 +422,15 @@ body {
   .tools:not(.popup) {
     display: contents;
   }
-  .tools.popup,
-  .related-list {
+  .tools.popup {
     top: 100%;
     right: 0;
-  }
-  .tools.popup {
     width: min(150px, 100%);
   }
   .related-list {
-    width: min(270px, 95%);
-  }
-  .course-list {
     top: 100%;
-    left: min(9em, 20%);
-    width: min(254px, 80%);
+    left: 0;
+    width: 270px;
   }
   .appearance {
     margin-top: 55px;
@@ -726,8 +721,14 @@ body {
   .shelves .note a {
     white-space: normal;
   }
-  .shelves .note .caption:hover {
-    color: var(--link);
+  .shelves .note a.caption {
+    color: color-mix(in srgb, var(--link) 78%, var(--sub));
+    text-decoration: underline dotted color-mix(in srgb, currentColor 55%, transparent);
+    text-underline-offset: 0.24em;
+  }
+  .shelves .note a.caption:hover {
+    text-decoration-style: solid;
+    color: var(--focus);
   }
   .note .caption {
     margin-left: 0.95em;
@@ -888,16 +889,20 @@ body {
     font: 400 clamp(28px, 2.83vw, 31px)/1.3 var(--print);
     letter-spacing: normal;
     color: var(--ink);
+    text-wrap: balance;
   }
   .related {
-    display: inline-flex;
+    display: flex;
+    position: relative;
+  }
+  .related .more {
+    display: flex;
     align-items: center;
-    gap: 7px;
-    font-weight: 600;
-    white-space: nowrap;
-    font-size: 14px;
-    margin-left: auto;
-    min-height: 34px;
+    gap: 5px;
+  }
+  .related .more span {
+    color: var(--sub);
+    font-variant-numeric: tabular-nums;
   }
   &[data-view="entry"] .tabs {
     height: 35px;
@@ -1220,6 +1225,13 @@ body {
       color: var(--sub);
       opacity: 0.76;
     }
+    .pending:target {
+      color: var(--ink);
+      opacity: 1;
+      background: var(--ice);
+      outline: 3px solid var(--ice);
+      scroll-margin-top: 25vh;
+    }
     // A leading link that only repeats the directory becomes part of the byline.
     .el-p.is-directory {
       display: none;
@@ -1249,17 +1261,25 @@ body {
     blockquote p {
       margin: 0;
     }
-    table {
+    .table-container {
       margin: 1.2em 0;
-      display: block;
       overflow-x: auto;
+      max-width: 100%;
+    }
+    table {
+      margin: 0;
+      padding: 0;
       border-collapse: collapse;
       font-size: 0.94em;
+    }
+    .table-container table > * {
+      line-height: 1.65;
     }
     th,
     td {
       border: 1px solid var(--line);
-      padding: 0.35em 0.65em;
+      padding: 0.45em 0.7em;
+      min-width: 4.5em;
     }
     th {
       background: var(--well);
@@ -1268,6 +1288,11 @@ body {
     code {
       white-space: normal;
       overflow-wrap: anywhere;
+    }
+    :is(th, td) code {
+      word-break: normal;
+      overflow-wrap: normal;
+      line-break: auto;
     }
     pre {
       overflow-x: auto;
@@ -1564,6 +1589,7 @@ body {
   }
   .matches .hit {
     display: flex;
+    color: var(--link);
     align-items: center;
     gap: 10px;
     width: 100%;
@@ -1577,15 +1603,38 @@ body {
   .matches .kind {
     color: var(--sub);
     font-size: 12px;
-    white-space: nowrap;
+    max-width: 36%;
+    text-align: right;
+    text-wrap: balance;
+  }
+  .archive-hits:not(:empty) {
+    border-top: 1px solid var(--line);
+    background: var(--well);
+  }
+  .archive-hits .group-title {
+    color: var(--sub);
+    font-size: 12px;
+    font-weight: 500;
+    margin: 0 13px;
+    padding: 8px 0 6px;
+  }
+  .matches .archive-hits .hit {
+    font-size: 13px;
+    padding-block: 7px;
+  }
+  .matches button {
+    color: var(--link);
+    padding-inline: 13px;
+    border-top: 1px solid var(--faint);
+    font-size: 13px;
   }
   .matches .desc {
-    display: block;
     font: 400 12.8px/1.55 var(--sf);
     color: var(--sub);
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     overflow: hidden;
-    text-overflow: ellipsis;
     margin-top: 2px;
   }
   .matches .hit:focus-visible {
@@ -1614,6 +1663,11 @@ body {
   .matches .emptyhit {
     padding: 13px;
     color: var(--sub);
+  }
+  .matches .fallback {
+    display: block;
+    color: var(--link);
+    padding: 9px 13px;
   }
   .peek .peek-head button {
     margin-left: auto;
@@ -1681,16 +1735,35 @@ body {
       color: inherit;
     }
   }
-  &.focused .workspace {
-    display: block !important;
-    max-width: 48rem;
-    margin-inline: auto;
-  }
-  &.focused :is(.contents, .appearance, .heading .open-toc) {
-    display: none !important;
-  }
-  &.focused .glasses {
-    display: grid;
+  &.focused {
+    .workspace {
+      display: block !important;
+      max-width: 43rem;
+      margin-inline: auto;
+    }
+    :is(.header, .contents, .appearance, .heading .open-toc, .origin, .series, .categories),
+    .tabs > :not(.tools),
+    .tools [data-source] {
+      display: none !important;
+    }
+    .main-area {
+      display: flex;
+      flex-direction: column;
+    }
+    .tabs {
+      order: -1;
+      justify-content: flex-end;
+      border: 0;
+    }
+    .heading {
+      padding-bottom: 0.3em;
+      margin-bottom: 1.5em;
+      border-color: var(--line);
+    }
+    .entry {
+      line-height: 1.88;
+      font-size: calc(var(--body-size) + 1px);
+    }
   }
   // Responsive layout. The shelves adapt to their own available width.
   @media (max-width: 914px) {
@@ -1956,8 +2029,13 @@ body {
     .heading h1 {
       font-size: 26px;
     }
-    .heading .related {
-      font-size: 13px;
+    .related {
+      position: static;
+    }
+    .tabs .related-list {
+      left: auto;
+      right: 0;
+      width: min(295px, 100%);
     }
   }
   @media (max-width: 510px) {
@@ -2016,9 +2094,6 @@ body {
     }
     .primary .tofront {
       display: flex;
-    }
-    .heading .related svg:first-child {
-      display: none;
     }
   }
   @media (pointer: coarse) {
@@ -2228,6 +2303,10 @@ body {
     }
   }
   @media (max-width: 572px) {
+    .entry .markdown-rendered :is(th, td) {
+      padding: 0.44em 0.48em;
+      min-width: 4.1em;
+    }
     .entry .function-plot {
       width: 42%;
       margin-left: 0.75em;

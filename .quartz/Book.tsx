@@ -100,6 +100,7 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
       : onGitHub(note.relativePath))
   const searchList = pages.map((f) => ({
     title: title(f),
+    label: displayTitle(f),
     url: href(f),
     slug: f.slug,
     aliases: aliases(f),
@@ -149,9 +150,9 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
       首页
     </a>
   )
-  const archiveLink = (
-    <a class={atHome ? "old" : undefined} href="/old/">
-      旧版 Wiki
+  const archiveLink = home.archive && (
+    <a class={atHome ? "old" : undefined} href={home.archive.url}>
+      {home.archive.name}
     </a>
   )
   const header = (
@@ -165,6 +166,19 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
       >
         <Icon name="menu" size={23} />
       </button>
+      <div id="main-menu" class="primary popup" hidden>
+        {directories.length > 0 && <div class="group-title">目录</div>}
+        {homeLink}
+        {slug === "404" && <button data-index>条目索引</button>}
+        {random}
+        <DirectoryLinks />
+        <div class="group-title">记录</div>
+        <button data-history>阅读历史</button>
+        <a href={home.repository + "/commits/" + home.branch + "/"}>全站修订</a>
+        <div class="group-title">站点</div>
+        {archiveLink}
+        <a href={home.repository}>GitHub 仓库</a>
+      </div>
       <a class="site" href={root + "/"} aria-label={cfg.pageTitle + " 首页"}>
         <img src={asset("icon.png")} width="48" height="48" alt="" />
         <span class="logotype">
@@ -205,42 +219,35 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
           博客
         </a>
       </nav>
-      <div id="main-menu" class="primary popup" hidden>
-        {directories.length > 0 && <div class="group-title">目录</div>}
-        {homeLink}
-        {slug === "404" && <button data-index>条目索引</button>}
-        {random}
-        <DirectoryLinks />
-        <div class="group-title">记录</div>
-        <button data-history>阅读历史</button>
-        <a href={home.repository + "/commits/" + home.branch + "/"}>全站修订</a>
-        <div class="group-title">站点</div>
-        {archiveLink}
-        <a href={home.repository}>GitHub 仓库</a>
-      </div>
     </header>
   )
   function Tabs() {
+    const directory = directories.find((d) => d.note === note)
     return (
       <nav class="tabs" aria-label="页面导航">
-        <a href="#top" aria-current="page">
-          {atHome ? "首页" : "条目"}
+        <a href={atHome ? "#shelves" : "#article"} aria-current="page">
+          {atHome ? "首页" : directory ? (directory.course ? "课程目录" : "专题") : "条目"}
         </a>
         <button data-index>条目索引</button>
-        {!atHome && directories.length > 0 && (
-          <>
-            <button class="more" data-menu aria-controls="categories" aria-expanded="false">
-              分类
+        {!atHome && (
+          <div class="related">
+            <button class="more" data-menu aria-controls="incoming" aria-expanded="false">
+              链入页面 <span>({incoming.length})</span>
               <Chevron />
             </button>
-            <div class="popup course-list" id="categories" hidden>
-              <DirectoryLinks />
+            <div id="incoming" class="related-list popup" hidden>
+              {incoming.length ? (
+                incoming.map((item) => (
+                  <a href={href(item)} key={item.slug}>
+                    {item.slug === "index" ? "首页" : title(item)}
+                  </a>
+                ))
+              ) : (
+                <span class="message">暂无链入页面</span>
+              )}
             </div>
-          </>
+          </div>
         )}
-        <a class="read" href={atHome ? "#shelves" : "#article"} aria-current="page">
-          阅读
-        </a>
         {!atHome && source && (
           <button class="more" data-menu aria-controls="tools" aria-expanded="false" hidden>
             工具
@@ -312,7 +319,11 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
                             <li key={item.slug} class="note">
                               <a href={href(item)}>{displayTitle(item)}</a>
                               {section ? (
-                                <a class="caption" href={href(item) + fragment(section)}>
+                                <a
+                                  class="caption"
+                                  href={href(item) + fragment(section)}
+                                  aria-label={displayTitle(item) + "，" + caption}
+                                >
                                   {caption}
                                 </a>
                               ) : caption ? (
@@ -394,9 +405,11 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
           )}
         </div>
         <footer class="bottom-strip">
-          <span>
-            尚未迁入的条目可在 <a href="/old/">旧版 Wiki</a> 查阅。
-          </span>
+          {home.archive && (
+            <span>
+              尚未迁入的条目可在 <a href={home.archive.url}>{home.archive.name}</a> 查阅。
+            </span>
+          )}
           <a href="#top">回到页首</a>
         </footer>
       </main>
@@ -536,36 +549,6 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
             </button>
           )}
           <h1>{title(note)}</h1>
-          <button class="related" data-menu aria-controls="incoming" aria-expanded="false">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              aria-hidden="true"
-            >
-              <path d="M6 5.8l6.8 6.7M5 7.3v5.5M7.5 5h5.3" />
-              <circle cx="4.8" cy="4.8" r="2.6" />
-              <circle cx="15.2" cy="4.8" r="2.6" />
-              <circle cx="4.8" cy="15.2" r="2.6" />
-              <circle cx="15.2" cy="15.2" r="2.6" />
-            </svg>
-            链入页面
-            <Chevron />
-          </button>
-          <div id="incoming" class="related-list popup" hidden>
-            {incoming.length ? (
-              incoming.map((item) => (
-                <a href={href(item)} key={item.slug}>
-                  {item.slug === "index" ? "首页" : title(item)}
-                </a>
-              ))
-            ) : (
-              <span class="message">暂无链入页面</span>
-            )}
-          </div>
         </div>
         <Tabs />
         <div class="entry" id="article">
@@ -630,6 +613,8 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
       class="book"
       id="top"
       data-notes={JSON.stringify(searchList)}
+      data-archive={home.archive?.search ? home.archive.url : undefined}
+      data-archive-name={home.archive?.name}
       data-view={atHome || missing ? "home" : "entry"}
       data-toc={toc.length ? "shown" : "hidden"}
     >

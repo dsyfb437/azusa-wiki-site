@@ -6,7 +6,7 @@
 
 [![azusa’s wiki 首页](docs/preview.webp)](https://wiki.azusaaa.com/)
 
-在首页按 `/` 可以搜索标题、别名和正文。两版的搜索各自独立，暂时找不到的条目可以去[旧版](https://wiki.azusaaa.com/old/)翻翻。
+按 `/` 可以搜索标题、别名和正文，直接跳到对应小节。[旧版 Wiki](https://wiki.azusaaa.com/old/) 的搜索结果单独列在下方。
 
 ## 课程
 
