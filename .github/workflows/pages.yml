@@ -31,17 +31,21 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install the pinned Shisen revision
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Build and check both versions
         env:
           XDG_CACHE_HOME: ${{ runner.temp }}/wiki-build
           WIKI_ARCHIVE: ${{ github.workspace }}/.archive/snapshot/old.tar.gz
-        run: node .quartz/run.mjs b
+        run: npm run build
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: ${{ runner.temp }}/wiki-build/azusa-wiki-next/public
+          path: dist
 
   deploy:
     needs: build

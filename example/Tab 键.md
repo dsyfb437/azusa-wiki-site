@@ -1,7 +1,8 @@
 ---
 title: Tab 键
 tags: [样稿, 待核对]
-illustration: tab
+illustration: assets/figures/tab-light.webp
+figureCaption: QWERTY 键盘上的 Tab 键
 ---
 
 **Tab 键**（<i lang="en">Tab key</i>）又称**制表键**，在常见的 [QWERTY 键盘](https://zh.wikipedia.org/zh-cn/QWERTY)上位于字母 Q 左侧。它在文本编辑器中常用于[缩进](#文本缩进)，在网页中则常用于移动[键盘焦点](#焦点移动)。

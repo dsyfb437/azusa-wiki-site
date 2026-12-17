@@ -9,3 +9,9 @@ Thumbs.db
 
 # 本地 Wiki 写作约定
 /AGENTS.md
+
+# 本地依赖、构建产物和归档检出目录
+/node_modules/
+/dist/
+/.shisen-stage-*/
+/.archive/

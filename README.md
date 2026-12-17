@@ -24,6 +24,6 @@
 
 用 Obsidian 打开仓库根目录，从[首页](index.md)进入[条目](notes/)。笔记采用 Markdown 相对链接，可以直接在 GitHub 上阅读。
 
-网页由 [Quartz](https://github.com/jackyzha0/quartz) 构建。要在本机预览网页，还需要[旧版归档仓库](https://github.com/dsyfb437/azusa-wiki-archive)中的静态快照。见[首次运行与发布](.quartz/README.md)。
+网页由 [Shisen](https://github.com/dsyfb437/shisen) 构建，底层使用 Quartz。要在本机预览网页，还需要[旧版归档仓库](https://github.com/dsyfb437/azusa-wiki-archive)中的静态快照。见[首次运行与发布](docs/build.md)。
 
 仓库中的文件均公开可读，包括未在网页上展示的资料。原资料和引用内容的权利归各自作者及出版方所有。

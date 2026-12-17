@@ -1,0 +1,17 @@
+{
+  "name": "azusa-wiki-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "shisen dev . --port \"${WIKI_PORT:-8080}\"",
+    "check": "shisen check .",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": "^22.22.0 || >=24",
+    "npm": ">=10.9.2"
+  },
+  "devDependencies": {
+    "shisen": "https://codeload.github.com/dsyfb437/shisen/tar.gz/9b31d6beeffd2d2ece2522e42817b9d782900e35"
+  }
+}

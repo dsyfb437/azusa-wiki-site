@@ -1,0 +1,35 @@
+@font-face {
+  font-family: "Klee One";
+  src: url("./site/klee-one/about-name-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+#top.book .site img { border-radius: 50% }
+#top.book .signature { font: 600 17px/1.45 "Klee One", var(--print) }
+#top.book .entry .function-plot {
+  text-align: center;
+  margin-bottom: 1em;
+  padding: 4px;
+}
+#top.book .function-plot img { display: block; width: 100% }
+#top.book .function-plot figcaption {
+  display: block;
+  padding: .45em 0 .12em;
+  font: 400 14px/1.6 var(--sf);
+}
+#top.book .function-plot figcaption button { display: none }
+#top.book .function-plot .domain {
+  margin: 0 0 4px;
+  font: 400 14px/1.6 var(--sf);
+  cursor: pointer;
+  color: var(--link);
+}
+#top.book .function-plot .domain:hover { text-decoration: underline }
+@media (max-width: 572px) {
+  #top.book .entry .function-plot { width: 42%; margin-left: .75em }
+  #top.book .function-plot figcaption, #top.book .function-plot .domain { font-size: 13px }
+}
+@media (max-width: 400px) {
+  #top.book .entry .function-plot { width: 100%; float: none; margin: 0 auto 1em }
+}

@@ -7,8 +7,8 @@ if /I "%~1"=="preview" goto preview
 echo .\wiki.cmd p  ^|  .\wiki.cmd b
 exit /b 1
 :preview
-wsl.exe -d Ubuntu-Dev --cd "%~dp0." --exec bash -lc "node .quartz/run.mjs p"
+wsl.exe -d Ubuntu-Dev --cd "%~dp0." --exec bash -lc "npm run dev"
 exit /b %ERRORLEVEL%
 :build
-wsl.exe -d Ubuntu-Dev --cd "%~dp0." --exec bash -lc "node .quartz/run.mjs b"
+wsl.exe -d Ubuntu-Dev --cd "%~dp0." --exec bash -lc "npm run build"
 exit /b %ERRORLEVEL%
