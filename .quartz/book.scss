@@ -18,7 +18,6 @@ html:root[saved-theme] {
   --button: light-dark(#f8f9fa, #202529);
   --frame: light-dark(#72777d, #8a939a);
   --ice: light-dark(#e6f2fa, #192e3d);
-  --cyan: light-dark(#82bad4, #356285);
   --name: light-dark(#166da0, #93ccf5);
   --hover: light-dark(#f1f5fb, #24344b);
   --shade: light-dark(#00000018, #00000051);
@@ -411,10 +410,16 @@ body {
     left: 0;
     width: min(240px, 95%);
   }
-  .tools {
+  .tools,
+  .related-list {
     top: 100%;
     right: 0;
+  }
+  .tools {
     width: 176px;
+  }
+  .related-list {
+    width: min(270px, 95%);
   }
   .course-list {
     top: 100%;
@@ -548,9 +553,6 @@ body {
   .site .logotype {
     font-style: italic;
   }
-  .related-list {
-    width: min(270px, 95%);
-  }
   .appearance,
   .contents {
     position: sticky;
@@ -560,55 +562,89 @@ body {
     scrollbar-width: thin;
     overscroll-behavior: contain;
   }
-  // Directory and course listings.
-  .banner {
+  // Homepage masthead.
+  .masthead {
+    display: block;
+    padding: clamp(26px, 3.25vw, 36px) 0 clamp(5px, 0.84vw, 12px);
+    text-align: center;
+  }
+  .title-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+    gap: clamp(15px, 2.28vw, 26px);
+    align-items: center;
+  }
+  .masthead h1 {
+    color: light-dark(#22374f, #dce8fa);
+    font:
+      400 clamp(31px, 4vw, 42px)/1.15 Georgia,
+      "Times New Roman",
+      serif;
+    letter-spacing: -0.039em;
+    font-kerning: normal;
+  }
+  .ornament {
     display: flex;
     align-items: center;
-    position: relative;
-    isolation: isolate;
-    background: linear-gradient(180deg, var(--paper), var(--ice));
-    border-bottom: 1px solid var(--cyan);
-    margin-top: 14px;
-    min-height: clamp(102px, 11.8vw, 139px);
+    justify-self: end;
+    width: min(100%, 235px);
+    margin-top: 0.38em;
+    color: color-mix(in srgb, var(--link) 68%, var(--paper));
   }
-  .banner .cat {
-    position: absolute;
-    inset: 0 auto 0 0;
-    overflow: hidden;
-    z-index: -1;
-    width: 35%;
-    mask-image: linear-gradient(90deg, currentColor 59%, transparent);
+  .ornament:last-child {
+    justify-self: start;
+    transform: scaleX(-1);
   }
-  .banner .cat .print {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    inset: 0;
-    object-fit: cover;
-    mask-image: linear-gradient(180deg, transparent 0%, #000b 18%, #000 34%);
-    object-position: 72% 68%;
+  .ornament::before {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--link) 32%, var(--paper)) 56%,
+      currentColor
+    );
   }
-  .banner .welcome {
+  .ornament::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-inline: 1px;
+    border: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .byline {
+    margin-top: clamp(8px, 1.16vw, 13px);
     display: flex;
-    flex-direction: column;
-    align-items: start;
-    padding: 12px 0;
-    margin-left: 33.3%;
-    gap: 6px;
-  }
-  .banner h1 {
-    font: 600 clamp(25px, 2.9vw, 33px)/1.22 var(--print);
-    letter-spacing: -0.03em;
-    color: var(--name);
-    font-size: clamp(27px, 3.02vw, 36px);
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: var(--sub);
+    line-height: 1.55;
   }
   .signature {
-    color: var(--sub);
     font:
-      600 16px/1.5 "Klee One",
-      serif;
-    letter-spacing: 0.11em;
+      600 17px/1.45 "Klee One",
+      var(--print);
+    letter-spacing: 0.16em;
+    margin-right: -0.16em;
   }
+  .tally {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tally::before {
+    content: "";
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--frame);
+  }
+  // Directory and course listings.
   .bottom-strip {
     display: flex;
     align-items: baseline;
@@ -623,28 +659,12 @@ body {
     margin-top: 2.05em;
     padding-top: 1em;
   }
-  .banner .signature {
-    letter-spacing: 0.14em;
-    color: var(--sub);
-    font-size: 16px;
-  }
-  .tally {
-    margin-left: auto;
-    padding: 0 1.55em 0.2em 0.65em;
-    white-space: nowrap;
-    color: var(--sub);
-    font-size: 14px;
-    font-variant-numeric: tabular-nums;
-  }
-  .tally button {
-    color: var(--name);
-  }
   .shelves {
     display: grid;
     grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
     gap: clamp(19px, 3.25vw, 42px);
     font: 400 var(--body-size)/1.68 var(--sf);
-    margin: 1.55em 0 0;
+    margin: clamp(17px, 2.04vw, 24px) 0 0;
     align-items: start;
   }
   .shelves .subjects {
@@ -819,7 +839,6 @@ body {
   .subject-row:has([aria-expanded="true"]) .lessons {
     display: none;
   }
-  .cat img,
   .keyboard img {
     border-radius: 0;
     margin: 0;
@@ -2027,7 +2046,6 @@ body {
   }
   @media (max-width: 914px) {
     .shelves {
-      margin-top: 1.38em;
       gap: 2.7vw;
       grid-template-columns: minmax(0, 1.31fr) minmax(0, 1fr);
     }
@@ -2054,10 +2072,6 @@ body {
     .syllabus {
       padding-inline: 0.94em;
     }
-    .tally {
-      font-size: 13px;
-      padding-right: 1.08em;
-    }
   }
   @media (max-width: 619px) {
     .matches {
@@ -2069,7 +2083,7 @@ body {
       display: flex;
       flex-direction: column;
       gap: 1.44em;
-      margin-top: 1em;
+      margin-top: 12px;
     }
     .shelves .subjects {
       padding: 0.64em 0.22em 0;
@@ -2079,14 +2093,24 @@ body {
       width: 100%;
       padding: 1em 1.13em 0.8em;
     }
-    .banner {
-      min-height: 95px;
+    .masthead {
+      padding-top: 23px;
     }
-    .banner h1 {
-      font-size: 25px;
+    .masthead h1 {
+      font-size: clamp(27px, 6.7vw, 32px);
     }
-    .banner .signature {
-      font-size: 14px;
+    .title-line {
+      gap: 14px;
+    }
+    .ornament::after {
+      width: 5px;
+      height: 5px;
+    }
+    .signature {
+      font-size: 15px;
+    }
+    .tally {
+      font-size: 13px;
     }
     .bottom-strip {
       margin-top: 1.54em;
@@ -2100,18 +2124,6 @@ body {
       width: 100%;
       max-width: 100%;
     }
-    .banner .cat {
-      width: 42.5%;
-    }
-    .banner .welcome {
-      margin-left: 40%;
-    }
-    .banner h1 {
-      font-size: clamp(22px, 6.15vw, 26px);
-    }
-    .tally {
-      display: none;
-    }
     .headrow h2 {
       font-size: 1.22em;
     }
@@ -2120,6 +2132,10 @@ body {
     }
   }
   @media (pointer: coarse) {
+    .byline {
+      margin-top: 3px;
+    }
+    .tally button,
     .appearance label,
     .popup :is(button, a) {
       min-height: 44px;
@@ -2229,9 +2245,6 @@ body {
       width: 100%;
       float: none;
       margin: 0 auto 1em;
-    }
-    .banner .welcome {
-      margin-left: 43%;
     }
     .header .glasses {
       margin: 0;

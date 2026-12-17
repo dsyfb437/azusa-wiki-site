@@ -277,32 +277,27 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
     )
   }
   function Homepage() {
-    const { name, reading, about } = home.signature
     const others = entries
       .filter((f) => !parentOf(f).length)
       .sort((a, b) => title(a).localeCompare(title(b), "zh-CN"))
     return (
       <main class="azusa-home">
         <Tabs />
-        <section class="banner">
-          <div class="cat">
-            <Photo name="window" alt="白猫枕着笔记本睡在窗边，旁边放着一副蓝色耳机" />
-          </div>
-          <div class="welcome">
+        <header class="masthead">
+          <div class="title-line">
+            <span class="ornament" aria-hidden="true" />
             <h1>{cfg.pageTitle}</h1>
-            <a
-              class="signature"
-              href={about}
-              lang="ja"
-              title={reading + " · 关于 · " + home.blog.name}
-            >
-              {name}
-            </a>
+            <span class="ornament" aria-hidden="true" />
           </div>
-          <div class="tally">
-            现有 <button data-index>{entries.length} 篇条目</button>
+          <div class="byline">
+            <span class="signature" lang="ja">
+              {home.signature.name}
+            </span>
+            <span class="tally">
+              <button data-index>{entries.length} 篇条目</button>
+            </span>
           </div>
-        </section>
+        </header>
         <div id="shelves" class="shelves">
           {(topics.length > 0 || others.length > 0) && (
             <div class="subjects">
