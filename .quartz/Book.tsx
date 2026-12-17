@@ -144,6 +144,16 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
       随机<span class="random-label">条目</span>
     </button>
   )
+  const homeLink = !atHome && (
+    <a class="tofront" href={root + "/"}>
+      首页
+    </a>
+  )
+  const archiveLink = (
+    <a class={atHome ? "old" : undefined} href="/old/">
+      旧版 Wiki
+    </a>
+  )
   const header = (
     <header class="header">
       <button
@@ -188,30 +198,24 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
         <Icon name="glasses" size={22} />
       </button>
       <nav class="headnav" aria-label="站点导航">
-        {!atHome && (
-          <a class="tofront" href={root + "/"}>
-            首页
-          </a>
-        )}
+        {homeLink}
         {random}
-        {atHome && (
-          <a class="old" href="/old/">
-            旧版 Wiki
-          </a>
-        )}
+        {atHome && archiveLink}
         <a href={home.blog.url} title={home.blog.name}>
           博客
         </a>
       </nav>
       <div id="main-menu" class="primary popup" hidden>
-        <div class="group-title">导航</div>
-        <a href={root + "/"}>首页</a>
-        <button data-index>条目索引</button>
+        {directories.length > 0 && <div class="group-title">目录</div>}
+        {homeLink}
+        {slug === "404" && <button data-index>条目索引</button>}
         {random}
         <DirectoryLinks />
-        <div class="group-title">其他站点</div>
-        <a href="/old/">旧版 Wiki</a>
-        <a href={home.blog.url}>{home.blog.name}</a>
+        <div class="group-title">记录</div>
+        <button data-history>阅读历史</button>
+        <a href={home.repository + "/commits/" + home.branch + "/"}>全站修订</a>
+        <div class="group-title">站点</div>
+        {archiveLink}
         <a href={home.repository}>GitHub 仓库</a>
       </div>
     </header>
@@ -237,32 +241,23 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
         <a class="read" href={atHome ? "#shelves" : "#article"} aria-current="page">
           阅读
         </a>
-        {source && (
-          <a class="source-tab" href={source} data-source>
-            查看源代码
-          </a>
-        )}
-        <button class="more" data-menu aria-controls="tools" aria-expanded="false">
-          工具
-          <Chevron />
-        </button>
-        <div class="popup tools" id="tools" hidden>
-          <button data-show="rail" aria-controls="appearance">
-            外观
+        {!atHome && source && (
+          <button class="more" data-menu aria-controls="tools" aria-expanded="false" hidden>
+            工具
+            <Chevron />
           </button>
+        )}
+        <div class="tools" id="tools">
           {source && (
             <a href={source} data-source>
               查看源代码
             </a>
           )}
-          <button data-history>阅读历史</button>
           {!atHome && (
             <button id="read-mode" aria-pressed="false">
               专注阅读
             </button>
           )}
-          <a href={home.repository + "/commits/" + home.branch + "/"}>最近修订</a>
-          <a href="/old/">旧版 Wiki</a>
         </div>
       </nav>
     )

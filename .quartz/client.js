@@ -155,6 +155,24 @@
     if (restore) menu.focus()
     menu = null
   }
+  // Keep a single set of page actions when switching between inline and dropdown layouts.
+  const toolsToggle = $('button[aria-controls="tools"]')
+  if (toolsToggle) {
+    const tools = controlled(toolsToggle)
+    const compact = matchMedia("(max-width: 572px)")
+    const layoutTools = () => {
+      const focusToggle = compact.matches && tools.contains(document.activeElement)
+      const focusAction = !compact.matches && document.activeElement === toolsToggle
+      if (menu === toolsToggle) closeMenu()
+      toolsToggle.hidden = !compact.matches
+      tools.classList.toggle("popup", compact.matches)
+      tools.hidden = compact.matches
+      if (focusToggle) toolsToggle.focus({ preventScroll: true })
+      if (focusAction) tools.querySelector("a,button")?.focus({ preventScroll: true })
+    }
+    layoutTools()
+    compact.addEventListener("change", layoutTools)
+  }
   for (const b of $$("[data-menu]"))
     b.onclick = () => {
       const open = menu !== b
