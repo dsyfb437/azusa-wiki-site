@@ -6,3 +6,6 @@
 .trash/
 ~$*
 Thumbs.db
+
+# 本地 Wiki 写作约定
+/AGENTS.md
