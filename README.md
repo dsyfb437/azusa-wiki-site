@@ -4,6 +4,8 @@
 
 一本按个人兴趣编纂的百科全书。课程是其中一个入口，折腾过的项目、平时的爱好、偶然想弄明白的问题，也都可以收进来。
 
+[![azusa’s wiki 首页](docs/preview.webp)](https://wiki.azusaaa.com/)
+
 在首页按 `/` 可以搜索标题、别名和正文。两版的搜索各自独立，暂时找不到的条目可以去[旧版](https://wiki.azusaaa.com/old/)翻翻。
 
 ## 课程
