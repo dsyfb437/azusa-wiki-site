@@ -46,9 +46,11 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
     .map((link) => allFiles.find((f) => simplifySlug(f.slug!) === link))
     .filter((f): f is Note => !!f)
   const courses = linked.filter((f) => tagged(f, "课程"))
+  const topics = linked.filter((f) => tagged(f, "专题"))
+  const directories = [...courses, ...topics]
   const isEssay = tagged(note, "随笔")
   const course = courses.find((f) => f.slug === slug)
-  const parent = courses.find((f) => f.links?.includes(simplifySlug(slug)))
+  const parent = directories.find((f) => f.links?.includes(simplifySlug(slug)))
   const featured = home.featured.flatMap((f) => {
     const target = byName(f.name)
     return target ? [{ ...f, target }] : []
@@ -68,7 +70,7 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
       url: href(f),
       slug: f.slug,
       aliases: aliases(f),
-      entry: !courses.includes(f) && !tagged(f, "随笔"),
+      entry: !directories.includes(f) && !tagged(f, "随笔"),
     }))
   function Photo({ name, alt }: { name: string; alt: string }) {
     return (
@@ -181,7 +183,17 @@ function render({ componentData: data, pageBody: Content }: PageFrameProps) {
                 </div>
               </details>
             ))}
-            <section class="blog-link">
+            {topics.length > 0 && (
+              <section class="shelf-links">
+                <h2>专题</h2>
+                <div>
+                  {topics.map((item) => (
+                    <a key={item.slug} href={href(item)}>{title(item)}</a>
+                  ))}
+                </div>
+              </section>
+            )}
+            <section class="shelf-links">
               <h2>博客</h2>
               <a class="to-blog" href={home.blog.url}>
                 {home.blog.name}<span aria-hidden="true">↗</span>

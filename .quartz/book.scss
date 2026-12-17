@@ -415,11 +415,15 @@ body {
     margin-inline-start: 0.18em;
     font-size: 0.78em;
   }
-  .blog-link {
+  .shelf-links {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-top: 19px;
+    > div {
+      max-width: 70%;
+      text-align: right;
+    }
     h2 {
       display: flex;
       gap: 12px;
@@ -679,6 +683,17 @@ body {
     }
     .pending {
       color: inherit;
+    }
+    details {
+      margin: 1em 0;
+      border-left: 2px solid var(--hair);
+      padding-left: 0.85em;
+      summary {
+        color: var(--blue);
+      }
+      &[open] summary {
+        margin-bottom: 0.65em;
+      }
     }
     blockquote {
       margin: 1.4em 0;
