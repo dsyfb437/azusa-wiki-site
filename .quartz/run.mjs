@@ -205,8 +205,11 @@ async function build() {
   const input = join(scratch, "vault")
   const out = join(scratch, "public")
   try {
-    for (const f of ["quartz.ts", "quartz.config.yaml", "Book.tsx", "home.json"])
+    for (const f of ["quartz.ts", "quartz.config.yaml", "Book.tsx", "catalogue.ts"])
       await cp(join(theme, f), join(engine, f))
+    const home = JSON.parse(await readFile(join(theme, "home.json"), "utf8"))
+    if (!home.materials || !existsSync(join(vault, home.materials))) home.materials = ""
+    await writeFile(join(engine, "home.json"), JSON.stringify({ ...home, preview }))
     await cp(join(theme, "book.scss"), join(engine, "quartz/styles/custom.scss"))
     await cp(join(theme, "client.js"), join(engine, "quartz/static/book.js"))
     await cp(join(theme, "art"), join(engine, "quartz/static/azusa"), { recursive: true })
@@ -227,7 +230,17 @@ async function build() {
       ],
       engine,
     )
-    if (preview) await linkBlogPreview(out)
+    if (preview) {
+      // Local edits and examples need not exist on GitHub. Only expose the Markdown
+      // that passed exportVault, and only on the loopback preview.
+      for (const path of await list(input)) {
+        if (!path.endsWith(".md")) continue
+        const file = relative(input, path)
+        const original = file.startsWith("example/") ? path : join(vault, file)
+        await cp(original, join(out, "static/markdown", file + ".txt"))
+      }
+      await linkBlogPreview(out)
+    }
     const current = (await list(out)).filter((f) => f.endsWith(".html"))
     await mountArchive(out)
     await audit(out, current)

@@ -2,7 +2,7 @@ configuration:
   pageTitle: azusa’s wiki
   pageTitleSuffix: ""
   enableSPA: false
-  enablePopovers: true
+  enablePopovers: false
   prefetch: false
   analytics: null
   locale: zh-CN

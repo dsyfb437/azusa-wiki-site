@@ -71,7 +71,7 @@ const url = location.origin + location.pathname + location.search;
 
 ## 与服务器访问日志的区别
 
-在上述部署中，Nginx 根据[主机名](基于名称的虚拟主机.md)接收发往 `stats.azusaaa.com` 的请求，并作为反向代理将请求转发给 Umami。博客文章本身的请求由 GitHub Pages 处理，不经过这台反向代理。
+在上述部署中，Nginx 根据[主机名](基于名称的虚拟主机.md)接收发往 `stats.azusaaa.com` 的请求，并作为[反向代理](反向代理.md)将请求转发给 Umami。博客文章本身的请求由 GitHub Pages 处理，不经过这台反向代理。
 
 Nginx 预定义的 `combined` 日志格式记录请求行、响应状态码、来源等信息。对于上报请求，日志中的请求路径为 `/api/send`，请求体中的 `payload.url` 不在此格式的记录范围内。日志中的 `Referer` 来自 HTTP 请求头，Umami 的 `payload.referrer` 则由页面脚本填写。
 

@@ -5,21 +5,15 @@
     "reading": "あさぎり あずさ",
     "about": "https://azusaaa.com/about/"
   },
-  "featured": [
-    {
-      "name": "Tab 键",
-      "art": "tab",
-      "intro": "按一下 Tab，光标会往右跳几格？有时是一格，有时是三格。还有时候，后半句话就这么补完了。"
-    },
-    {
-      "name": "映射与函数",
-      "art": "function",
-      "intro": "知道一个数的平方，能把原来的数找回来吗？这得看一开始允许它取哪些值。"
-    }
-  ],
   "blog": {
     "name": "朝西的窗",
     "url": "https://azusaaa.com/",
     "preview": "http://127.0.0.1:4322/"
+  },
+  "repository": "https://github.com/dsyfb437/azusa-wiki-site",
+  "branch": "main",
+  "materials": "sources/课程资料.md",
+  "illustrations": {
+    "映射与函数": "function"
   }
 }
