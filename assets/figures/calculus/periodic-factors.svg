@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="600" viewBox="0 0 264 200" role="img" aria-labelledby="name desc">
+  <title id="name">乘上 t 之后的两个周期因子</title>
+  <desc id="desc">正整数 n 处的实心点为 (n, n)。从左边趋近 n 时，蓝线 g 的极限为 0，红线 h 的极限为 2n，空心点表示这些极限位置。</desc>
+  <style>
+    svg { color:#333940; --paper:#fff; --grid:#dfe4eb; --axis:#6e7781; --blue:#225fa8; --red:#b23f29; font:13px Georgia,"Times New Roman",serif }
+    @media (prefers-color-scheme:dark) {
+      svg { color:#eaecf0; --paper:#171b20; --grid:#39444e; --axis:#abb4be; --blue:#8abeff; --red:#ff9982 }
+    }
+    text { fill:currentColor; text-anchor:middle }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1 }
+    .grid { fill:none; stroke:var(--grid); stroke-width:.8 }
+    .blue { color:var(--blue) }
+    .red { color:var(--red) }
+    .curve { fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round }
+    .open { fill:var(--paper); stroke:currentColor; stroke-width:1.5 }
+    .label { font-size:15px; font-style:italic }
+  </style>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <path class="grid" d="M67 14V176 M109 14V176 M151 14V176 M193 14V176 M235 14V176 M25 146H250 M25 116H250 M25 86H250 M25 56H250 M25 26H250"/>
+  <path class="axis" d="M20 176H252l-5 -2.5m5 2.5-5 2.5M25 182V10l-2.5 5m2.5-5 2.5 5"/>
+  <g>
+    <text x="15" y="190">0</text><text x="256" y="190" font-style="italic">t</text>
+    <text x="67" y="192">1</text><text x="109" y="192">2</text><text x="151" y="192">3</text><text x="193" y="192">4</text><text x="235" y="192">5</text>
+    <text x="12" y="150">2</text><text x="12" y="120">4</text><text x="12" y="90">6</text><text x="12" y="60">8</text><text x="12" y="30">10</text>
+  </g>
+  <!-- On [k,k+1), the two quadratic arcs have slopes 1 ± k at k. -->
+  <g class="red">
+    <path class="curve" d="M25 176 Q46 168.5 67 146 M67 161 Q88 146 109 116 M109 146 Q130 123.5 151 86 M151 131 Q172 101 193 56 M193 116 Q214 78.5 235 26 M235 101 Q240.25 89.75 245.5 77.563"/>
+    <g class="open"><circle cx="67" cy="146" r="2.8"/><circle cx="109" cy="116" r="2.8"/><circle cx="151" cy="86" r="2.8"/><circle cx="193" cy="56" r="2.8"/><circle cx="235" cy="26" r="2.8"/></g>
+    <path class="curve" d="M39 28h18"/><text x="75" y="32" class="label">h(t)</text>
+  </g>
+  <g class="blue">
+    <path class="curve" d="M25 176 Q46 168.5 67 176 M67 161 Q88 161 109 176 M109 146 Q130 153.5 151 176 M151 131 Q172 146 193 176 M193 116 Q214 138.5 235 176 M235 101 Q240.25 108.5 245.5 116.938"/>
+    <g class="open"><circle cx="67" cy="176" r="2.8"/><circle cx="109" cy="176" r="2.8"/><circle cx="151" cy="176" r="2.8"/><circle cx="193" cy="176" r="2.8"/><circle cx="235" cy="176" r="2.8"/></g>
+    <path class="curve" d="M39 48h18"/><text x="75" y="52" class="label">g(t)</text>
+  </g>
+  <g fill="currentColor"><circle cx="67" cy="161" r="2.45"/><circle cx="109" cy="146" r="2.45"/><circle cx="151" cy="131" r="2.45"/><circle cx="193" cy="116" r="2.45"/><circle cx="235" cy="101" r="2.45"/></g>
+  <circle cx="25" cy="176" r="2.4" fill="var(--paper)" stroke="currentColor" stroke-width="1.2"/>
+</svg>

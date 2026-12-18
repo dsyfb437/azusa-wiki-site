@@ -33,3 +33,102 @@
 @media (max-width: 400px) {
   #top.book .entry .function-plot { width: 100%; float: none; margin: 0 auto 1em }
 }
+
+/* Opt in through an illustration in the text. Use the reading column for breakpoints. */
+#top.book .entry:has(.math-figure) {
+  container: math-entry / inline-size;
+}
+#top.book .entry:has(.math-figure) .markdown-rendered {
+  line-height: 1.73;
+  text-wrap: pretty;
+}
+#top.book .entry:has(.math-figure) :is(h2, h3) { clear: both }
+#top.book .entry:has(.math-figure) .math-inline { margin-inline: .055em; white-space: nowrap }
+/* Keep Chinese punctuation attached to the preceding inline SVG. */
+#top.book .entry:has(.math-figure) .math-inline::after { content: "\2060" }
+#top.book .entry:has(.math-figure) .math-block {
+  display: flow-root;
+  margin-block: .75em 1em;
+}
+#top.book .entry:has(.math-figure) .math-block mjx-container[display="true"] {
+  margin: 0;
+  padding: .18em 0 .18em 1.6em;
+  text-align: left;
+}
+#top.book .entry:has(.math-figure) .math-block mjx-container > svg {
+  max-width: 100%;
+  height: auto;
+}
+#top.book .entry .math-figure {
+  margin: .22em 0 .95em 1.35em;
+  width: clamp(210px, 36%, 285px);
+}
+#top.book .entry .math-figure p { margin: 0 }
+#top.book .entry .math-figure :is(.image-embed, img) {
+  display: block;
+  width: 100%;
+  height: auto;
+  content-visibility: visible;
+}
+#top.book .entry .math-figure figcaption {
+  display: block;
+  padding: .33em .24em .17em;
+  font-size: .86em;
+  line-height: 1.53;
+  text-wrap: pretty;
+}
+#top.book .math-figure .blue { color: var(--link) }
+#top.book .math-figure .red { color: var(--point) }
+#top.book .math-figure figcaption button {
+  position: relative;
+  float: right;
+  width: 19px;
+  height: 19px;
+  margin-left: .4em;
+}
+#top.book .math-figure figcaption button::before,
+#top.book .math-figure figcaption button::after {
+  content: "";
+  position: absolute;
+  inset: 3px 0 auto auto;
+  width: 11px;
+  height: 8px;
+  background: var(--well);
+  border: 1px solid currentColor;
+}
+#top.book .math-figure figcaption button::after { transform: translate(-4px, 4px) }
+#top.book .entry .markdown-rendered details.proof {
+  border: 0;
+  margin: .8em 0;
+  padding: 0;
+}
+#top.book .entry .markdown-rendered details.proof summary {
+  list-style: none;
+  color: inherit;
+  cursor: pointer;
+}
+#top.book .proof summary::-webkit-details-marker { display: none }
+#top.book .proof summary span {
+  color: var(--link);
+  font-size: .87em;
+  white-space: nowrap;
+}
+#top.book .proof summary:hover span { text-decoration: underline }
+#top.book .proof summary span::before { content: "[展开" }
+#top.book .proof[open] summary span::before { content: "[收起" }
+#top.book .proof summary span::after { content: "]" }
+#top.book .proof[open]::details-content {
+  display: flow-root;
+  padding-inline-start: 1em;
+  border-left: 2px solid var(--line);
+}
+@container math-entry (max-width: 32em) {
+  #top.book .entry:has(.math-figure) .illustration {
+    float: none;
+    width: min(100%, 310px);
+    margin: 1em auto;
+  }
+  #top.book .entry:has(.math-figure) .math-block mjx-container[display="true"] {
+    padding-inline-start: .7em;
+  }
+}

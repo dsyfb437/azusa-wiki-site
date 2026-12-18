@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="513" viewBox="0 0 264 171" role="img" aria-labelledby="name desc">
+  <title id="name">数列 (−1)ⁿ/n 的收敛</title>
+  <desc id="desc">橙点标出前四项。第四项是 1/4，落在开区间的上边界。从第五项起，所有蓝点都严格落在两条虚线之间。</desc>
+  <style>
+    svg { color:#333940; --paper:#fff; --grid:#dfe4eb; --axis:#6e7781; --blue:#225fa8; --red:#b23f29; font:13px Georgia,"Times New Roman",serif }
+    @media (prefers-color-scheme:dark) {
+      svg { color:#eaecf0; --paper:#171b20; --grid:#39444e; --axis:#abb4be; --blue:#8abeff; --red:#ff9982 }
+    }
+    text { fill:currentColor; text-anchor:middle }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1 }
+    .grid { fill:none; stroke:var(--grid); stroke-width:.8 }
+    .blue { color:var(--blue) }
+    .red { color:var(--red) }
+    .curve { fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round }
+  </style>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <path class="grid" d="M28 22H247 M28 150H247"/>
+  <rect x="28" y="70" width="220" height="32" fill="var(--blue)" fill-opacity=".09"/>
+  <path d="M28 70H248M28 102H248" stroke="var(--blue)" stroke-width="1" stroke-dasharray="4 3" opacity=".74"/>
+  <path class="axis" d="M24 86H251l-5-2.5m5 2.5-5 2.5M28 156V10l-2.5 5m2.5-5 2.5 5"/>
+  <path d="M90 31V109" fill="none" stroke="var(--red)" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="90" y="24" class="red" font-style="italic">N = 4</text>
+  <text x="254" y="99" font-style="italic">n</text>
+  <text x="15" y="26">1</text><text x="12" y="154">−1</text>
+  <text x="14" y="74" class="blue">¼</text><text x="11" y="106" class="blue">−¼</text>
+  <text x="15" y="90">0</text>
+  <g fill="var(--blue)" stroke="var(--paper)" stroke-width=".75">
+    <circle cx="43.5" cy="150" r="3.15" fill="var(--red)"/><circle cx="59" cy="54" r="3.15" fill="var(--red)"/><circle cx="74.5" cy="107.333" r="3.15" fill="var(--red)"/><circle cx="90" cy="70" r="3.15" fill="var(--red)"/><circle cx="105.5" cy="98.8" r="3.15"/><circle cx="121" cy="75.333" r="3.15"/><circle cx="136.5" cy="95.143" r="3.15"/><circle cx="152" cy="78" r="3.15"/><circle cx="167.5" cy="93.111" r="3.15"/><circle cx="183" cy="79.6" r="3.15"/><circle cx="198.5" cy="91.818" r="3.15"/><circle cx="214" cy="80.667" r="3.15"/><circle cx="229.5" cy="90.923" r="3.15"/><circle cx="245" cy="81.429" r="3.15"/>
+  </g>
+  <g><text x="59" y="119">2</text><text x="90" y="119">4</text><text x="121" y="119">6</text><text x="152" y="119">8</text><text x="183" y="119">10</text><text x="214" y="119">12</text><text x="245" y="119">14</text></g>
+  <text x="198" y="27" font-size="15" font-style="italic">xₙ = (−1)ⁿ / n</text>
+</svg>

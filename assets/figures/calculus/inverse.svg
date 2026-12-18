@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="615" viewBox="0 0 264 205" role="img" aria-labelledby="name desc">
+  <title id="name">平方函数在非负半轴上的反函数</title>
+  <desc id="desc">实线 y=x² 与 y=√x 关于虚线 y=x 对称。交换 (2,4) 的两个坐标得到 (4,2)。</desc>
+  <style>
+    svg { color:#333940; --paper:#fff; --grid:#dfe4eb; --axis:#6e7781; --blue:#225fa8; --red:#b23f29; font:13px Georgia,"Times New Roman",serif }
+    @media (prefers-color-scheme:dark) {
+      svg { color:#eaecf0; --paper:#171b20; --grid:#39444e; --axis:#abb4be; --blue:#8abeff; --red:#ff9982 }
+    }
+    text { fill:currentColor; text-anchor:middle }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1 }
+    .grid { fill:none; stroke:var(--grid); stroke-width:.8 }
+    .blue { color:var(--blue) }
+    .red { color:var(--red) }
+    .curve { fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round }
+  </style>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <path class="grid" d="M36 36H212M36 72H212M36 108H212M36 144H212 M72 9V180 M108 9V180 M144 9V180 M180 9V180"/>
+  <path class="axis" d="M24 180H222l-5 -2.5m5 2.5-5 2.5M36 190V6l-2.5 5m2.5-5 2.5 5"/>
+  <path d="M36 180L206 10" fill="none" stroke="var(--axis)" stroke-dasharray="5 4"/>
+  <path d="M108 36L180 108" fill="none" stroke="var(--axis)" stroke-dasharray="2 3"/>
+  <path class="curve blue" d="M36 180Q75 180 114 11"/>
+  <path class="curve red" d="M36 180Q36 141 205 102"/>
+  <circle cx="108" cy="36" r="3.2" fill="var(--blue)"/>
+  <circle cx="180" cy="108" r="3.2" fill="var(--red)"/>
+  <g>
+    <text x="25" y="195">0</text><text x="108" y="195">2</text><text x="180" y="195">4</text>
+    <text x="25" y="112">2</text><text x="25" y="40">4</text>
+    <text x="133" y="32" class="blue">(2, 4)</text>
+    <text x="181" y="127" class="red">(4, 2)</text>
+  </g>
+  <g font-style="italic" font-size="15">
+    <text x="22" y="16">y</text><text x="233" y="184">x</text>
+    <text x="226" y="21">y = x</text>
+    <text x="70" y="56" class="blue">y = x²</text>
+    <text x="225" y="92" class="red">y = √x</text>
+  </g>
+</svg>

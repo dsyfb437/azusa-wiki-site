@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="492" viewBox="0 0 264 164" role="img" aria-labelledby="name desc">
+  <title id="name">只取整数点会漏掉正弦函数的振荡</title>
+  <desc id="desc">蓝色曲线为 sin(πx)。每个整数点上取值为零，相邻整数的中点处依次交替取 1 和 −1。</desc>
+  <style>
+    svg { color:#333940; --paper:#fff; --grid:#dfe4eb; --axis:#6e7781; --blue:#225fa8; --red:#b23f29; font:13px Georgia,"Times New Roman",serif }
+    @media (prefers-color-scheme:dark) {
+      svg { color:#eaecf0; --paper:#171b20; --grid:#39444e; --axis:#abb4be; --blue:#8abeff; --red:#ff9982 }
+    }
+    text { fill:currentColor; text-anchor:middle }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1 }
+    .grid { fill:none; stroke:var(--grid); stroke-width:.8 }
+    .blue { color:var(--blue) }
+    .red { color:var(--red) }
+    .curve { fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round }
+  </style>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <path class="grid" d="M25 30H247 M25 138H247 M79 18V144 M133 18V144 M187 18V144 M241 18V144"/>
+  <path d="M52 84V30 M106 84V138 M160 84V30 M214 84V138" fill="none" stroke="var(--red)" stroke-dasharray="3 3"/>
+  <path class="axis" d="M17 84H252l-5 -2.5m5 2.5-5 2.5M25 148V10l-2.5 5m2.5-5 2.5 5"/>
+  <text x="255" y="77" font-style="italic">x</text>
+  <text x="14" y="34">1</text><text x="12" y="142">−1</text><text x="14" y="98">0</text>
+  <path class="curve blue" d="M25 84 C29.5 69.863 34 55.813 38.5 45.816 C43 35.82 47.5 30 52 30 C56.5 30 61 35.82 65.5 45.816 C70 55.813 74.5 69.863 79 84 C83.5 98.137 88 112.187 92.5 122.184 C97 132.18 101.5 138 106 138 C110.5 138 115 132.18 119.5 122.184 C124 112.187 128.5 98.137 133 84 C137.5 69.863 142 55.813 146.5 45.816 C151 35.82 155.5 30 160 30 C164.5 30 169 35.82 173.5 45.816 C178 55.813 182.5 69.863 187 84 C191.5 98.137 196 112.187 200.5 122.184 C205 132.18 209.5 138 214 138 C218.5 138 223 132.18 227.5 122.184 C232 112.187 236.5 98.137 241 84"/>
+  <g fill="var(--blue)"><circle cx="25" cy="84" r="2.9"/><circle cx="79" cy="84" r="2.9"/><circle cx="133" cy="84" r="2.9"/><circle cx="187" cy="84" r="2.9"/><circle cx="241" cy="84" r="2.9"/></g>
+  <g fill="var(--red)"><circle cx="52" cy="30" r="3.2"/><circle cx="106" cy="138" r="3.2"/><circle cx="160" cy="30" r="3.2"/><circle cx="214" cy="138" r="3.2"/></g>
+  <text x="70" y="100">1</text><text x="142" y="100">2</text><text x="178" y="100">3</text><text x="248" y="100">4</text>
+  <text x="107" y="21" font-style="italic" font-size="14" class="blue">sin(πx)</text>
+</svg>

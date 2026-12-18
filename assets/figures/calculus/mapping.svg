@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="528" viewBox="0 0 264 176" role="img" aria-labelledby="name desc">
+  <title id="name">平方映射的陪域和值域</title>
+  <desc id="desc">X、Y 都是集合 {−1, 0, 1}。−1 和 1 都映到 1，0 映到 0。右边的 −1 没有原像。</desc>
+  <style>
+    svg { color:#333940; --paper:#fff; --grid:#dfe4eb; --axis:#6e7781; --blue:#225fa8; --red:#b23f29; font:13px Georgia,"Times New Roman",serif }
+    @media (prefers-color-scheme:dark) {
+      svg { color:#eaecf0; --paper:#171b20; --grid:#39444e; --axis:#abb4be; --blue:#8abeff; --red:#ff9982 }
+    }
+    text { fill:currentColor; text-anchor:middle }
+    .axis { fill:none; stroke:var(--axis); stroke-width:1 }
+    .grid { fill:none; stroke:var(--grid); stroke-width:.8 }
+    .blue { color:var(--blue) }
+    .red { color:var(--red) }
+    .curve { fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round }
+  </style>
+  <rect width="100%" height="100%" fill="var(--paper)"/>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="6" refX="6.8" refY="3" orient="auto"><path d="M0 0L7 3 0 6 1.7 3Z" fill="var(--blue)"/></marker>
+  </defs>
+  <g font-size="16" font-style="italic">
+    <text x="46" y="18">X</text>
+    <text x="217" y="18">Y</text>
+    <text x="132" y="30">x ↦ x²</text>
+  </g>
+  <g class="axis">
+    <ellipse cx="46" cy="96" rx="38" ry="72"/>
+    <ellipse cx="217" cy="96" rx="38" ry="72"/>
+  </g>
+  <ellipse cx="216" cy="79" rx="30" ry="48" stroke="var(--blue)" stroke-dasharray="3 2" stroke-width="1.1" fill="var(--blue)" fill-opacity=".065"/>
+  <g fill="none" stroke="var(--blue)" stroke-width="1.55" marker-end="url(#tip)">
+    <path d="M57 54Q124 41 200 54"/>
+    <path d="M57 89Q137 87 200 57"/>
+    <path d="M57 132Q136 142 200 105"/>
+  </g>
+  <g fill="var(--blue)">
+    <circle cx="55" cy="54" r="3"/><circle cx="55" cy="89" r="3"/><circle cx="55" cy="132" r="3"/>
+    <circle cx="204" cy="55" r="3"/><circle cx="204" cy="103" r="3"/>
+  </g>
+  <circle cx="204" cy="142" r="3" fill="var(--red)"/>
+  <g font-size="16">
+    <text x="37" y="59">−1</text><text x="37" y="94">1</text><text x="37" y="137">0</text>
+    <text x="222" y="60">1</text><text x="222" y="108">0</text><text x="223" y="147" class="red">−1</text>
+    <text x="147" y="101" class="blue" font-style="italic">f(X)</text>
+  </g>
+  <path d="M165 96L187 88" stroke="var(--blue)" stroke-width=".8"/>
+</svg>

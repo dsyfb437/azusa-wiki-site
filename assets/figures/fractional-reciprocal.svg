@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="272" viewBox="0 0 464 272" role="img" aria-labelledby="title desc">
+  <title id="title">小数部分函数 y = {1/x} 在 [1/6, 1/2] 上的图像</title>
+  <desc id="desc">蓝线每一段从高度 1 的空心端点下降到高度 0 的实心端点。橙点是各段与 y = 1/2 的交点。</desc>
+  <style>
+    svg {color:#353b44;--paper:#fff;--line:#b4bfce;--curve:#3059a0;--mark:#b44e2a;font:22px Georgia,"Times New Roman",serif}
+    @media (prefers-color-scheme:dark) {svg {color:#eaecf0;--paper:#101418;--line:#586273;--curve:#91b7f9;--mark:#ffae85}}
+    text {fill:currentColor;text-anchor:middle}
+    .trace {fill:none;stroke:var(--curve);stroke-width:3.6;stroke-linejoin:round}
+    .tick {font-size:19px}
+  </style>
+  <rect width="464" height="272" fill="var(--paper)"/>
+  <path d="M36 27H436 M56 27V215 M92 27V215 M146 27V215 M236 27V215 M416 27V215" stroke="var(--line)" stroke-dasharray="4 5" fill="none"/>
+  <path d="M36 215H441l-8-4m8 4-8 4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <text x="450" y="222" font-style="italic">x</text>
+  <text x="19" y="34">1</text>
+  <text x="19" y="222">0</text>
+  <path d="M36 121H436" stroke="var(--mark)" stroke-width="1.9" stroke-dasharray="7 6"/>
+  <text x="19" y="129" style="fill:var(--mark);font-size:26px">½</text>
+  <!-- The branch at n has coordinates (1/(n+t), t), 0 ≤ t &lt; 1. -->
+  <path class="trace" d="M92 215 90.215 207.167 88.459 199.333 86.732 191.5 85.032 183.667 83.36 175.833 81.714 168 80.094 160.167 78.5 152.333 76.93 144.5 75.385 136.667 73.863 128.833 72.364 121 70.887 113.167 69.433 105.333 68 97.5 66.588 89.667 65.197 81.833 63.826 74 62.475 66.167 61.143 58.333 59.83 50.5 58.535 42.667 57.259 34.833 56 27"/>
+  <path class="trace" d="M146 215 143.216 207.167 140.49 199.333 137.818 191.5 135.2 183.667 132.634 175.833 130.118 168 127.65 160.167 125.231 152.333 122.857 144.5 120.528 136.667 118.243 128.833 116 121 113.798 113.167 111.636 105.333 109.514 97.5 107.429 89.667 105.381 81.833 103.368 74 101.391 66.167 99.448 58.333 97.538 50.5 95.661 42.667 93.815 34.833 92 27"/>
+  <path class="trace" d="M236 215 231.068 207.167 226.27 199.333 221.6 191.5 217.053 183.667 212.623 175.833 208.308 168 204.101 160.167 200 152.333 196 144.5 192.098 136.667 188.289 128.833 184.571 121 180.941 113.167 177.395 105.333 173.931 97.5 170.545 89.667 167.236 81.833 164 74 160.835 66.167 157.739 58.333 154.71 50.5 151.745 42.667 148.842 34.833 146 27"/>
+  <path class="trace" d="M416 215 404.98 207.167 394.4 199.333 384.235 191.5 374.462 183.667 365.057 175.833 356 168 347.273 160.167 338.857 152.333 330.737 144.5 322.897 136.667 315.322 128.833 308 121 300.918 113.167 294.065 105.333 287.429 97.5 281 89.667 274.769 81.833 268.727 74 262.866 66.167 257.176 58.333 251.652 50.5 246.286 42.667 241.07 34.833 236 27"/>
+  <g stroke="var(--curve)" stroke-width="3.3" fill="var(--paper)">
+    <circle cx="56" cy="27" r="5.6"/>
+    <circle cx="92" cy="27" r="5.6"/>
+    <circle cx="146" cy="27" r="5.6"/>
+    <circle cx="236" cy="27" r="5.6"/>
+  </g>
+  <g fill="var(--curve)">
+    <circle cx="56" cy="215" r="5.3"/>
+    <circle cx="92" cy="215" r="5.3"/>
+    <circle cx="146" cy="215" r="5.3"/>
+    <circle cx="236" cy="215" r="5.3"/>
+    <circle cx="416" cy="215" r="5.3"/>
+  </g>
+  <g fill="var(--mark)" stroke="var(--paper)" stroke-width="1.6">
+    <circle cx="72.364" cy="121" r="6.2"/>
+    <circle cx="116" cy="121" r="6.2"/>
+    <circle cx="184.571" cy="121" r="6.2"/>
+    <circle cx="308" cy="121" r="6.2"/>
+  </g>
+  <g class="tick" transform="translate(56 0)"><text y="240">1</text><path d="M-9 244H9" stroke="currentColor" stroke-width="1.4"/><text y="263">6</text></g>
+  <g class="tick" transform="translate(92 0)"><text y="240">1</text><path d="M-9 244H9" stroke="currentColor" stroke-width="1.4"/><text y="263">5</text></g>
+  <g class="tick" transform="translate(146 0)"><text y="240">1</text><path d="M-9 244H9" stroke="currentColor" stroke-width="1.4"/><text y="263">4</text></g>
+  <g class="tick" transform="translate(236 0)"><text y="240">1</text><path d="M-9 244H9" stroke="currentColor" stroke-width="1.4"/><text y="263">3</text></g>
+  <g class="tick" transform="translate(416 0)"><text y="240">1</text><path d="M-9 244H9" stroke="currentColor" stroke-width="1.4"/><text y="263">2</text></g>
+</svg>
